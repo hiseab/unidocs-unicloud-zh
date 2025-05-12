@@ -722,6 +722,10 @@ export default {
 
 检查`uni-cms`配置文件是否将客户端`appId`配置在`clientAppIds`数组内，如未添加客户端`appId`客户端不会正常解析文章正文内容，详细配置文件[参考](#uni-cms-config)
 
+### Q: invalid appid rid: xxxxx
+
+这是因为开启了内容安全检测，但是没有正确配置微信小程序的appid和appsecret导致的，查看[内容安全检测文档](https://doc.dcloud.net.cn/uniCloud/uni-cms.html#content-security-check)关闭或配置内容安全检测
+
 ## 后续计划
 
 <input type="checkbox" disabled checked="checked" /> 发布视频
