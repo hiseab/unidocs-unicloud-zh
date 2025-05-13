@@ -83,9 +83,9 @@ exports.main = async function(event, context){
 - 由于历史原因，如果未关联uni-cloud-verify扩展库也可能会在不填写apiKey时提示缺少apiKey，请主动为云函数关联uni-cloud-verify扩展库
 - 如下插件需要升级后才不会检查apiKey、apiSecret必填，如果使用uni-id公共模块需要更新到3.3.31版本，如果使用uni-id-pages需要更新到1.1.17版本，如果使用了uni-starter需要更新到2.1.6版本
 
-### uni-app项目@uni-app
+### uni-app、uni-app x项目@uni-app
 
-如果开发uni-app项目可以使用callFunction的方式调用云函数
+如果开发uni-app、uni-app x项目可以使用callFunction的方式调用云函数
 
 ```js
 // 客户端
@@ -172,7 +172,9 @@ exports.main = async function(event){
 
 写法类似上面5+项目的云函数url化的方式，但是不同的是需要云函数返回手机号给自己服务器，这样就需要确保数据安全。
 
-下面以一个简单的例子演示如何使用签名验证请求是否合法
+
+下面以一个简单的例子演示如何使用签名验证请求是否合法，使用GET方式发送请求
+
 
 ```js
 // 以nodejs为例
@@ -201,7 +203,7 @@ const sign = hmac.digest('hex')
 // 云函数验证签名，此示例中以接受GET请求为例作演示
 const crypto = require('crypto')
 exports.main = async function (event){
-
+  //处理GET请求
   const secret = 'your-secret-string' // 自己的密钥不要直接使用示例值，且注意不要泄露
   const hmac = crypto.createHmac('sha256', secret);
 
@@ -232,7 +234,44 @@ exports.main = async function (event){
   return res
 }
 ```
+```js
+// 云函数验证签名，此示例中以接受POST请求为例作演示
+const crypto = require('crypto')
+exports.main = async function (event){
+  //处理POST请求
+  let body = event.body
+  if(event.isBase64Encoded) {
+    body = Buffer.from(body,'base64')
+  }
+  let params = JSON.parse(body)
+  const secret = 'your-secret-string' // 自己的密钥不要直接使用示例值，且注意不要泄露
+  const hmac = crypto.createHmac('sha256', secret);
+  const sign = params.sign
+  delete params.sign
+  const signStr = Object.keys(params).sort().map(key => {
+    return `${key}=${params[key]}`
+  }).join('&')
 
+  hmac.update(signStr);
+
+  if(sign!==hmac.digest('hex')){
+    throw new Error('非法访问')
+  }
+
+  const {
+    access_token,
+    openid
+  } = params
+  const res = await uniCloud.getPhoneNumber({
+    provider: 'univerify',
+    appid: 'xxx', // DCloud appid
+    access_token: access_token,
+    openid: openid
+  })
+  // 返回手机号给自己服务器
+  return res
+}
+```
 ## 常见问题@question
  **关于Android应用签名问题**
  
