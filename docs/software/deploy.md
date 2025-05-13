@@ -127,7 +127,7 @@ uniCloud试用版不校验appid，一旦你完成uni云开发软件版的正式�
 
 #### 服务器授权
 
-在uni云开发软件版安装目录下运行 `./uniCloud scan` 命令，会检测服务器环境信息及注册状态，如未注册状态，会在最后生成一个硬件ID
+在uni云开发软件版安装目录下运行 `./unicloud scan` 命令，会检测服务器环境信息及注册状态，如未注册状态，会在最后生成一个硬件ID
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs202408021552565.png)
 
