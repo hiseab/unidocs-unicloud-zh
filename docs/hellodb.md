@@ -704,7 +704,7 @@ uniCloud会在每天凌晨自动备份一次数据库，最多保留7天。这�
 
 **操作说明**
 
-1. 登录[uniCloud后台](https://unicloud-dev.dcloud.net.cn/)
+1. 登录[uniCloud后台](https://unicloud.dcloud.net.cn/)
 2. 点击左侧菜单`云数据库 --> 数据库回档`，点击`新建回档`
 3. 选择可回档时间
 4. 选择需要回档的表（注意：回档后表不能与现有表重名，如需对表重命名可以在表列表处操作）

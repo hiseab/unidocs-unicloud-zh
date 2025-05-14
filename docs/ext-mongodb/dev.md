@@ -38,6 +38,36 @@
 |:-:		|:-:	|:-				|
 |待补充	|string| 流量统计数据	|
 
+## 授权绑定空间@space-auth
+
+进入[uniCloud控制台](https://unicloud.dcloud.net.cn)，进入扩展数据库首页
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/09556a7d-3257-4751-88d7-79d79d44df99.png)
+
+选择对应的数据库，进入详情后，再点击左侧菜单-空间授权管理
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/cfec1540-0aef-403e-8534-f3eec4c75243.png)
+
+在弹窗中输入对应的信息，如下图所示
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/97f34fdb-3e90-4e5c-88e7-9c1575ac07ca.png)
+
+## 性能监控@monitor
+
+待补充
+
+## 慢日志查询@slow-log
+
+待补充
+
+## 参数设置@setting
+
+待补充
+
+## IP白名单@ip-white
+
+待补充
+
 ## 常见问题@question
 
 ### 使用扩展数据库后，我原先的项目代码是否需要修改？@q1
