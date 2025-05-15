@@ -252,22 +252,32 @@
 
 ## 性能监控@monitor
 
-待补充
+进入扩展数据库详情页，点击左侧菜单-性能监控
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/14db148b-4a04-4134-8a01-5583e205958e.png)
 
 ## 慢日志查询@slow-log
 
-待补充
+进入扩展数据库详情页，点击左侧菜单-慢日志查询
+
+**注意：扩展数据库没有慢日志限流，此处显示慢日志是为了方便你优化数据库代码，提升系统响应速度**
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/e2c17154-d571-427b-8804-11e024d64e84.png)
 
 ## 参数设置@setting
 
-待补充
+进入扩展数据库详情页，点击左侧菜单-参数设置
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/1ad411c7-d739-4f8b-841e-64fef457b8f8.png)
 
 ## IP白名单@ip-white
 
-待补充
+进入扩展数据库详情页，点击左侧菜单-IP白名单设置
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/0d62dc80-e2aa-4c29-b3a8-f51519d75742.png)
 
 ## 常见问题@question
 
 ### 使用扩展数据库后，我原先的项目代码是否需要修改？@q1
 
-不需要修改，只需要关联扩展数据库的扩展库，并重新上传云函数和JQL的JS扩展即可
+不需要修改，只需要关联扩展数据库的扩展库，并重新上传云函数和JQL的JS扩展即可，详情见[启用uni-cloud-ext-mongodb扩展库](#use-in-function)
