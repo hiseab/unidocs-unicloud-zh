@@ -32,9 +32,13 @@
 
 ### 切换数据库实例@switch-database-instance
 
-> 目前每个服务空间只能关联一个Mongodb数据库实例，暂时不可切换。
-> 此功能后续上线！
+**注意：需要先在扩展数据库控制台授权空间后，此空间才能使用**
 
+```js
+uniCloud.database({
+  id: "数据库实ID"
+})
+```
 
 ### 切换数据库@switch-database
 
