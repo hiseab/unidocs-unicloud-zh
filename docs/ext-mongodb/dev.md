@@ -1,240 +1,268 @@
 # 开发指南
 
-## 启用uni-cloud-ext-mongodb扩展库@use-in-function
+## 在项目中启用扩展数据库@use-in-function
 
-使用扩展数据库，开发者需手动将uni-cloud-ext-mongodb扩展库添加到云函数或云对象的依赖中。
+扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
-操作步骤：
+**云函数/云对象操作步骤：**
 
-1. 右键需要添加的云函数或云对象
+1. 在云函数/云对象上右键
 2. 点击-管理公共模块或扩展库依赖
-3. 勾选uni-cloud-ext-mongodb扩展库
 
-此处需要补截图
+   ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161546857.png)
 
-同时还需要在 `uniCloud/database` 目录的修改 package.json 文件（如果没有该文件则新建一个），同时在该文件也声明下启用扩展数据库，具体代码如下：
+3. 勾选uni-cloud-ext-database扩展库
 
-```js
-{
-	"name": "clientDB",
-	"dependencies": {},
-	"extensions": {
-		"uni-cloud-ext-database": {}
-	}
-}
-```
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161550180.png)
+
+**云数据库（clientDB）操作步骤：**
+
+1. 在 `uniCloud/database` 目录右键
+2. 点击 - 配置Shema扩展JS的公共模块或扩展库
+
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161549464.png)
+
+3. 勾选uni-cloud-ext-database扩展库
+
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161550769.png)
 
 ## API@api
 
 扩展数据库除了[内置数据库](https://doc.dcloud.net.cn/uniCloud/cf-database.html#get-collection)拥有的API之外，还拥有以下特殊API
 
-### 切换库@switch-database
+### 切换数据库实例@switch-database-instance
 
-接口名：待补充
+> 目前每个服务空间只能关联一个Mongodb数据库实例，暂时不可切换。
+> 此功能后续上线！
 
-**云端代码**
+
+### 切换数据库@switch-database
 
 ```js
-待补充
+uniCloud.database({
+  database: "数据库实例下的数据库名称"
+})
 ```
 
 ### 获取原生MongoDB操作对象@get-native-db
 
-接口名：待补充
+**API**
 
-**云端代码**
+`uniCloud.databaseForNative(options: Options): Promise<Db>`
 
-```js
-待补充
-```
+**Options**
 
-**请求参数**
+|   参数名	   |  类型		   | 必填	 | 默认值	 | 说明	        |
+|:--------:|:-------:|:---:|:----:|:-----------|
+|   id	    | string	 | 否		 | -			 | 	数据库实例id		 |
+| database | string	 | 否		 | -			 | 	数据库名称		   |
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+**Db**
 
-**响应参数**
+Db 实例是 MongoDB 的数据库对象，提供了对数据库的操作方法。
+详细的 API 参考 [MongoDB Db Class](https://mongodb.github.io/node-mongodb-native/6.10/classes/Db.html)
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
-
-#### 新建表@create-collection
-
-接口名：待补充
-
-**云端代码**
+**示例**
 
 ```js
-待补充
+// 获取默认数据库实例
+const db = await uniCloud.databaseForNative()
+
+// 切换数据库
+const db = await uniCloud.databaseForNative({
+   database: "数据库名称",
+})
 ```
+#### MongoDB 基本概念
 
-**请求参数**
+- **数据库**： MongoDB 存储数据的基本单位，类似于关系型数据库中的数据库。
+- **集合**：MongoDB 文档的存储单位，类似于关系型数据库中的表。
+- **文档**：存储文字数据的基本单位，类似于关系型数据库中的行。更多关于文档的概念可以参考 [MongoDB 文档](https://www.mongodb.com/docs/manual/core/document/)
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+#### 新建集合（表）@create-collection
 
-**响应参数**
+在首次向不存在的集合中插入数据时，MongoDB 会隐式创建集合。如果要显式创建集合，可以使用 `createCollection` 方法。
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+**API**
 
-#### 查看所有表名@get-collection-names
+`db.createCollection(name: string, options?: CreateCollectionOptions): Promise<Collection>`
 
-接口名：待补充
+**name**
 
-**云端代码**
+集合名称
+
+**CreateCollectionOptions**
+
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/CreateCollectionOptions.html)
+
+**Collection**
+
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/classes/Collection.html)
+
+**示例**
 
 ```js
-待补充
+const db = await uniCloud.databaseForNative()
+
+// 创建名为 book 的集合
+await db.createCollection('book')
 ```
 
-**请求参数**
+#### 获取集合列表@get-collection-names
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+**API**
 
-**响应参数**
+`db.listCollections(filter?: Document, options?: ListCollectionsOptions): ListCollectionsCursor`
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+**Document**
 
-#### 新建表索引@create-index
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/BSON.Document.html)
 
-接口名：待补充
+**ListCollectionsOptions**
 
-**云端代码**
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/ListCollectionsOptions.html)
+
+**ListCollectionsCursor**
+
+`ListCollectionsCursor` 是一个游标对象，用于遍历集合列表。它提供了多种方法来处理查询结果，例如 `toArray()`、`forEach()` 等。
+
+- `toArray()`：将游标中的所有文档转换为数组。
+- 异步迭代器：可以使用 `for await...of` 循环来遍历游标中的文档。关于异步迭代器参考[AsyncIterator](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of)
+
+其他方法和属性可以参考 [ListCollectionsCursor](https://mongodb.github.io/node-mongodb-native/6.10/classes/ListCollectionsCursor.html)
+
+**示例**
 
 ```js
-待补充
+const db = await uniCloud.databaseForNative()
+
+// 获取集合列表 (toArray)
+const collections = await db.listCollections().toArray()
+console.log(collections)
+
+// 获取集合列表 (异步迭代)
+const collections = db.listCollections()
+for await (const collection of collections) {
+  console.log(collection)
+}
+
+// 仅查询集合名称
+const onlyNameCollections = await db.listCollections({}, { nameOnly: true }).toArray()
+console.log(onlyNameCollections)
 ```
 
-**请求参数**
+#### 新建集合索引@create-index
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+**API**
 
-**响应参数**
+`collection.createIndex(indexSpec: IndexSpecification, options?: CreateIndexesOptions): Promise<string>`
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+**IndexSpecification**
 
-#### 查看表索引@get-indexes
+`IndexSpecification` 是一个对象，定义了索引的字段和排序方式。它的键是要索引的字段名，值是排序方式（1 表示升序，-1 表示降序，2dsphere 表示地理空间索引，2d 表示二维索引等）。
 
-接口名：待补充
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/IndexSpecification.html)
 
-**云端代码**
+**CreateIndexesOptions**
+
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/CreateIndexesOptions.html)
+
+**示例**
 
 ```js
-待补充
+const db = await uniCloud.databaseForNative()
+const collection = db.collection('book')
+
+// 创建索引（单字段索引）
+await collection.createIndex({ title: 1 })
+
+// 自定义索引名称
+await collection.createIndex({ title: 1 }, { name: 'title_index' })
+
+// 创建唯一索引
+await collection.createIndex({ title: 1 }, { unique: true })
+
+// 创建地理空间索引
+await collection.createIndex({ location: '2dsphere' })
+
+// 后台创建索引
+await collection.createIndex({ title: 1 }, { background: true })
+
+// 创建索引（复合索引）
+await collection.createIndex({ title: 1, author: -1 })
 ```
 
-**请求参数**
+#### 获取集合索引@get-indexes
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+**API**
 
-**响应参数**
+`collection.listIndexes(options?: ListIndexesOptions): ListIndexesCursor`
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+**ListIndexesOptions**
 
-#### 删除表指定索引@drop-index
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/types/ListIndexesOptions.html)
 
-接口名：待补充
+**ListIndexesCursor**
 
-**云端代码**
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/classes/ListIndexesCursor.html)
+
+**示例**
 
 ```js
-待补充
+const db = await uniCloud.databaseForNative()
+const collection = db.collection('book')
+
+// 获取索引列表 (toArray)
+const indexes = await collection.listIndexes().toArray()
+console.log(indexes)
 ```
 
-**请求参数**
+#### 删除集合索引@drop-index
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
+**API**
+`collection.dropIndex(indexName: string, options?: CommandOperationOptions): Promise<Document>`
 
-**响应参数**
+**CommandOperationOptions**
 
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/CommandOperationOptions.html)
+
+**示例**
+
+```js
+const db = await uniCloud.databaseForNative()
+const collection = db.collection('book')
+
+// 删除索引
+await collection.dropIndex('title_index')
+```
+
+**注意**
+
+1. _id 索引是MongoDB默认创建的索引，不可以删除。
 
 #### 删除表所有索引@drop-indexes
 
-接口名：待补充
+**API**
 
-**云端代码**
+`collection.dropIndexes(options?: CommandOperationOptions): Promise<boolean>`
 
-```js
-待补充
-```
+**CommandOperationOptions**
 
-**请求参数**
+[参考](https://mongodb.github.io/node-mongodb-native/6.10/interfaces/CommandOperationOptions.html)
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
-
-**响应参数**
-
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
-
-#### 查看库列表@list-databases
-
-接口名：待补充
-
-**云端代码**
+**示例**
 
 ```js
-待补充
+const db = await uniCloud.databaseForNative()
+const collection = db.collection('book')
+
+// 删除所有索引
+await collection.dropIndexes()
 ```
 
-**请求参数**
+**注意**
 
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
-
-**响应参数**
-
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
-
-#### 执行查询计划@explain
-
-接口名：待补充
-
-**云端代码**
-
-```js
-待补充
-```
-
-**请求参数**
-
-|参数名	|类型		|必填	|默认值	|说明	|
-|:-:		|:-:		|:-:	|:-:		|:-		|
-|待补充	|string	|是		|-			|	待补充		|
-
-**响应参数**
-
-|字段		|类型	|说明			|
-|:-:		|:-:	|:-				|
-|待补充	|string| 待补充	|
+1. _id 索引是MongoDB默认创建的索引，删除所有索引时不会删除 _id 索引。
 
 ## 授权绑定空间@space-auth
 
@@ -280,4 +308,4 @@
 
 ### 使用扩展数据库后，我原先的项目代码是否需要修改？@q1
 
-不需要修改，只需要关联扩展数据库的扩展库，并重新上传云函数和JQL的JS扩展即可，详情见[启用uni-cloud-ext-mongodb扩展库](#use-in-function)
+不需要修改，只需要关联扩展数据库的扩展库，并重新上传云函数和JQL的JS扩展即可，详情见[在项目中启用扩展数据库](#use-in-function)
