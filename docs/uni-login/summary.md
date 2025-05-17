@@ -90,8 +90,6 @@ uni.login({
 
 ## 开通
 
-### 开通uni一键登录服务
-
 开发者需要登录[uniCloud控制台](https://unicloud.dcloud.net.cn/pages/uni-login/login-account)，申请开通一键登录服务。
 
 详细步骤参考：[一键登录服务开通指南](https://doc.dcloud.net.cn/uniCloud/uni-login/service)
@@ -103,18 +101,15 @@ uni.login({
 - `鸿蒙` 不支持使用基座运行到手机调试，需要在`申请开通`一键登录服务后，在`应用管理`添加应用；将所添加应用的包名填写到 `manifest` 中，然后运行到手机上调试查看效果
 :::
 
+需要注意的是，一键登录在客户端获取 `access_token` 后，必须通过 [uniCloud云函数](https://doc.dcloud.net.cn/uniCloud/uni-login/dev.html) 换取手机号码。在uniCloud云函数中换取手机号后，你可以灵活使用：
 
-### 开通uniCloud服务
-
-一键登录在客户端获取 `access_token` 后，必须在 [uniCloud](https://doc.dcloud.net.cn/uniCloud/uni-login/dev.html) 换取手机号码。
-
-在uniCloud的云函数中拿到手机号后，可以直接使用，也可以再转给传统服务器处理，也可以通过[云函数url化](https://uniapp.dcloud.io/uniCloud/http)方式生成普通的http接口给5+ App使用。
+- 如果你的后端业务基于uniCloud开发的，则可以直接在uniClodu代码中使用；
+- 如果你的后端业务基于传统java/php等开发的，你可以将获取到的手机号转发给传统服务器处理；
+- 可以通过[云函数url化](https://uniapp.dcloud.io/uniCloud/http)方式生成普通的http接口给5+ App（wap2app）项目使用。
 
 ::: warning 注意
-**虽然一键登录需要uniCloud，但并不要求开发者把所有的后台服务都迁移到uniCloud**
+	**虽然一键登录需要uniCloud，但并不要求开发者把所有的后台服务都迁移到uniCloud**
 :::
-
-服务器API详见：[uniCloud云函数中使用一键登录](https://doc.dcloud.net.cn/uniCloud/uni-login/dev)
 
 uniCloud产生的费用对于一键登陆可以忽略，[详见](https://doc.dcloud.net.cn/uniCloud/uni-login/price)
 
