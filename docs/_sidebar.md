@@ -68,6 +68,7 @@
   * [uni-id-common](./uni-id/cloud-common.md)
   * [老版uni-id 3.x文档](./uni-id/old.md)
 * uni手机号一键登录
+  * [综述](uni-login/summary.md)
   * [费用说明](uni-login/price.md)
   * [开通服务](uni-login/service.md)
   * [开发文档](uni-login/dev.md)
