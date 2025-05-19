@@ -4,7 +4,7 @@
 
 扩展数据库是DCloud推出的用来解决内置数据库现有问题的解决方案。
 
-> 欢迎进入[扩展数据库专属咨询群](https://im.dcloud.net.cn/index.html#/?business_type=ext-mongodb)
+> 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
 
 ## 产品优势
 

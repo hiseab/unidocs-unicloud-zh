@@ -35,7 +35,7 @@
 **注意：需要先在扩展数据库控制台授权空间后，此空间才能使用**
 
 ```js
-uniCloud.database({
+const db = uniCloud.database({
   id: "数据库实ID"
 })
 ```
@@ -43,7 +43,16 @@ uniCloud.database({
 ### 切换数据库@switch-database
 
 ```js
-uniCloud.database({
+const db = uniCloud.database({
+  database: "数据库实例下的数据库名称"
+})
+```
+
+### 切换数据库实例和库@switch-database
+
+```js
+const db = uniCloud.database({
+  id: "数据库实ID",
   database: "数据库实例下的数据库名称"
 })
 ```
@@ -70,13 +79,14 @@ Db 实例是 MongoDB 的数据库对象，提供了对数据库的操作方法�
 
 ```js
 // 获取默认数据库实例
-const db = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative()
 
 // 切换数据库
-const db = await uniCloud.databaseForNative({
+const dbNative = await uniCloud.databaseForNative({
    database: "数据库名称",
 })
 ```
+
 #### MongoDB 基本概念
 
 - **数据库**： MongoDB 存储数据的基本单位，类似于关系型数据库中的数据库。
@@ -106,10 +116,10 @@ const db = await uniCloud.databaseForNative({
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative()
 
 // 创建名为 book 的集合
-await db.createCollection('book')
+await dbNative.createCollection('book')
 ```
 
 #### 获取集合列表@get-collection-names
@@ -138,20 +148,20 @@ await db.createCollection('book')
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative()
 
 // 获取集合列表 (toArray)
-const collections = await db.listCollections().toArray()
+const collections = await dbNative.listCollections().toArray()
 console.log(collections)
 
 // 获取集合列表 (异步迭代)
-const collections = db.listCollections()
+const collections = dbNative.listCollections()
 for await (const collection of collections) {
   console.log(collection)
 }
 
 // 仅查询集合名称
-const onlyNameCollections = await db.listCollections({}, { nameOnly: true }).toArray()
+const onlyNameCollections = await dbNative.listCollections({}, { nameOnly: true }).toArray()
 console.log(onlyNameCollections)
 ```
 
@@ -174,8 +184,8 @@ console.log(onlyNameCollections)
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
-const collection = db.collection('book')
+const dbNative = await uniCloud.databaseForNative()
+const collection = dbNative.collection('book')
 
 // 创建索引（单字段索引）
 await collection.createIndex({ title: 1 })
@@ -213,8 +223,8 @@ await collection.createIndex({ title: 1, author: -1 })
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
-const collection = db.collection('book')
+const dbNative = await uniCloud.databaseForNative()
+const collection = dbNative.collection('book')
 
 // 获取索引列表 (toArray)
 const indexes = await collection.listIndexes().toArray()
@@ -233,8 +243,8 @@ console.log(indexes)
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
-const collection = db.collection('book')
+const dbNative = await uniCloud.databaseForNative()
+const collection = dbNative.collection('book')
 
 // 删除索引
 await collection.dropIndex('title_index')
@@ -257,8 +267,8 @@ await collection.dropIndex('title_index')
 **示例**
 
 ```js
-const db = await uniCloud.databaseForNative()
-const collection = db.collection('book')
+const dbNative = await uniCloud.databaseForNative()
+const collection = dbNative.collection('book')
 
 // 删除所有索引
 await collection.dropIndexes()
@@ -276,11 +286,11 @@ await collection.dropIndexes()
 
 选择对应的数据库，进入详情后，再点击左侧菜单-空间授权管理
 
-![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/cfec1540-0aef-403e-8534-f3eec4c75243.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/320a108a-4906-4a42-9a4c-a8ddedb0d630.png)
 
 在弹窗中输入对应的信息，如下图所示
 
-![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/97f34fdb-3e90-4e5c-88e7-9c1575ac07ca.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/3160d89e-4456-4e51-b179-a3b7b532b989.png)
 
 ## 性能监控@monitor
 
@@ -307,6 +317,12 @@ await collection.dropIndexes()
 进入扩展数据库详情页，点击左侧菜单-IP白名单设置
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/0d62dc80-e2aa-4c29-b3a8-f51519d75742.png)
+
+## 成员管理@member
+
+进入扩展数据库详情页，点击左侧菜单-成员管理
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/b2339e13-c015-4ead-8e00-f4c84fd18e39.png)
 
 ## 常见问题@question
 
