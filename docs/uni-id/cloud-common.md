@@ -81,7 +81,7 @@ module.exports = {
 这里就涉及到安全问题，有一句话叫做：“前端传递的参数都是不可信任的”。比如：你去银行取款，柜台会要求出示你的身份证来证明你是谁，而不是你直接告诉银行柜台你是谁就管用。否则这是一个极大的安全漏洞。
 综上所述：所有服务端操作涉及账户信息相关内容，都需要使用token来获得，而不是使用前端传递的参数。
 
-用法：`uniIDIns.checkToken(String token, Object checkTokenOptions)`
+用法：`await uniIDIns.checkToken(String token, Object checkTokenOptions)`
 
 **参数说明**
 
