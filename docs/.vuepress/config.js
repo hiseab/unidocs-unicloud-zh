@@ -1,11 +1,16 @@
 const path = require('path');
 const { slugify } = require('@vuepress/shared-utils')
 const highlight = require('@vuepress/markdown/lib/highlight')
-const translatePlugin = require('./markdown/translate')
-const headerPlugin = require('./markdown/header')
-const createSidebar = require('./markdown/createSidebar')
 const { simplifySlugText } = require('./utils')
 const copyOptions = require('./config/copy');
+const {
+  translate,
+  header,
+  enhanceMd,
+  createSidebar,
+  normalizeLink,
+  createLLMSText,
+} = require('@dcloudio/docs-utils')
 
 const base = '/uniCloud/'
 
@@ -39,7 +44,7 @@ const config = {
   themeConfig: {
     titleLogo: 'https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/unicloudlogo.png',
     logo: 'https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/logo.png',
-    sidebar: createSidebar(),
+    sidebar: createSidebar(path.resolve(__dirname, '../'), __dirname, 'https://doc.dcloud.net.cn/uniCloud'),
     sidebarDepth: 0,
     nextLinks: false,
     prevLinks: false,
@@ -86,19 +91,16 @@ const config = {
 
       config
         .plugin('translate')
-        .use(translatePlugin)
+        .use(translate)
         .end()
         .plugin('convert-header')
-        .use(headerPlugin)
+        .use(header)
         .end()
-        .plugin('normallize-link')
-        .use(require('./markdown/normallizeLink'))
+        .plugin('normalize-link')
+        .use(normalizeLink, [{ base }])
         .end()
-				.plugin('img-add-attrs')
-				.use(require('./markdown/img-add-attrs'))
-        .end()
-        .plugin('add-base-to-md')
-        .use(require('./markdown/add-base-to-md'), [{ base }])
+				.plugin('enhance-md')
+				.use(enhanceMd)
     }
   },
   chainWebpack (config, isServer) {
@@ -109,7 +111,8 @@ const config = {
   },
   patterns: ['**/!(_sidebar).md', '**/*.vue'],
   plugins: [
-    ["vuepress-plugin-juejin-style-copy", copyOptions]
+    ["vuepress-plugin-juejin-style-copy", copyOptions],
+    [createLLMSText]
   ],
   /**
    *
