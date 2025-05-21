@@ -1,9 +1,9 @@
 
 ## 业务开通@open
 
-1. 登录[uniCloud web控制台](https://unicloud.dcloud.net.cn/)
+1. 登录[uniCloud web控制台](https://unicloud.dcloud.net.cn) 或直接进入[扩展数据库首页](https://unicloud.dcloud.net.cn/pages/ext-mongodb/home)
 
-2. 点击左上方服务器空间，切换到扩展数据库，如下图所示，首次进入后，需要点击同意用户协议
+2. 如果是先进控制台首页，则点击左上方服务空间，切换到扩展数据库，如下图所示，首次进入后，需要点击同意用户协议
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/44b7006e-2165-4a05-817e-aa6450fcd8a8.png)
 
