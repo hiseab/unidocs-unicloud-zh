@@ -4,8 +4,6 @@
 
 [uniCloud官网](https://doc.dcloud.net.cn/uniCloud/)自2020年推出，主打全栈+serverless云。
 
-uniCloud的服务器运行库和支付宝云、阿里云、腾讯云的serverless资源整合在一起，面向开发者提供。
-
 虽然serverless有很多优势，如弹性扩容、免运维。但很多开发者因为自身IT政策、历史资产、serverless的灵活性限制而无法使用uniCloud。
 
 DCloud于2024年对外发布了`uni云开发`软件，它的产品形态变成了一个服务器软件，不再绑定serverless云，所以产品名称也去掉了`cloud`。开发者可以把这套软件安装在自己的服务器使用。
