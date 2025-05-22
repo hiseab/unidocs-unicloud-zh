@@ -5,8 +5,18 @@
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
 ::: warning 注意
-需要 HBuilderX 4.72+ 的版本（暂未发版）才能进行此操作，如低于此版本，请进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)获取操作方法
+需要 HBuilderX 4.72+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
 :::
+
+> 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
+
+## 查看手动升级HBuilderX教程@upgrade
+
+1. 下载压缩包 [unicloud.zip](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/zip/unicloud.zip )
+2. 复制 unicloud.zip 到{{HBuilderX安装目录}}/HBuilderX/plugins 目录下
+3. 右键 unicloud.zip，提取到当前位置，当出现弹窗是否需要替换文件时，点全部替换
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/e93ce725-1c22-4fd4-b8ef-c669f7276859.png)
 
 ### 云函数/云对象操作步骤@use-in-function
 
