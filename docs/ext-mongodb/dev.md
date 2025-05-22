@@ -1,6 +1,6 @@
 # 开发指南
 
-## 在项目中启用扩展数据库@use-in-function
+## 在项目中启用扩展数据库@use-in
 
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
@@ -8,29 +8,39 @@
 需要 HBuilderX 4.72+ 的版本（暂未发版）才能进行此操作，如低于此版本，请进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)获取操作方法
 :::
 
-**云函数/云对象操作步骤：**
+### 云函数/云对象操作步骤@use-in-function
 
-1. 在云函数/云对象上右键
-2. 点击-管理公共模块或扩展库依赖
+**在云函数或云对象中使用扩展数据库，需要进行如下操作：**
 
-   ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161546857.png)
+1. 在 `云函数/云对象` 上右键，并点击 - 管理公共模块或扩展库依赖
 
-3. 勾选uni-cloud-ext-database扩展库
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161546857.png)
+
+2. 勾选 `uni-cloud-ext-database` 扩展库
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161550180.png)
 
-**云数据库（clientDB）操作步骤：**
+3. 上传云函数/云对象
 
-1. 在 `uniCloud/database` 目录右键
-2. 点击 - 配置Shema扩展JS的公共模块或扩展库
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/8088839b-ba43-4282-8fe4-454252831261.png)
+
+### 云数据库（clientDB）操作步骤@use-in-jql
+
+**如果你还使用了clinetDB或JQL，还需要进行如下操作：**
+
+1. 在 `uniCloud/database` 目录右键，并点击 - 配置Shema扩展JS的公共模块或扩展库
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161549464.png)
 
-3. 勾选uni-cloud-ext-database扩展库
+2. 勾选 `uni-cloud-ext-database` 扩展库
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161550769.png)
 
-## API@api
+3. 再在 `uniCloud/database` 目录右键，并点击 - 上传Schema扩展Js的配置
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/976b47fa-015f-40ef-ad05-f37fa22c0ab1.png)
+
+## 扩展数据库独有API@api
 
 扩展数据库除了[内置数据库](https://doc.dcloud.net.cn/uniCloud/cf-database.html#get-collection)拥有的API之外，还拥有以下特殊API
 
@@ -39,26 +49,29 @@
 **注意：需要先在扩展数据库控制台授权空间后，此空间才能使用**
 
 ```js
+// 返回的db对象就是连接指定数据库实例的db对象
 const db = uniCloud.database({
-  id: "数据库实ID"
-})
+	id: "数据库实例ID"
+});
 ```
 
 ### 切换数据库@switch-database
 
 ```js
+// 返回的db对象就是连接指定库名的db对象
 const db = uniCloud.database({
-  database: "数据库实例下的数据库名称"
-})
+	database: "数据库实例下的数据库名称"
+});
 ```
 
 ### 切换数据库实例和库@switch-database
 
 ```js
+// 返回的db对象就是连接指定数据库实例且指定了库名的db对象
 const db = uniCloud.database({
-  id: "数据库实ID",
-  database: "数据库实例下的数据库名称"
-})
+	id: "数据库实例ID",
+	database: "数据库实例下的数据库名称"
+});
 ```
 
 ### 获取原生MongoDB操作对象@get-native-db
@@ -83,12 +96,12 @@ Db 实例是 MongoDB 的数据库对象，提供了对数据库的操作方法�
 
 ```js
 // 获取默认数据库实例
-const dbNative = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative();
 
 // 切换数据库
 const dbNative = await uniCloud.databaseForNative({
-   database: "数据库名称",
-})
+	database: "数据库名称",
+});
 ```
 
 #### MongoDB 基本概念
@@ -120,10 +133,10 @@ const dbNative = await uniCloud.databaseForNative({
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative();
 
 // 创建名为 book 的集合
-await dbNative.createCollection('book')
+await dbNative.createCollection('book');
 ```
 
 #### 获取集合列表@get-collection-names
@@ -152,21 +165,21 @@ await dbNative.createCollection('book')
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
+const dbNative = await uniCloud.databaseForNative();
 
 // 获取集合列表 (toArray)
-const collections = await dbNative.listCollections().toArray()
-console.log(collections)
+const collections = await dbNative.listCollections().toArray();
+console.log(collections);
 
 // 获取集合列表 (异步迭代)
-const collections = dbNative.listCollections()
+const collections = dbNative.listCollections();
 for await (const collection of collections) {
-  console.log(collection)
+  console.log(collection);
 }
 
 // 仅查询集合名称
-const onlyNameCollections = await dbNative.listCollections({}, { nameOnly: true }).toArray()
-console.log(onlyNameCollections)
+const onlyNameCollections = await dbNative.listCollections({}, { nameOnly: true }).toArray();
+console.log(onlyNameCollections);
 ```
 
 #### 新建集合索引@create-index
@@ -188,26 +201,26 @@ console.log(onlyNameCollections)
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
-const collection = dbNative.collection('book')
+const dbNative = await uniCloud.databaseForNative();
+const collection = dbNative.collection('book');
 
 // 创建索引（单字段索引）
-await collection.createIndex({ title: 1 })
+await collection.createIndex({ title: 1 });
 
 // 自定义索引名称
-await collection.createIndex({ title: 1 }, { name: 'title_index' })
+await collection.createIndex({ title: 1 }, { name: 'title_index' });
 
 // 创建唯一索引
-await collection.createIndex({ title: 1 }, { unique: true })
+await collection.createIndex({ title: 1 }, { unique: true });
 
 // 创建地理空间索引
-await collection.createIndex({ location: '2dsphere' })
+await collection.createIndex({ location: '2dsphere' });
 
 // 后台创建索引
-await collection.createIndex({ title: 1 }, { background: true })
+await collection.createIndex({ title: 1 }, { background: true });
 
 // 创建索引（复合索引）
-await collection.createIndex({ title: 1, author: -1 })
+await collection.createIndex({ title: 1, author: -1 });
 ```
 
 #### 获取集合索引@get-indexes
@@ -227,12 +240,12 @@ await collection.createIndex({ title: 1, author: -1 })
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
-const collection = dbNative.collection('book')
+const dbNative = await uniCloud.databaseForNative();
+const collection = dbNative.collection('book');
 
 // 获取索引列表 (toArray)
-const indexes = await collection.listIndexes().toArray()
-console.log(indexes)
+const indexes = await collection.listIndexes().toArray();
+console.log(indexes);
 ```
 
 #### 删除集合索引@drop-index
@@ -247,11 +260,11 @@ console.log(indexes)
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
-const collection = dbNative.collection('book')
+const dbNative = await uniCloud.databaseForNative();
+const collection = dbNative.collection('book');
 
 // 删除索引
-await collection.dropIndex('title_index')
+await collection.dropIndex('title_index');
 ```
 
 **注意**
@@ -271,11 +284,11 @@ await collection.dropIndex('title_index')
 **示例**
 
 ```js
-const dbNative = await uniCloud.databaseForNative()
-const collection = dbNative.collection('book')
+const dbNative = await uniCloud.databaseForNative();
+const collection = dbNative.collection('book');
 
 // 删除所有索引
-await collection.dropIndexes()
+await collection.dropIndexes();
 ```
 
 **注意**
