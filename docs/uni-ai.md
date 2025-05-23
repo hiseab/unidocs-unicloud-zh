@@ -579,7 +579,7 @@ const res = await mediaManager.getGeneratedImage({
 })
 ```
 
-### 获取临时鉴权 token
+### 获取临时鉴权 token@get-temp-token
 
 > 为了保证在前端调用大模型时不暴露服务商的apiKey信息，uni-ai提供了获取临时鉴权 token 接口。
 > 前端调用此接口获取临时 token 后，使用临时 token 调用服务商的api。
