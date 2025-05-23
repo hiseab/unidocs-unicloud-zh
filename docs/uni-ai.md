@@ -40,16 +40,16 @@ LLM不等于ai的全部，除了LLM，还有ai生成图片等其他模型。
 
 **参数说明GetLLMManagerOptions**
 
-|参数				|类型		|必填																														|默认值	| 说明																																																																						                                                                                                 |
-|---				|---		|---																														|---		|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)																											 |
-|apiKey			|string	|使用uni-ai计费网关时不填。使用自己的key时必填									|-			| llm服务商的apiKey。																																																														                                                                                             |
-|endpoint		|string	|使用uni-ai计费网关时不填。使用自己的azure账户时必填						|-			| azure服务端点，在azure创建ai服务时获取																																																					                                                                                           |
-|groupId		|string	|使用uni-ai计费网关时不填。使用自己的minimax账户时必填					|-			| minimax的groupId参数。																																																													                                                                                          |
-|accessToken|string	|baidu必填																											|-			| llm服务商的accessToken。如何获取请参考：[百度AI鉴权认证机制](https://ai.baidu.com/ai-doc/REFERENCE/Ck3dwjhhu)，需确保已开通相关接口的调用权限	                                                                |
-|proxy			|string	|使用国外openai时必填，其他情况不填															|-			| 可有效连接openai服务器的、可被uniCloud云函数连接的代理服务器地址。格式为IP或域名，域名不包含http前缀，协议层面仅支持https。配置为`openai`时必填                                                                                 |
-|appId			|string	|使用uni-ai计费网关时，部分情况必填（见后），使用讯飞账户时必填	|-			| 客户端manifest.json内的appId，部分场景下（云函数url化、定时触发）云函数/云对象无法获取客户端appId，需要通过此参数传递													                                                                                    |
-|apiSecret	|string	|讯飞必填																												|-			| llm服务商的apiSecret。																																																													                                                                                           |
+|参数				|类型		|必填																														|默认值	| 说明																																																																						                                                                                                                                                  |
+|---				|---		|---																														|---		|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)、`aliyun-bailian`（aliyun-bailian新增与HBuilderX 4.71）																										 |
+|apiKey			|string	|使用uni-ai计费网关时不填。使用自己的key时必填									|-			| llm服务商的apiKey。																																																														                                                                                                                                              |
+|endpoint		|string	|使用uni-ai计费网关时不填。使用自己的azure账户时必填						|-			| azure服务端点，在azure创建ai服务时获取																																																					                                                                                                                                            |
+|groupId		|string	|使用uni-ai计费网关时不填。使用自己的minimax账户时必填					|-			| minimax的groupId参数。																																																													                                                                                                                                           |
+|accessToken|string	|baidu必填																											|-			| llm服务商的accessToken。如何获取请参考：[百度AI鉴权认证机制](https://ai.baidu.com/ai-doc/REFERENCE/Ck3dwjhhu)，需确保已开通相关接口的调用权限	                                                                                                                 |
+|proxy			|string	|使用国外openai时必填，其他情况不填															|-			| 可有效连接openai服务器的、可被uniCloud云函数连接的代理服务器地址。格式为IP或域名，域名不包含http前缀，协议层面仅支持https。配置为`openai`时必填                                                                                                                                  |
+|appId			|string	|使用uni-ai计费网关时，部分情况必填（见后），使用讯飞账户时必填	|-			| 客户端manifest.json内的appId，部分场景下（云函数url化、定时触发）云函数/云对象无法获取客户端appId，需要通过此参数传递													                                                                                                                                     |
+|apiSecret	|string	|讯飞必填																												|-			| llm服务商的apiSecret。																																																													                                                                                                                                            |
 
 大语言模型的推理需要消耗很高的GPU算力，调用大模型需要在模型厂商处注册账户和付费。
 
@@ -236,14 +236,15 @@ DCloud在[uni-ai-chat](https://uniapp.dcloud.net.cn/uniCloud/uni-ai-chat.html)�
 
 如果您需要非常精准的问答，且不在乎成本，推荐使用`gpt-4`。如果是普通的文章内容生成、续写，大多数模型均可胜任。
 
-| 服务商													       |接口						| 模型																																											                                        |
-|------------------------|---						|--------------------------------------------------------------------------------------|
-| openai													    |chatCompletion	| gpt-4、gpt-4-0314、gpt-4-32k、gpt-4-32k-0314、gpt-3.5-turbo（默认值）、gpt-3.5-turbo-0301	     |
-| minimax												    |chatCompletion	| abab4-chat、abab5-chat（默认值）、abab6.5s-chat																						                       |
-| azure（通过uni-ai计费网关调用）	 |chatCompletion	| gpt-3.5-turbo（默认值）																																		                                 |
-| baidu（文心千帆）							     |chatCompletion	| ERNIE-Bot（默认值）、ERNIE-Bot-turbo																											                            |
-| ifly							            |chatCompletion	| lite（默认值）、generalv3、pro-128k、generalv3.5、max-32k、4.0Ultra																											 |
-| deepseek							        |chatCompletion	| deepseek-chat（默认值）、deepseek-reasoner																											                      |
+| 服务商													       | 接口						        | 模型																																											                                        |
+|------------------------|-----------------|--------------------------------------------------------------------------------------|
+| openai													    | chatCompletion	 | gpt-4、gpt-4-0314、gpt-4-32k、gpt-4-32k-0314、gpt-3.5-turbo（默认值）、gpt-3.5-turbo-0301	     |
+| minimax												    | chatCompletion	 | abab4-chat、abab5-chat（默认值）、abab6.5s-chat																						                       |
+| azure（通过uni-ai计费网关调用）	 | chatCompletion	 | gpt-3.5-turbo（默认值）																																		                                 |
+| baidu（文心千帆）							     | chatCompletion	 | ERNIE-Bot（默认值）、ERNIE-Bot-turbo																											                            |
+| ifly							            | chatCompletion	 | lite（默认值）、generalv3、pro-128k、generalv3.5、max-32k、4.0Ultra																											 |
+| deepseek							        | chatCompletion	 | deepseek-chat（默认值）、deepseek-reasoner																											                      |
+| aliyun-bailian							  | chatCompletion	 | 支持[阿里云百炼模型广场](https://bailian.console.aliyun.com)所有模型																											     |
 
 **模型最大上下文token数、字数限制**
 
@@ -576,6 +577,68 @@ const res = await mediaManager.getGeneratedImage({
   version: 1,
   taskId: 123456,
 })
+```
+
+### 获取临时鉴权 token
+
+> 为了保证在前端调用大模型时不暴露服务商的apiKey信息，uni-ai提供了获取临时鉴权 token 接口。
+> 前端调用此接口获取临时 token 后，使用临时 token 调用服务商的api。
+
+:::warning 注意
+此接口目前仅支持阿里云百炼服务商
+:::
+
+用法：`llmManager.getTempToken()`
+
+**getToken方法返回值**
+
+| 参数        | 类型     | 必备 | 默认值	 | 说明                   | 兼容性说明       |
+|-----------|--------|----|------|----------------------|-------------|
+| token     | string | 是  | -    | 临时鉴权 token，有效期为 60 秒 | 仅阿里云百炼服务商支持 |
+| expiresAt | number | 是  | -    | token过期时间，单位为毫秒      | 仅阿里云百炼服务商支持 |
+
+**示例**
+```js
+// 云函数(getToken)
+exports.main = function getToken () {
+	const llmManager = uniCloud.ai.getLLMManager({
+		provider: 'aliyun-bailian',
+		apiKey: '', // 此 apiKey 为阿里云百炼控制台创建的 apiKey
+	})
+	
+	return llmManager.getTempToken()
+}
+
+// 客户端
+const res = await uniCloud.callFunction({
+	name: 'getToken'
+})
+const {token: apiKey} = res.result
+
+// 请求服务商的api
+const requestTask = uni.request({
+	url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+	header: {
+    	Authorization: `Bearer ${apiKey}`,
+	},
+	data: {
+    	model: 'qwen3-32b',
+    	messages: [
+			{
+        		role: 'user',
+				content: '你好？'
+			}
+		]
+	},
+	dataType: "json",
+	success(res) {
+		console.log(res.data)
+	},
+	fail(err) {
+		reject(err)
+	}
+})
+
 ```
 
 ### 错误码@err-code
