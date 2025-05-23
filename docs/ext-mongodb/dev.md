@@ -5,7 +5,7 @@
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
 ::: warning 注意
-需要 HBuilderX 4.72+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
+需要 HBuilderX 4.71+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
 :::
 
 > 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
