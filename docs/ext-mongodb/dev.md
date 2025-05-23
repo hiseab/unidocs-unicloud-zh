@@ -366,3 +366,21 @@ await collection.dropIndexes();
 ### 使用扩展数据库后，我原先的项目代码是否需要修改？@q1
 
 不需要修改，只需要关联扩展数据库的扩展库，并重新上传云函数和JQL的JS扩展即可，详情见[在项目中启用扩展数据库](#use-in-function)
+
+### 内置数据库如何迁移到扩展数据库？@q2
+
+直接进入内置数据库控制台，点导出，然后使用扩展数据库的[数据库可视化管理工具](./mongodb-compass.md)，将导出的json文件导入即可，具体操作如下：
+
+1. 进入内置数据库控制台，点击-云数据库-选择对应的表-点导出，如下图所示（每个表都要这样操作一下）
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/53b35866-18f4-4862-82c3-c3f1c308e497.png)
+
+2. 在弹窗中，选择导出格式为JSON，然后点确定，等待导出，最终浏览器会自动下载。
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/c00b3878-20d1-44be-88b2-3cb3904c662b.png)
+
+3. 打开 `MongoDB Compass` 数据库可视化管理工具，选择对应的库，再选择对应的表，没有表就新建表，关于 `MongoDB Compass` 的操作帮助请[点击查看](./mongodb-compass.md)
+
+4. 选择对应的表后，再按下图所示导入第1步导出的JSON文件即可。
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/d666b834-8faf-4bf8-9757-751b9d6ec513.png)
