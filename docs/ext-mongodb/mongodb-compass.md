@@ -54,6 +54,12 @@ MongoDB官方提供了数据库可视化管理工具，该工具可以对数据�
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/f46803ba-f5ae-48e5-ac31-3fb5cbb95861.png)
 
+**创建唯一稀疏索引**
+
+唯一稀疏索引：即允许字段不存在，但如果存在，则值必须唯一的索引。可按如下图所示创建
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/f0767851-3ced-43bc-9eeb-345cc7755403.png)
+
 ## 特别注意@tips
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/f1b1c96c-b519-4a1d-a47d-bb8301afe0b5.png)
