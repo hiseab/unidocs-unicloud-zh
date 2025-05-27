@@ -10,7 +10,7 @@
 
 > 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
 
-## 查看手动升级HBuilderX教程@upgrade
+### 查看手动升级HBuilderX教程@upgrade
 
 1. 下载压缩包 [unicloud.zip](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/zip/unicloud.zip )
 2. 复制 unicloud.zip 到{{HBuilderX安装目录}}/HBuilderX/plugins 目录下
