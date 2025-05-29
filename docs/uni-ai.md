@@ -42,7 +42,7 @@ LLM不等于ai的全部，除了LLM，还有ai生成图片等其他模型。
 
 |参数				|类型		|必填																														|默认值	| 说明																																																																						                                                                                                                                                  |
 |---				|---		|---																														|---		|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)、`aliyun-bailian`（aliyun-bailian新增与HBuilderX 4.71）																										 |
+|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)、`aliyun-bailian`（aliyun-bailian新增于HBuilderX 4.71）																										 |
 |apiKey			|string	|使用uni-ai计费网关时不填。使用自己的key时必填									|-			| llm服务商的apiKey。																																																														                                                                                                                                              |
 |endpoint		|string	|使用uni-ai计费网关时不填。使用自己的azure账户时必填						|-			| azure服务端点，在azure创建ai服务时获取																																																					                                                                                                                                            |
 |groupId		|string	|使用uni-ai计费网关时不填。使用自己的minimax账户时必填					|-			| minimax的groupId参数。																																																													                                                                                                                                           |
@@ -581,6 +581,8 @@ const res = await mediaManager.getGeneratedImage({
 
 ### 获取临时鉴权 token@get-temp-token
 
+> 新增于HBuilderX 4.71
+>
 > 为了保证在前端调用大模型时不暴露服务商的apiKey信息，uni-ai提供了获取临时鉴权 token 接口。
 > 前端调用此接口获取临时 token 后，使用临时 token 调用服务商的api。
 
