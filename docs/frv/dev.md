@@ -707,7 +707,7 @@ uni-frv-external-co 只支持URL化方式访问，在调用之前需要在uniClo
 
 **鉴权说明**
 
-`uni-frv-external`提供的接口，默认开启了鉴权验证，在调用接口前需要配置`uni-cloud-secure`。
+`uni-frv-external-co`提供的接口，默认开启了鉴权验证。
 请求鉴权能力由 `uni-cloud-s2s` 公共模块提供，了解 `uni-cloud-s2s` [详见](../uni-cloud-s2s.md)
 
 支持以下两种认证方式，根据业务需求选择不同的认证方式
