@@ -288,7 +288,9 @@ uni-id:[dcloudAppid]:[platform]:[openid]:[access-token|user-access-token|session
 
 云对象`uni-open-bridge`上传到服务空间后，会每隔一个小时自动运行一次，从微信服务器获取相关凭据并保存到数据库。
 
-在数据库`opendb-open-data`中会看到数据。如开通redis则在redis的`uni-id`分组中查看（推荐开通redis以获取更好的性能）。
+在数据库`opendb-open-data`中会看到数据。需要在[uniCloud web控制台](https://unicloud.dcloud.net.cn/)--》云数据库中或在项目的uniCloud--》database目录下，**手动创建数据表`opendb-open-data`**。
+
+如开通redis则在redis的`uni-id`分组中查看（推荐开通redis以获取更好的性能）。
 
 如果异常，请在 [uniCloud Web控制台](https://unicloud.dcloud.net.cn/)，找到云函数/云对象 `uni-open-bridge` 检查运行日志。很可能是第一步或第二步的配置出错了。
 
