@@ -5,7 +5,8 @@
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
 ::: warning 注意
-需要 HBuilderX 4.71+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
+1. 需要 HBuilderX 4.71+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
+2. 云函数设置的Node.js版本需要 ≥ Nodejs16，推荐使用Nodejs18，[查看设置云函数Nodejs版本教程](#nodejs)
 :::
 
 > 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
@@ -17,6 +18,28 @@
 3. 右键 unicloud.zip，提取到当前位置，当出现弹窗是否需要替换文件时，点全部替换
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/e93ce725-1c22-4fd4-b8ef-c669f7276859.png)
+
+### 设置云函数Nodejs版本教程@nodejs
+
+打开云函数根目录的 `package.json` 文件，添加以下配置
+
+**设置为Nodejs18**
+
+```js
+"cloudfunction-config": {
+  ...你的其他配置
+  "runtime": "Nodejs18",
+}
+```
+
+**设置为Nodejs16**
+
+```js
+"cloudfunction-config": {
+  ...你的其他配置
+  "runtime": "Nodejs16",
+}
+```
 
 ### 云函数/云对象操作步骤@use-in-function
 
