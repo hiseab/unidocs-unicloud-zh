@@ -79,6 +79,9 @@ module.exports = {
 |cloudPath				|String		|否		|-			|云端文件路径（不填会自动生成）																	|
 |allowUpdate			|Boolean	|否		| false	|是否允许覆盖更新 true：可覆盖 false：仅新增，不可覆盖							|
 |fsizeLimit			|Number	|否		| -	| 限定上传文件大小最大值，单位Byte。超过限制上传文件大小的最大值会被判为上传失败，返回 413 状态码。值最大为1GB				|
+|expiresIn			|Number	|否		| 3600	| token的有效期，单位是秒，默认为1小时			|
+|mimeLimit			|String	|否		| -	| 限定用户上传的文件类型<br/>示例：<br/> `image/*` 表示只允许上传图片类型<br/>`image/jpeg;image/png` 表示只允许上传 jpg 和 png 类型的图片<br/>`!application/json;text/plain` 表示禁止上传 json 文本和纯文本。注意最前面的感叹号！			|
+
 
 **响应参数**
 
