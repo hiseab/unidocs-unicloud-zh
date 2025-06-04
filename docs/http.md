@@ -14,9 +14,6 @@ url化后需要注意以下几点
 
 本文档主要指导您如何在uniCloud web控制台管理和使用云函数URL化。
 
-**使用限制**
-
-- 腾讯云免费服务空间最多只支持配置10个云函数URL化地址
 
 ## 操作步骤@steps
 
@@ -53,7 +50,7 @@ url化后需要注意以下几点
 - 需要注意的是绑定的域名必须已经备案
 - 腾讯云单个服务空间可支持QPS收服务空间QPS限制，参考：[套餐资源](price.md#tencent-package)
 - 阿里云单个服务空间可支持被访问的最大 QPS 为1000（具体频次受函数并发限制）
-- 阿里云绑定自定义域名要求此域名在阿里云接入备案信息，参考：[新增备案信息](https://help.aliyun.com/document_detail/36926.html)
+- 阿里云、支付宝云绑定自定义域名要求此域名在阿里云接入备案信息，参考：[新增备案信息](https://help.aliyun.com/document_detail/36926.html)
 - 腾讯云绑定自定义域名要求此域名在腾讯云接入备案信息，参考：[新增备案信息](https://cloud.tencent.com/document/product/243/97669)
 
 如需要更高的QPS支持，请发邮件到service@dcloud.io申请，邮件模板参考：[申请解除限制邮件模板](price.md#apply-email-template)。若您还没有SSL证书，点此[快速获取](https://cloud.tencent.com/act/cps/redirect?redirect=33848&cps_key=c858f748f10419214b870236b5bb94c6)
@@ -424,6 +421,9 @@ module.exports = {
 - 腾讯云目前请求与响应有如下限制
   + 请求Body大小限制，文本不能超过100KB，二进制不能超过20MB。
   + 响应Body大小限制，不能超过6MB。
+- 支付宝云目前请求与响应有如下限制
+  + 请求Body大小限制，不能超过32MB。
+  + 响应Body大小限制，不能超过32MB。
 - url化场景下，path（云函数event.path、云对象httpInfo.path）表示以配置的url化路径为根路径的访问路径。以配置`/test`为云函数url化路径，访问`/test/a/b/c`时path为`/a/b/c`
 - 在URL化的场景无法获取客户端平台等信息，但是可以获取客户端IP、客户端userAgent
 - 接收到的post请求的请求体可能是被转成base64的，如果是这样需要进行一次转化。
