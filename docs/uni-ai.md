@@ -40,16 +40,16 @@ LLM不等于ai的全部，除了LLM，还有ai生成图片等其他模型。
 
 **参数说明GetLLMManagerOptions**
 
-|参数				|类型		|必填																														|默认值	| 说明																																																																						                                                                                                                                                  |
-|---				|---		|---																														|---		|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)、`aliyun-bailian`（aliyun-bailian新增于HBuilderX 4.71）																										 |
-|apiKey			|string	|使用uni-ai计费网关时不填。使用自己的key时必填									|-			| llm服务商的apiKey。																																																														                                                                                                                                              |
-|endpoint		|string	|使用uni-ai计费网关时不填。使用自己的azure账户时必填						|-			| azure服务端点，在azure创建ai服务时获取																																																					                                                                                                                                            |
-|groupId		|string	|使用uni-ai计费网关时不填。使用自己的minimax账户时必填					|-			| minimax的groupId参数。																																																													                                                                                                                                           |
-|accessToken|string	|baidu必填																											|-			| llm服务商的accessToken。如何获取请参考：[百度AI鉴权认证机制](https://ai.baidu.com/ai-doc/REFERENCE/Ck3dwjhhu)，需确保已开通相关接口的调用权限	                                                                                                                 |
-|proxy			|string	|使用国外openai时必填，其他情况不填															|-			| 可有效连接openai服务器的、可被uniCloud云函数连接的代理服务器地址。格式为IP或域名，域名不包含http前缀，协议层面仅支持https。配置为`openai`时必填                                                                                                                                  |
-|appId			|string	|使用uni-ai计费网关时，部分情况必填（见后），使用讯飞账户时必填	|-			| 客户端manifest.json内的appId，部分场景下（云函数url化、定时触发）云函数/云对象无法获取客户端appId，需要通过此参数传递													                                                                                                                                     |
-|apiSecret	|string	|讯飞必填																												|-			| llm服务商的apiSecret。																																																													                                                                                                                                            |
+|参数				|类型		|必填																														|默认值	| 说明																																																																						                                                                                                                                                                |
+|---				|---		|---																														|---		|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|provider		|string	|否																															|minimax| llm服务商，目前支持`openai`、`baidu`、`minimax`、`azure`（azure新增于HBuilderX 3.8.3）、`ifly`（ifly新增于HBuilderX 3.8.10）、`deepseek` (deepseek新增于HBuilderX 4.52)、`aliyun-bailian`、`qiniu`（aliyun-bailian、qiniu新增于HBuilderX 4.71）																										 |
+|apiKey			|string	|使用uni-ai计费网关时不填。使用自己的key时必填									|-			| llm服务商的apiKey。																																																														                                                                                                                                                            |
+|endpoint		|string	|使用uni-ai计费网关时不填。使用自己的azure账户时必填						|-			| azure服务端点，在azure创建ai服务时获取																																																					                                                                                                                                                          |
+|groupId		|string	|使用uni-ai计费网关时不填。使用自己的minimax账户时必填					|-			| minimax的groupId参数。																																																													                                                                                                                                                         |
+|accessToken|string	|baidu必填																											|-			| llm服务商的accessToken。如何获取请参考：[百度AI鉴权认证机制](https://ai.baidu.com/ai-doc/REFERENCE/Ck3dwjhhu)，需确保已开通相关接口的调用权限	                                                                                                                               |
+|proxy			|string	|使用国外openai时必填，其他情况不填															|-			| 可有效连接openai服务器的、可被uniCloud云函数连接的代理服务器地址。格式为IP或域名，域名不包含http前缀，协议层面仅支持https。配置为`openai`时必填                                                                                                                                                |
+|appId			|string	|使用uni-ai计费网关时，部分情况必填（见后），使用讯飞账户时必填	|-			| 客户端manifest.json内的appId，部分场景下（云函数url化、定时触发）云函数/云对象无法获取客户端appId，需要通过此参数传递													                                                                                                                                                   |
+|apiSecret	|string	|讯飞必填																												|-			| llm服务商的apiSecret。																																																													                                                                                                                                                          |
 
 大语言模型的推理需要消耗很高的GPU算力，调用大模型需要在模型厂商处注册账户和付费。
 
@@ -245,6 +245,7 @@ DCloud在[uni-ai-chat](https://uniapp.dcloud.net.cn/uniCloud/uni-ai-chat.html)�
 | ifly							            | chatCompletion	 | lite（默认值）、generalv3、pro-128k、generalv3.5、max-32k、4.0Ultra																											 |
 | deepseek							        | chatCompletion	 | deepseek-chat（默认值）、deepseek-reasoner																											                      |
 | aliyun-bailian							  | chatCompletion	 | 支持[阿里云百炼模型广场](https://bailian.console.aliyun.com)所有模型																											     |
+| qiniu							           | chatCompletion	 | 支持[七牛云模型广场](https://portal.qiniu.com/ai-inference/model)所有模型																											       |
 
 **模型最大上下文token数、字数限制**
 
