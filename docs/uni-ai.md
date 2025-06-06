@@ -245,7 +245,7 @@ DCloud在[uni-ai-chat](https://uniapp.dcloud.net.cn/uniCloud/uni-ai-chat.html)�
 | ifly							            | chatCompletion	 | lite（默认值）、generalv3、pro-128k、generalv3.5、max-32k、4.0Ultra																											 |
 | deepseek							        | chatCompletion	 | deepseek-chat（默认值）、deepseek-reasoner																											                      |
 | aliyun-bailian							  | chatCompletion	 | 支持[阿里云百炼模型广场](https://bailian.console.aliyun.com)所有模型																											     |
-| qiniu							           | chatCompletion	 | 支持[七牛云模型广场](https://portal.qiniu.com/ai-inference/model)所有模型																											       |
+| qiniu							           | chatCompletion	 | 支持[七牛云模型广场](https://www.qiniu.com/products/ai-token-api)所有模型																											       |
 
 **模型最大上下文token数、字数限制**
 
