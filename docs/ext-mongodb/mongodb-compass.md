@@ -4,11 +4,23 @@ MongoDB官方提供了数据库可视化管理工具，该工具可以对数据�
 
 ## 安装教程@install
 
-1. 前往MongoDB官方网站[https://www.mongodb.com/try/download/compass](https://www.mongodb.com/try/download/compass)下载工具，如下图所示
+1. 根据自己的操作系统下载对应的安装包
 
-![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/47a930de-3436-4b7a-913e-92bef7900c35.png)
+- [windows](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/mongodb-compass/mongodb-compass-1.46.2-win32-x64.exe)
 
-2. 下载完成后，打开文件直接安装即可
+- [mac-arm64](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/mongodb-compass/mongodb-compass-1.46.2-darwin-arm64.dmg)
+
+- [mac-x64](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/mongodb-compass/mongodb-compass-1.46.2-darwin-x64.dmg)
+
+2. 下载完成后，打开文件安装，安装成功后，打开软件如果有以下弹窗，需要按下图所示操作
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/c9753b38-8107-49ab-a7f4-051c61391c93.png)
+
+3. 最后再进入设置页面，隐私，去除下图4个勾，点保存（代表不自动升级），具体按下图操作
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/0478e22b-5661-4d4b-9e90-ee04675e9b22.png)
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/114ae01e-e9cb-4406-8bf3-80cb47dc141e.png)
 
 ## 使用教程@use
 
