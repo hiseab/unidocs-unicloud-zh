@@ -12,6 +12,8 @@ MongoDB官方提供了数据库可视化管理工具，该工具可以对数据�
 
 - mac-x64：[mongodb-compass-1.46.2-darwin-x64.dmg](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/mongodb-compass/mongodb-compass-1.46.2-darwin-x64.dmg)
 
+- linux：[mongodb-compass-1.46.2-linux-x64.tar.gz](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/mongodb-compass/mongodb-compass-1.46.2-linux-x64.tar.gz)
+
 2. 下载完成后，打开文件安装，安装成功后，打开软件如果有以下弹窗，需要按下图所示操作
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/c9753b38-8107-49ab-a7f4-051c61391c93.png)
