@@ -1,3 +1,9 @@
+#### 2025-06-12
+* 【重要】新增 扩展数据库MongoDB版。解决serverless云数据库的稳定性、语法兼容度、独立数据库工具管理等瓶颈问题 [文档](https://doc.dcloud.net.cn/uniCloud/ext-mongodb/intro.html)
+* 新增 uni-ai 阿里云百炼、七牛云模型服务商 [文档](https://doc.dcloud.net.cn/uniCloud/uni-ai.html#get-llm-manager)
+* 【重要】新增 uni-ai 支持客户端通过临时token直连LLM，避免云函数持续产生费用 [文档](https://doc.dcloud.net.cn/uniCloud/uni-ai.html#get-temp-token)
+* 修复 hx 执行`上传Schema扩展Js的配置`操作时失败会提示 undefined 的Bug
+
 #### 2025-04-03
 * 新增 软件版服务空间支持跨服务空间调用云函数
 * 修复 阿里云云数据库 updateAdnReturn 传入空间不会报错的Bug [详情](https://ask.dcloud.net.cn/question/206249)
