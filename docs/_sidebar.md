@@ -149,7 +149,16 @@
 * [开发者使用反馈](feedback.md)
 * [DCloud行业认证服务商](https://ask.dcloud.net.cn/article/39388)
 * [学习资料](learning.md)
-* [常见问题](faq.md)
+* 常见问题
+  * [uniCloud基础问题](faq.md)
+  * [计费相关问题](faq/billing.md)
+  * [云函数相关问题](faq/cf.md)
+  * [云数据库相关问题](faq/db.md)
+  * [云存储相关问题](faq/storage.md)
+  * [前端网页托管相关问题](faq/hosting.md)
+  * [开发相关问题](faq/dev.md)
+  * [安全相关问题](faq/security.md)
+  * [短信相关问题](faq/sms.md)
 * [已知问题](known-issue.md)
 * [微信云开发转uniCloud](wx2unicloud.md)
 <!-- * [阿里云公测版迁移正式版](aliyun-migrate-business.md) -->
