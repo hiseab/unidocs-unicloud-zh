@@ -127,18 +127,20 @@ uniCloud支持[前端网页托管](https://uniapp.dcloud.io/uniCloud/hosting)，
 	如果该域名可以访问，但是在该域名下操作连接阿里云或腾讯云的数据出现问题，那么也是阿里云或腾讯云出了问题。
 - bspapp.com，属于阿里云。如果该域名访问报错，说明阿里云serverless出故障了。
 - tencentcloudapi.com，属于腾讯云。如果该域名访问报错，说明腾讯云serverless出故障了。
+- cloudbasefunction.cn，属于支付宝云。如果该域名访问报错，说明支付宝云serverless出故障了。
 
 当然还有一种情况报错，其实是客户端的问题，包括浏览器的跨域问题，或者小程序的域名白名单问题，导致客户端无法连接uniCloud。这需要通过配置来解决，参考文档：[小程序和浏览器的域名访问配置](https://uniapp.dcloud.io/uniCloud/quickstart?id=useinmp)
 
 2. 通过测试系统判断故障点
 - [hello uniCloud 阿里云版](https://hellounicloud.dcloud.net.cn/#/)
 - [hello uniCloud 腾讯云版](https://hellounicloud.dcloud.net.cn/tcb/#/)
+- [hello uniCloud 支付宝云版](https://hellounicloud.dcloud.net.cn/alipay/#/)
 
 如果测试系统不正常，那就说明这家云厂商的服务出故障了。
 
-这2个系统是完全独立的，如果两个系统都故障了，那就是2家云厂商都故障了，而不是DCloud服务故障了。再次声明，发布后的服务，不连接DCloud的服务器。
+这几个系统是完全独立的，如果这几个系统都故障了，那就是云厂商都故障了，而不是DCloud服务故障了。再次声明，发布后的服务，不连接DCloud的服务器。
 
-当遇到uniCloud故障时，在uniCloud的QQ群或论坛里反馈即可。因为阿里云、腾讯云其实都有拨测系统，他们也会及时知道故障并解决的。
+当遇到uniCloud故障时，在uniCloud的IM群或论坛里反馈即可。因为云厂商其实都有拨测系统，他们也会及时知道故障并解决的。
 
 ### 常见错误@freq-error
 
