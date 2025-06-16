@@ -565,14 +565,6 @@ uni统计开源且基于[uni-admin](./admin)的插件规范提供了插件机制
 
 如您未部署过uni-admin，请在插件市场中安装[uni-admin](https://ext.dcloud.net.cn/plugin?id=3268)
 
-首次使用，在 ```uni-config-center/uni-sms-co/config.json```中配置短信 API 密钥
-```json
-{
-    "smsKey": "your smsKey",
-    "smsSecret": "your smsSecret"
-}
-```
-
 配置完成后，登录uni-admin控制台，打开用户管理页面，请按照图示步骤上传短信模板（步骤三导出的短信模板）：
 ![上传短信模板](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/20230107201145.png)
 短信模板上传成功后，短信模板即可显示，如下：
