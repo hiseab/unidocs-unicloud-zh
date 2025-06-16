@@ -2,7 +2,7 @@
 
 ### 微信云开发支持客户端直接操作数据库，uniCloud支持吗？
 
-uniCloud提供了比微信云开发更优秀的前端操作数据库方案，见：[clientDB](clientdb.md)
+uniCloud提供了比微信云开发更优秀的前端操作数据库方案，见：[clientDB](../clientdb.md)
 
 ### 如何导入老数据库的数据？
 

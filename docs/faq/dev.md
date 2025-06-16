@@ -32,7 +32,7 @@ uniCloud.httpclient.request('https://example.com',{
 
 ### 高并发下简单的防止超卖
 
-> uniCloud阿里云现已支持redis，开通并使用redis请参考:[redis开通和使用](redis.md)，如何使用redis防止超卖请参考：[redis高并发抢购](redis.md?id=snap-over-sell)（推荐使用）。如下方式针对无redis场景比较不灵活（不推荐使用）
+> uniCloud阿里云现已支持redis，开通并使用redis请参考:[redis开通和使用](../redis.md)，如何使用redis防止超卖请参考：[redis高并发抢购](../redis.md?id=snap-over-sell)（推荐使用）。如下方式针对无redis场景比较不灵活（不推荐使用）
 
 高并发时很多用户同时对一条数据读写，很容易造成数据混乱，表现在秒杀抢购等场景就是超卖。以秒杀为例，开发者可以从扣除库存这步入手对超卖进行很大程度的限制，下面是一个简单的示例（**注意以下代码未使用事务**）
 
@@ -119,4 +119,4 @@ uniCloud客户端callFunction及数据库相关接口会返回Promise类型结�
 
 ### 使用uniCloud.init初始化阿里云正式版服务空间报“InvalidSpaceId.NotFound”
 
-商用版如果使用uniCloud.init需要自行传递endpoint参数，参考：[uniCloud.init](concepts/space.md#multi-space)
+商用版如果使用uniCloud.init需要自行传递endpoint参数，参考：[uniCloud.init](../concepts/space.md#multi-space)
