@@ -130,7 +130,11 @@ uni.chooseImage({
 		const uploadTask = uni.uploadFile({
 			...uploadFileOptionsRes.uploadFileOptions, // 上传文件所需参数
 			filePath: filePath, // 本地文件路径
-			success: () => {
+			success: (uploadFileRes) => {
+				if (uploadFileRes.statusCode !== 200) {
+					console.log("上传失败", uploadFileRes);
+					return;
+				}
 				const res = {
 					cloudPath: uploadFileOptionsRes.cloudPath, // 文件云端路径
 					fileID: uploadFileOptionsRes.fileID, // 文件ID
@@ -177,7 +181,11 @@ uni.chooseImage({
 				name,
 				formData,
 				filePath,
-				success: () => {
+				success: (uploadFileRes) => {
+					if (uploadFileRes.statusCode !== 200) {
+						console.log("上传失败", uploadFileRes);
+						return;
+					}
 					const uploadRes = {
 						cloudPath, // 文件云端路径
 						fileID, // 文件ID
@@ -3125,7 +3133,7 @@ axios({
 });
 ```
 
-### 老项目如何不改变原有代码使用扩展存储@q4
+### 我的项目如何不改变原有代码使用扩展存储@q4
 
 由于扩展存储不支持前端直传，而是需要先通过云函数或云对象来获取上传凭证，具有较高的安全性，但也因此导致上传代码与内置存储不同，老项目想使用扩展存储就要改动原有上传代码，那么有没有方案可以做到在不改原有上传代码的基础上，老项目也能很方便的使用扩展存储呢?
 
