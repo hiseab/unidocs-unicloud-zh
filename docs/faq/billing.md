@@ -40,10 +40,6 @@
 
 参考文档：[如何开具发票?](https://ask.dcloud.net.cn/article/37545)
 
-### 如何申请退款？
-
-发邮件到`service@dcloud.io`申请，邮件中须注明开发者账号、订单号、退款金额、退款原因，发送申请后，财务一般会于1-5个工作日内完成处理，并通过邮件通知处理结果。
-
 ### 如何退保证金
 
 可参考文档发送邮件申请，文档地址：[https://doc.dcloud.net.cn/uniCloud/price.html#balance](https://doc.dcloud.net.cn/uniCloud/price.html#balance)
