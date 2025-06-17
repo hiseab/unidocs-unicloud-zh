@@ -1,4 +1,7 @@
-* [什么是uniCloud](README.md)
+* 什么是uniCloud```{"collapsable": false}```
+  * [概述](README.md)
+  * [案例](resource.md)
+  * [开发者使用反馈](feedback.md)
 * [快速上手](quickstart.md)
 * [免费版和商用版](price.md)
 * 基本概念
@@ -61,19 +64,13 @@
     * [费用说明](ext-storage/price.md)
     * [开通服务](ext-storage/service.md)
     * [开发文档](ext-storage/dev.md)
+* [前端网页托管](hosting.md)
 * 资源用量监控&报警
   * [支付宝云](monitor/alipay-monitor.md)
 * uni云开发软件版(私有化部署)
   * [简介](software/README.md)
   * [商业授权](software/price.md)
   * [部署安装](software/deploy.md)
-* uni-id用户体系
-  * [综述](./uni-id/summary.md)
-  * [客户端-uni-app](./uni-id/app.md)
-  * [客户端-uni-app x](./uni-id/app-x.md)
-  * [云对象](./uni-id/cloud-object.md)
-  * [uni-id-common](./uni-id/cloud-common.md)
-  * [老版uni-id 3.x文档](./uni-id/old.md)
 * uni手机号一键登录
   * [综述](uni-login/summary.md)
   * [开通服务](uni-login/service.md)
@@ -113,11 +110,16 @@
 * [运行与调试](rundebug.md)
  <!-- * [日志输出](cf-logger.md) -->
 * [发行](publish.md)
-* [前端网页托管](hosting.md)
 * [客户端API](client-sdk.md)
 * [系统错误码](system-error.md)
-* [web控制台](https://unicloud.dcloud.net.cn)
 * 重要开源库```{"collapsable": false}```
+  * uni-id用户体系
+    * [综述](./uni-id/summary.md)
+    * [客户端-uni-app](./uni-id/app.md)
+    * [客户端-uni-app x](./uni-id/app-x.md)
+    * [云对象](./uni-id/cloud-object.md)
+    * [uni-id-common](./uni-id/cloud-common.md)
+    * [老版uni-id 3.x文档](./uni-id/old.md)
   * [uni-config-center 配置中心](uni-config-center.md)
   * [uni-starter](uni-starter.md)
   * [uni-admin](admin.md)
@@ -145,8 +147,6 @@
   * * [unicloud-map 云端一体组件 uni-app x](unicloud-map-x.md)
   * * [unicloud-map 管理端](unicloud-map-admin.md)
   * * [unicloud-city-select 城市选择组件](unicloud-city-select.md)
-* [案例](resource.md)
-* [开发者使用反馈](feedback.md)
 * [DCloud行业认证服务商](https://ask.dcloud.net.cn/article/39388)
 * [学习资料](learning.md)
 * 常见问题
@@ -162,5 +162,6 @@
 * [已知问题](known-issue.md)
 * [微信云开发转uniCloud](wx2unicloud.md)
 <!-- * [阿里云公测版迁移正式版](aliyun-migrate-business.md) -->
+* [web控制台](https://unicloud.dcloud.net.cn)
 * [uniCloud产品服务协议](https://dcloud.io/license/uniCloud.html)
 * [更新日志](release.md)
