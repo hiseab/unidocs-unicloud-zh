@@ -1,6 +1,6 @@
 ## 简介
 
-一个服务空间对应一整套独立的云开发资源，包括数据库、存储空间、云函数等资源。服务空间之间彼此隔离。
+一个服务空间对应一整套独立的云开发资源，包括云数据库、云存储、云函数等资源。服务空间之间彼此隔离。
 
 每个服务空间都有一个全局唯一的space ID。
 
@@ -12,7 +12,7 @@
   <img style="max-width:750px;" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/create1.jpg"/>
 </div>
 
-创建服务空间后，在同样的 `uniCloud` 目录右键菜单中关联该服务空间。只有项目关联好服务空间后，才能上传云函数、操作服务空间下的数据库、存储等资源。
+创建服务空间后，在同样的 `uniCloud` 目录右键菜单中关联该服务空间。只有项目关联好服务空间后，才能上传云函数、操作服务空间下的云数据库、云存储等资源。
 
 - 通过uniCloud的web控制台[https://unicloud.dcloud.net.cn](https://unicloud.dcloud.net.cn) 管理服务空间。
 
@@ -161,4 +161,4 @@ myCloud.uploadFile()
 
 ```
 
-uniCloud还支持跨服务空间的数据库访问，另见[文档](https://uniapp.dcloud.net.cn/uniCloud/hellodb?id=init-db)
+uniCloud还支持跨服务空间的云数据库访问，另见[文档](https://doc.dcloud.net.cn/uniCloud/hellodb.html#init-db)
