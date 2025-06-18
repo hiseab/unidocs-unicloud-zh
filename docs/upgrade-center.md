@@ -670,7 +670,16 @@ CDN流量费：我们假设50%概率启用wgt资源包升级（升级包为10M�
 
 不重复制造轮子，聚焦业务，快速验证模式，实现商业增长，才应该是聪明工程师的追求。
 
-### Tips
+### 常见问题
 
-1. 使用升级中心的用户需要什么权限？答：`admin` 角色或 `READ_OPENDB_APP_VERSIONS`、`CREATE_OPENDB_APP_VERSIONS`、`UPDATE_OPENDB_APP_VERSIONS`、`DELETE_OPENDB_APP_VERSIONS`、`READ_OPENDB_APP_LIST`、`CREATE_OPENDB_APP_LIST`、`UPDATE_OPENDB_APP_LIST` 权限
-2. 在测试时，如果使用标准基座运行，则无法检测出 App 更新：原因是因为标准基座获取到的 appId 是固定的，而不是 manifest 中配置的。建议使用自定义基座测试
+#### 使用升级中心的用户需要什么权限？
+
+`admin` 角色或 `READ_OPENDB_APP_VERSIONS`、`CREATE_OPENDB_APP_VERSIONS`、`UPDATE_OPENDB_APP_VERSIONS`、`DELETE_OPENDB_APP_VERSIONS`、`READ_OPENDB_APP_LIST`、`CREATE_OPENDB_APP_LIST`、`UPDATE_OPENDB_APP_LIST` 权限
+
+#### 在测试时，如果使用标准基座运行，则无法检测出 App 更新
+
+原因是因为标准基座获取到的 appId 是固定的，而不是 manifest 中配置的。建议使用自定义基座测试
+
+#### 使用支付宝云无法查询到 App 更新
+
+尝试在`database/opendb-app-versions.index.json`文件右键“初始化云数据库索引”后重试。
