@@ -692,7 +692,7 @@ try {
 
 - 错误信息："certificate has expired"
 
-  请参考文档：[云函数通过https访问其他服务器时出现“certificate has expired”](faq.md#lets-encrypt-cert)
+  请参考文档：[云函数通过https访问其他服务器时出现“certificate has expired”](faq/cf.md#lets-encrypt-cert)
 
 
 ## 费用

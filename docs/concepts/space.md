@@ -1,6 +1,6 @@
 ## 简介
 
-一个服务空间对应一整套独立的云开发资源，包括数据库、存储空间、云函数等资源。服务空间之间彼此隔离。
+一个服务空间对应一整套独立的云开发资源，包括云数据库、云存储、云函数等资源。服务空间之间彼此隔离。
 
 每个服务空间都有一个全局唯一的space ID。
 
@@ -12,7 +12,7 @@
   <img style="max-width:750px;" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/create1.jpg"/>
 </div>
 
-创建服务空间后，在同样的 `uniCloud` 目录右键菜单中关联该服务空间。只有项目关联好服务空间后，才能上传云函数、操作服务空间下的数据库、存储等资源。
+创建服务空间后，在同样的 `uniCloud` 目录右键菜单中关联该服务空间。只有项目关联好服务空间后，才能上传云函数、操作服务空间下的云数据库、云存储等资源。
 
 - 通过uniCloud的web控制台[https://unicloud.dcloud.net.cn](https://unicloud.dcloud.net.cn) 管理服务空间。
 
@@ -21,7 +21,7 @@ web控制台可以新建、删除服务空间，管理线上的服务空间资�
 
 **新建服务空间注意**
 
-- 第一次创建腾讯云服务空间时会为用户创建腾讯云账号并跳转到腾讯云实名界面，等待实名认证审核之后可以开通服务空间。若腾讯云实名认证提示身份证下已创建过多账户，则需要在腾讯云官网注销不用的账户。[详见](../faq?id=tencent-exceed-account-limit)
+- 第一次创建支付宝云空间需验证账号实名认证的主体是否已注册支付宝，只有注册支付宝并完成实名才可以创建支付宝云空间。
 - 创建服务空间可能需要几十秒的时间，可以在web控制台查看是否创建完成。
 
 ## 多人协作@collaboration
@@ -161,4 +161,4 @@ myCloud.uploadFile()
 
 ```
 
-uniCloud还支持跨服务空间的数据库访问，另见[文档](https://uniapp.dcloud.net.cn/uniCloud/hellodb?id=init-db)
+uniCloud还支持跨服务空间的云数据库访问，另见[文档](https://doc.dcloud.net.cn/uniCloud/hellodb.html#init-db)
