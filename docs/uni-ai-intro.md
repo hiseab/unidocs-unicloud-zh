@@ -126,9 +126,9 @@ AI: 森林是地球上最美丽多样的自然景观之一。它们是许多生�
 ```
 
 
-### utoken@concept-utoken
+<!-- ### utoken@concept-utoken
 
-鉴于不同厂商及大模型对token的计算方式和定价存在差异，为统一标准、简化计费流程并支持后续接入更多主流厂商与模型，DCloud推出了utoken概念。其本质是一个计量单位，用于统一换算各厂商大模型的token消耗量。通过uni-ai计费网关调用的所有模型，其产生的token数将按特定比例转换为utoken数进行计费。[计费网关支持的模型及各资源计费标准](https://doc.dcloud.net.cn/uniCloud/uni-ai-buy.html#bill)。
+鉴于不同厂商及大模型对token的计算方式和定价存在差异，为统一标准、简化计费流程并支持后续接入更多主流厂商与模型，DCloud推出了utoken概念。其本质是一个计量单位，用于统一换算各厂商大模型的token消耗量。通过uni-ai计费网关调用的所有模型，其产生的token数将按特定比例转换为utoken数进行计费。[计费网关支持的模型及计费标准](https://doc.dcloud.net.cn/uniCloud/uni-ai-buy.html#bill)。 -->
 
 <!-- ## 后续版本计划
 
