@@ -1,3 +1,4 @@
+> 新增于HBuilderX 4.72+  
 # 简介
 
 `uni-ai-x`，是一个开源的、全平台的、原生的、云端一体的ai聊天套件。
@@ -148,7 +149,9 @@ uni_modules/uni-ai-x/
 
 
 ## 常见问题  
-1. 如遇以下报错，则说明你未打自定义基座运行  
+1. 项目不是基于uni-app-x而是基于uni-app开发的如何接入？
+答：基于uni-app开发的项目暂不支持接入，但可以接入[uni-ai-chat](./uni-ai-chat.md)
+2. 如遇以下报错，则说明你未打自定义基座运行  
 - ‌error: app-service.js(4737:38) ReferenceError:Can't find variable: TextDecoder parseChunkData@app-service.js:4737:38‌
 - ‌error: java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index 110‌
 
