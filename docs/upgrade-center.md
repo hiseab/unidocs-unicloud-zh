@@ -683,3 +683,5 @@ CDN流量费：我们假设50%概率启用wgt资源包升级（升级包为10M�
 #### 使用支付宝云无法查询到 App 更新
 
 尝试在`database/opendb-app-versions.index.json`文件右键“初始化云数据库索引”后重试。
+
+如果`database/opendb-app-versions.index.json`不存在，请在uniCloud控制台-服务空间-云数据库找到`opendb-app-versions`表，为`platform`字段创建数据索引后重试。
