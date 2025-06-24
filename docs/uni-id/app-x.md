@@ -1,6 +1,6 @@
 # uni-id-pages-x
 
-> uni-id-pages-x 是 uni-id-pages 的[uni-app x](https://doc.dcloud.net.cn/uni-app-x/)版，目前 uni-app x仅支持Android 端  
+> uni-id-pages-x 是 uni-id-pages 的[uni-app x](https://doc.dcloud.net.cn/uni-app-x/)版
 
 `uni-id-pages-x`，是`uni-id`体系的一部分。
 
