@@ -14,22 +14,29 @@
 ### 购买套餐
 uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择合适的套餐下单。
 
-![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-ai/ai20230615-202854.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/uni-ai/ai-package-buy-0616.png)
 
-套餐版本说明：
+#### 套餐升级说明
 
-|版本		|token数	|售价		|
-|--			|--			|--			|
-|体验版		|300K		|4.5元/月	|
-|45元套餐	|3000K		|45元/月	|
-|90元套餐	|6000K		|90元/月	|
-|450元套餐	|30000K		|450元/月	|
-|900元套餐	|60000K		|900元/月	|
-|1800元套餐	|120000K	|1800元/月	|
-|4500元套餐	|300000K	|4500元/月	|
-|9000元套餐	|600000K	|9000元/月	|
-|旗舰版餐	|1335000K	|20000元/月	|
+为提供更优质的AI服务体验，我们将于2025年6月25日正式推出uni-ai新版套餐体系。现将升级事宜说明如下:
 
+1. 新套餐上线：2025年6月25日起，所有新购套餐将按照新版规范执行。
+2. 自动升级：对于在新版套餐上线前购买且仍在有效期内的旧版套餐，我们将自动为您升级至对应权益的新版套餐，无需任何操作。
+3. 计费单位变更：为优化计费体系，我们引入新的计费单位"utoken"替代原有的"token"概念。此次变更仅涉及概念名称调整，实际价值保持不变，即1 utoken = 1 token（旧版）。所有新版套餐中的utoken价值将与旧版套餐中的token保持完全一致，用户权益不受影响。[什么是utoken？](https://doc.dcloud.net.cn/uniCloud/uni-ai-intro.html#concept-utoken)
+
+新旧版本套餐内容如下所示：
+
+|版本		|utoken数(新版)	|utoken数(旧版)	|售价		|
+|--			|--				|--				|--			|
+|体验版		|300K			|300K			|4.5元/月	|
+|45元套餐	|3030K			|~~3000K~~		|45元/月		|
+|90元套餐	|6080K			|~~6000K~~		|90元/月		|
+|450元套餐	|30500K			|~~30000K~~		|450元/月	|
+|900元套餐	|62000K			|~~60000K~~		|900元/月	|
+|1800元套餐	|125000K		|~~120000K~~	|1800元/月	|
+|4500元套餐	|315000K		|~~300000K~~	|4500元/月	|
+|9000元套餐	|650000K		|~~600000K~~	|9000元/月	|
+|旗舰版餐	|1450000K		|~~1335000K~~	|20000元/月	|
 
 
 ### 安全配置
@@ -42,23 +49,23 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 系统可查看uni-api接口每日调用汇总数据，包括每日调用次数、每日调用成功次数、每日消耗token数等汇总数据。
 
-![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-ai/ai20230614-204225.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/uni-ai/ai-record-061602.png)
 
 
 ### 调用统计
 
 系统可查看uni-api接口每日调用汇总数据，包括每日调用次数、每日调用成功次数、每日消耗token数等汇总数据。
 
-![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-ai/ai20230614-204255.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/uni-ai/ai-stat-061602.png)
 
 
-## 费用说明 @Price
+## 套餐说明 @Price
 
 ### 套餐生效中-续费
 
 在uni-ai套餐信息页面点击续费按钮可以对套餐进行续费操作。
 
-![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-ai/ai20230615-203121.png)
+![](https://web-ext-storage.dcloud.net.cn/doc/uni-ai/ai-xf-061602.png)
 
 
 ### 套餐生效中-升配
@@ -84,3 +91,58 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 ### 套餐过期-新购
 套餐到期后，套餐状态将被设置为禁用，无法再使用uni-ai相关功能。如需继续使用，您需要新购套餐。
 套餐处于禁用状态后，以您执行新购操作的时间为起点计算包月时长，例如您的套餐在2023年06月10日到期，在2023年06月15日执行新购操作,购买时长为1个月，那么套餐的到期时间即为2023年7月15日。
+
+## 计费网关支持的模型及计费标准 @Bill
+
+注意：以下所有折合价格均以4.5元体验版套餐为基准计算得出，套餐规格越高，实际折合价格越低，优惠力度越大。[套餐升级说明](#套餐升级说明)
+
+### 七牛云
+
+|模型									|用量			|消耗			|折合价格	|
+|--										|--				|--				|--			|
+|deepseek-r1 #{rowspan=2}				|1K tokens输入	|0.267K utokens	|0.004元	|
+|1K tokens输出							|1.067K utokens	|0.016元		|
+|deepseek-v3 #{rowspan=2}				|1K tokens输入	|0.134K utokens	|0.002元	|
+|1K tokens输出							|0.534K utokens	|0.008元		|
+|deepseek-r1-32b #{rowspan=2}			|1K tokens输入	|0.1K utokens	|0.0015元	|
+|1K tokens输出							|0.4K utokens	|0.006元		|
+|deepseek-r1-distill-32b #{rowspan=2}	|1K tokens输入	|0.1K utokens	|0.0015元	|
+|1K tokens输出							|0.4K utokens	|0.006元		|
+|qwen-max-2025-01-25 #{rowspan=2}		|1K tokens输入	|0.16K utokens	|0.0024元	|
+|1K tokens输出							|0.64K utokens	|0.0096元		|
+|qwen2.5-72b-instruct #{rowspan=2}		|1K tokens输入	|0.267K utokens	|0.004元	|
+|1K tokens输出							|0.8K utokens	|0.012元		|
+|qwen2-72b-instruct #{rowspan=2}		|1K tokens输入	|0.267K utokens	|0.004元	|
+|1K tokens输出							|0.8K utokens	|0.012元		|
+|qwen2-vl-72b-instruct #{rowspan=2}		|1K tokens输入	|1.067K utokens	|0.016元	|
+|1K tokens输出							|3.2K utokens	|0.048元		|
+|qwq-plus #{rowspan=2}					|1K tokens输入	|0.134K utokens	|0.002元	|
+|1K tokens输出							|0.4K utokens	|0.006元		|
+|qwq-32b #{rowspan=2}					|1K tokens输入	|0.134K utokens	|0.002元	|
+|1K tokens输出							|0.4K utokens	|0.006元		|
+|qwen2.5-vl-7b-instruct #{rowspan=2}	|1K tokens输入	|0.134K utokens	|0.002元	|
+|1K tokens输出							|0.334K utokens	|0.005元		|
+|qwen-vl-max-2025-01-25 #{rowspan=2}	|1K tokens输入	|0.2K utokens	|0.003元	|
+|1K tokens输出							|0.6K utokens	|0.009元		|
+|doubao-1.5-pro-32k #{rowspan=2}		|1K tokens输入	|0.054K utokens	|0.0008元	|
+|1K tokens输出							|0.134K utokens	|0.002元		|
+
+
+### MiniMax
+
+|模型								|用量			|消耗			|折合价格	|
+|--									|--				|--				|--			|
+|abab6.5s-chat #{rowspan=2}			|1K tokens输入	|0.067K utokens	|0.001元	|
+|1K tokens输出						|0.067K utokens	|0.001元		|
+|abab5-chat（`已下线`） #{rowspan=2}|1K tokens输入	|1K utokens		|0.015元	|
+|1K tokens输出						|1K utokens		|0.015元		|
+|abab4-chat（`已下线`） #{rowspan=2}|1K tokens输入	|1K utokens		|0.015元	|
+|1K tokens输出						|1K utokens		|0.015元		|
+
+
+### Azure
+
+|模型						|用量			|消耗		|折合价格	|
+|--							|--				|--			|--			|
+|gpt-3.5-turbo #{rowspan=2}	|1K tokens输入	|0.8K utokens|0.012元	|
+|1K tokens输出				|1.067K utokens	|0.016元	|
