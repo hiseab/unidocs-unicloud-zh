@@ -220,7 +220,7 @@ uni-id:[dcloudAppid]:[platform]:[openid]:[access-token|user-access-token|session
 - 微信小程序或微信公众号，向微信的[公众平台](https://mp.weixin.qq.com/)申请 `appid` 和 `secret` 固定凭据。
 - 微信App或PC网页，向微信的[开放平台](https://open.weixin.qq.com/)申请 `appid` 和 `secret` 固定凭据。
 
-然后在项目的 uniCloud/cloudfunctions/common/uni-config-center/uni-id/config.json 文件中配置
+然后在项目的 uniCloud/cloudfunctions/common/uni-config-center/uni-id/config.json 文件中配置(如果不存在需手动新建)
 
 如果不需要定时刷新 `access_token`、`ticket`、也不需要通过外部系统访问凭据时可单独引入 [uni-open-bridge-common](#uni-open-bridge-common)，然后在云函数或云对象中直接调用相关方法
 
