@@ -69,7 +69,7 @@ uni-ai计费网关目前支持付费使用国内大模型厂商minimax，以及�
 1. 开通uni-ai付费服务：[uni-ai计费网关开通流程](uni-ai-buy.md#enable-uni-ai-service)
 2. 云函数中调用LLM时，不传apiKey等您向大模型厂商申请的参数
 	- apiKey、endpoint、groupId、accessToken等参数，是用于您自己向大模型厂商申请后填写的。如果您使用uni-ai计费网关，这些都不填且不能填。一旦您填了，就会走您自己申请的账户，而不是uni-ai计费网关。
-	- 您可以指定provider为minimax或azure，也可以不指定，默认值为minimax。
+	- 目前计费网关支持的provider为: `minimax`、`azure`、`qiniu`(新增于HBuilderX 4.73)。您也可以不指定，默认值为minimax。
 
 **示例**
 
