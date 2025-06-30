@@ -2,8 +2,11 @@
 ## 业务开通@open
 
 1. 登录[uniCloud web控制台](https://unicloud.dcloud.net.cn/)
+2. 在顶部菜单选择**uni直播**菜单项
 
-待补充
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506301632925.png)
+
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506301631369.png)
 
 ## 业务充值@recharge
 
@@ -19,7 +22,7 @@ uni直播是延迟计费的，使用前需要先充值200元保证金，用于�
 
 在uniCloud web控制台前往【费用中心】-【按量余额充值】充值 【uni直播按量余额】
 
-待补充图片
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506301627745.png)
 
 ## 服务协议@agreements
 
