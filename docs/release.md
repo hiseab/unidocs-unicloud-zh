@@ -1,3 +1,6 @@
+#### 2025-06-18
+* 新增 uni直播扩展库 [文档](https://doc.dcloud.net.cn/uniCloud/uni-live/intro.html)
+
 #### 2025-06-12
 * 【重要】新增 扩展数据库MongoDB版。解决serverless云数据库的稳定性、语法兼容度、独立数据库工具管理等瓶颈问题 [文档](https://doc.dcloud.net.cn/uniCloud/ext-mongodb/intro.html)
 * 新增 uni-ai 阿里云百炼、七牛云模型服务商 [文档](https://doc.dcloud.net.cn/uniCloud/uni-ai.html#get-llm-manager)
