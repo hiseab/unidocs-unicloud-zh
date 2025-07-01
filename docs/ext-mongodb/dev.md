@@ -5,7 +5,7 @@
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
 ::: warning 注意
-1. 需要 HBuilderX 4.71+ 的版本（暂未发版）才能进行此操作，如低于此版本，请[查看手动升级HBuilderX教程](#upgrade)
+1. 需要 HBuilderX 4.71+ 的版本（当前仅alpha版发布了）才能进行此操作，如低于此版本，请更新HBuilderX 或 [查看手动升级HBuilderX教程](#upgrade)
 2. 云函数设置的Node.js版本需要 ≥ Nodejs16，推荐使用Nodejs18，[查看设置云函数Nodejs版本教程](#nodejs)
 :::
 
