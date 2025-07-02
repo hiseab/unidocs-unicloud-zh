@@ -168,7 +168,8 @@ uniCloud.getFacialRecognitionVerifyManager(Object GetFacialRecognitionVerifyMana
 ```js
 exports.main = async (event, context) => {
   const frvManager = uniCloud.getFacialRecognitionVerifyManager({
-    requestId: context.requestId
+    requestId: context.requestId,
+    // appId: ""
   })
 };
 ```
@@ -181,7 +182,8 @@ module.exports = {
   _before() {
     // 本示例写在_before中，可以按需调整到某个方法中
     this.frvManager = uniCloud.getFacialRecognitionVerifyManager({
-      requestId: this.getUniCloudRequestId()
+      requestId: this.getUniCloudRequestId(),
+      // appId: ""
     })
   }
 }
