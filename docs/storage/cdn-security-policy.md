@@ -1,28 +1,30 @@
 ## CDN安全策略
 
-> 本功能仅阿里云、支付宝云服务空间支持。适用于阿里云云存储和前端网页托管、支付宝云云存储。
+> 本功能仅阿里云、支付宝云服务空间支持。配置路径：进入[uniCloud控制台](https://unicloud.dcloud.net.cn "uniCloud控制台") --> 服务空间详情 --> 云存储 --> 空间内置存储-->参数配置
 
 ## 简介
 
 云存储及前端网页托管上传的文件在对外分发后，只需知道文件的http链接，公网上是可以随意访问的。这可能会造成CDN流量被刷、有价值的图片视频被盗链，导致资金损失。
 
-为此，uniCloud提供了如下安全策略进行保护，包括：Referer防盗链、IP黑白名单、User-Agent黑白名单。
+为提升CDN资源的访问安全性，系统支持配置Referer防盗链、IP黑/白名单、UA黑/白名单来实现对访客身份的识别和过滤，从而限制访问CDN资源的用户。
 
-这些措施可实现对访客身份的识别和过滤，提升安全性。
+## 功能对比
 
-## 如何开通
-### 阿里云
+|  | 阿里云 | 支付宝云 |
+| --- | --- | --- |
+| 防盗链 | 支持 |  支持|
+| IP黑/白名单 | 支持 |  不支持|
+| UA黑/白名单 | 支持 |  不支持|
+| 访问Top统计 |支持|  支持|
 
-在[uniCloud控制台](https://unicloud.dcloud.net.cn "uniCloud控制台") --> 服务空间详情 --> 安全 --> CDN安全策略来申请开通。
+注意：
+阿里云的访问报表功能有开通门槛：当前账号下所有服务空间昨日 CDN 流量大于 1MB 时，可申请开通报表。访问报表存在一天延迟，开通当天的数据将在次日生成。
+其中，CDN流量包含云存储及绑定自定义域名的前端网页托管。
+而支付宝云对此功能无使用限制，无需满足流量条件，即可直接查看访问报表。访问报表同样存在一天延迟。
 
-开通要求：前一日账号下所有服务空间产生的CDN流量大于1MB，CDN流量包含云存储及绑定自定义域名的前端网页托管。
 
-符合条件会实时开通，开通后可配置云存储及前端网页托管的访问控制规则、查看访问报表。访问报表有一天延迟，开通当天的报表会在第二天生成。
 
-**由于前端网页托管默认域名不走CDN，所以只有绑定了自定义域名才可配置前端网页托管的访问规则及查看报表。**
 
-### 支付宝云
-支付宝云没有开通前条件限制，只需前往[uniCloud控制台](https://unicloud.dcloud.net.cn "uniCloud控制台") --> 服务空间详情 --> 安全 --> CDN安全策略页面就可以配置访问规则、查看访问报表。访问报表有一天延迟。
 
 ## Referer防盗链@referer
 
@@ -38,7 +40,7 @@ Referer防盗链，是基于HTTP请求头中Referer字段来设置访问控制�
 
 例如，你的web网站地址为 abc.com，那么可以设定白名单为 abc.com，那么除了这个网站，其他来源请求都会被禁止访问cdn。
 
-![配置Referer防盗链](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/cdn-safe-referer.png)
+![配置Referer防盗链](https://web-ext-storage.dcloud.net.cn/doc/unicloud/cdn/referer.png)
 
 
 **配置说明**
@@ -97,7 +99,7 @@ User-Agent是HTTP请求头的一部分，包含用户访问时所使用的操作
 
 访问控制UA黑/白名单页签，点击修改配置来配置规则。
 
-![配置UA黑/白名单](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/cdn-safe-ua.png)
+![配置UA黑/白名单](https://web-ext-storage.dcloud.net.cn/doc/unicloud/cdn/ua.png)
 
 |配置项	|参数    |说明	|
 |:-:	|:-:		|:-:        |
@@ -131,7 +133,7 @@ uni-app的app端，有默认UA，也可以自定义UA。
 
 访问控制IP黑/白名单页签，点击修改配置来配置规则。
 
-![配置IP黑/白名单](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/cdn-safe-ip.png)
+![配置IP黑/白名单](https://web-ext-storage.dcloud.net.cn/doc/unicloud/cdn/ip.png)
 
 |配置项	|参数    |说明	|
 |:-:	|:-:		|:-:        |
