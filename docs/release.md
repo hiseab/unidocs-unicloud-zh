@@ -1,3 +1,6 @@
+#### 2025-07-04
+* 新增 阿里云服务空间 getTempFileURL 支持获取私有文件URL [文档](https://doc.dcloud.net.cn/uniCloud/storage/dev.html#cloudgettempfileurl)
+
 #### 2025-06-18
 * 新增 uni直播扩展库 [文档](https://doc.dcloud.net.cn/uniCloud/uni-live/intro.html)
 
