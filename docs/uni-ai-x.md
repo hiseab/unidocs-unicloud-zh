@@ -70,9 +70,9 @@ web pc端：
 2. 绑定项目的服务空间  
 - 不基于unicloud的项目，无需绑定服务空间；但需要：
 	- 删除`uni_modules`目录下的`uni-ai-x/uniCloud`和`uni-id-pages-x`文件夹
-	- 在`pages.json`删除`uni-id-pages-x`相关路由配置。
-	- 在`/uni_modules/uni-ai-x/config.uts`找到`currentUser`的定义，改为你项目的用户信息（默认配置依赖 `import {state as uniIdState} from '@/uni_modules/uni-id-pages-x/store.uts';`需要删除）。
-- 基于[unicloud](https://doc.dcloud.net.cn/uniCloud/)的项目，在项目根目录uniCloud右键选择"关联云服务空间或项目"，关联你的服务空间。
+	- 在`pages.json`删除`uni-id-pages-x`相关路由配置
+	- 在`/uni_modules/uni-ai-x/config.uts`找到`currentUser`的定义，参考默认配置改为你项目的用户信息（默认配置依赖 `import {state as uniIdState} from '@/uni_modules/uni-id-pages-x/store.uts';`需要删除）
+- 基于[unicloud](https://doc.dcloud.net.cn/uniCloud/)的项目，在项目根目录uniCloud右键选择"关联云服务空间或项目"，关联你的服务空间
 
 3. 配置获取临时鉴权token  
 为提供更好的用户体验，uni-ai-x 由客户端直接连接 AI 服务器。同时为了保证在前端调用大模型时不暴露服务商的apiKey信息，特采用方案：前端调用服务端接口获取临时 token 后，使用临时 token 调用服务商的api。
