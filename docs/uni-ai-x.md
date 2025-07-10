@@ -4,7 +4,7 @@
 `uni-ai-x`，是一个开源的、全平台的、原生的、云端一体的ai聊天套件。
 
 能够连接ai大模型，真流式接收和输出内容，原生渲染markdown。  
-基于跨平台原生开发框架[uni-app x](https://doc.dcloud.net.cn/uni-app-x/)，可以被编译为不同平台的编程语言，如： 
+基于跨平台原生开发框架 [uni-app x](https://doc.dcloud.net.cn/uni-app-x/) 可以被编译为不同平台的编程语言，如： 
 | 平台						| 编译语言		|
 |------					|----------	|
 | web平台/小程序	| JavaScript|
@@ -68,7 +68,10 @@ web pc端：
 点击`使用HBuilderX导入示例项目`
 
 2. 绑定项目的服务空间  
-- 不基于unicloud的项目，可直接删除项目根目录uniCloud目录跳过本步骤
+- 不基于unicloud的项目，无需绑定服务空间；但需要：
+	- 删除`uni_modules`目录下的`uni-ai-x/uniCloud`和`uni-id-pages-x`文件夹
+	- 在`pages.json`删除`uni-id-pages-x`相关路由配置。
+	- 在`/uni_modules/uni-ai-x/config.uts`找到`currentUser`的定义，改为你项目的用户信息（默认配置依赖 `import {state as uniIdState} from '@/uni_modules/uni-id-pages-x/store.uts';`需要删除）。
 - 基于[unicloud](https://doc.dcloud.net.cn/uniCloud/)的项目，在项目根目录uniCloud右键选择"关联云服务空间或项目"，关联你的服务空间。
 
 3. 配置获取临时鉴权token  
@@ -76,7 +79,7 @@ web pc端：
 
 - 不基于unicloud的项目，需要根据[文档](https://help.aliyun.com/zh/model-studio/obtain-temporary-authentication-token)提供获取临时鉴权 token 接口。并配置到`/uni_modules/uni-ai-x/config.uts`，bailian -> getToken 内
 
-- 基于unicloud的项目，默认将通过 uni-ai-x-co 获取，需要将API-Key配置到`uniCloud/cloudfunctions/common/uni-config-center/uni-ai-x/config.json` （需要手动创建）
+- 基于unicloud的项目，默认将通过 uni-ai-x-co 获取，需要将API-Key配置到`uniCloud/cloudfunctions/common/uni-config-center/uni-ai-x/config.json`（需要手动创建）
 配置示例：
 ```json
 {
