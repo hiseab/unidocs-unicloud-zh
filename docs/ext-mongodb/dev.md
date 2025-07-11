@@ -5,19 +5,11 @@
 扩展数据库作为uniCloud的一个扩展库，使用时需要在云函数或者云数据库中启用。
 
 ::: warning 注意
-1. 需要 HBuilderX 4.71+ 的版本（当前仅alpha版发布了）才能进行此操作，如低于此版本，请更新HBuilderX 或 [查看手动升级HBuilderX教程](#upgrade)
+1. 需要 HBuilderX 4.75+ 的版本才能进行此操作，如低于此版本，请更新HBuilderX
 2. 云函数设置的Node.js版本需要 ≥ Nodejs16，推荐使用Nodejs18，[查看设置云函数Nodejs版本教程](#nodejs)
 :::
 
 > 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
-
-### 查看手动升级HBuilderX教程@upgrade
-
-1. 下载压缩包 [unicloud.zip](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/zip/unicloud.zip )
-2. 复制 unicloud.zip 到{{HBuilderX安装目录}}/HBuilderX/plugins 目录下
-3. 右键 unicloud.zip，提取到当前位置，当出现弹窗是否需要替换文件时，点全部替换
-
-![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/e93ce725-1c22-4fd4-b8ef-c669f7276859.png)
 
 ### 设置云函数Nodejs版本教程@nodejs
 
