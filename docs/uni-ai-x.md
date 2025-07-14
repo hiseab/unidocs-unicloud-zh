@@ -58,23 +58,18 @@ web pc端：
 
 扫码或[点此下载](https://web-ext-storage.dcloud.net.cn/ext/uni-ai-x/uni_ai_x_demo.apk)
 
-
 ## 安装步骤  @install
 
 前提条件：uni-ai-x 支持的大语言模型服务商为[阿里百炼](https://bailian.console.aliyun.com/)，需要先注册账户并[创建 API-Key](https://bailian.console.aliyun.com/?tab=model#/api-key)
 
 1. 下载示例项目  
 打开`uni-ai-x`插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-ai-x](https://ext.dcloud.net.cn/plugin?name=uni-ai-x) 
-点击`使用HBuilderX导入示例项目`
 
 2. 绑定项目的服务空间  
-- 不基于unicloud的项目，无需绑定服务空间；但需要：
-	- 删除`uni_modules`目录下的`uni-ai-x/uniCloud`和`uni-id-pages-x`文件夹
-	- 在`pages.json`删除`uni-id-pages-x`相关路由配置
-	- 在`/uni_modules/uni-ai-x/config.uts`找到`currentUser`的定义，参考默认配置改为你项目的用户信息（默认配置依赖 `import {state as uniIdState} from '@/uni_modules/uni-id-pages-x/store.uts';`需要删除）
+- 不基于unicloud的项目，无需绑定服务空间；删除`uni_modules`目录下的`uni-ai-x/uniCloud` 即可。
 - 基于[unicloud](https://doc.dcloud.net.cn/uniCloud/)的项目，在项目根目录uniCloud右键选择"关联云服务空间或项目"，关联你的服务空间
 
-3. 配置获取临时鉴权token  
+3. 配置获取临时鉴权token的方法 
 为提供更好的用户体验，uni-ai-x 由客户端直接连接 AI 服务器。同时为了保证在前端调用大模型时不暴露服务商的apiKey信息，特采用方案：前端调用服务端接口获取临时 token 后，使用临时 token 调用服务商的api。
 
 - 不基于unicloud的项目，需要根据[文档](https://help.aliyun.com/zh/model-studio/obtain-temporary-authentication-token)提供获取临时鉴权 token 接口。并配置到`/uni_modules/uni-ai-x/config.uts`，bailian -> getToken 内
@@ -93,22 +88,31 @@ web pc端：
 在菜单点击`运行`，选择要运行的客户端。
 注意： 运行到 App 端需要打自定义基座
 
-
+5. 配置用户信息（可选）
 **完整客户端配置** @cinfig-client
 配置文件路径：`/uni_modules/uni-ai-x/config.uts`
 
+用户信息相关 @Provider
+| 字段名					| 类型				| 说明																				|
+| -----------		| ----------| ------------------------------						|
+| currentUser		| Userinfo	| 左侧菜单区域下方的用户头像信息									|
+| userCenterPage| string		| 点击左侧菜单区域下方的用户头像信息后跳转的页面路径	|
+
+默认例子（顶部被注释的代码）适用于基于 unicloud + [uni-id-pages-x](https://doc.dcloud.net.cn/uniCloud/uni-id/summary.html) 的项目的，解开注释即可使用。
+非 unicloud 项目，参考此示例简单修改即可
+ 
 Provider 服务商 @Provider
-| 字段名    | 类型       | 说明                           |
-| ----------- | ---------- | ------------------------------ |
-| models      | LLMModel[] | 该服务商下支持的模型列表[详见](#LLMModel)       |
-| description | string     | 服务商描述信息，用于 UI 展示   |
-| baseURL     | string     | API 基础地址，部分服务商需要   |
-| getToken    | function   | token 获取方法               |
+| 字段名				| 类型				| 说明																		|
+| -----------	| ----------| ------------------------------				|
+| models			| LLMModel[]| 该服务商下支持的模型列表[详见](#LLMModel)	|
+| description	| string		| 服务商描述信息，用于 UI 展示							|
+| baseURL			| string		| API 基础地址，部分服务商需要							|
+| getToken		| function	| token 获取方法													|
 
 LLMModel 模型 @LLMModel
-| 字段名    | 类型    | 说明                               |
-| --------- | ------- | -------------------------------  |
-| name      | string  | 模型名称，需与服务商实际支持的模型一致 |
+| 字段名			| 类型			| 说明															|
+| ---------	| -------	| -------------------------------	|
+| name			| string	| 模型名称，需与服务商实际支持的模型一致	|
 
 目前仅支持阿里云百炼
 
