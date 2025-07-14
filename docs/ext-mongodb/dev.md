@@ -63,7 +63,13 @@
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/976b47fa-015f-40ef-ad05-f37fa22c0ab1.png)
 
-7. 上传Schema扩展Js的配置成功后，重启HBX，完成
+7. 完成，验证扩展数据库是否已生效，查看[验证扩展数据库是否已生效](#check-ext-db)
+
+### 验证扩展数据库是否已生效@check-ext-db
+
+右键 database 目录，初始化云数据库，如果有如下弹窗出现，且扩展数据库的id和库名正确，代表已生效
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/664ea3d1-d3f2-4413-b0ad-4e7057560ba7.png)
 
 ## API@api
 
