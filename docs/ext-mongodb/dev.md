@@ -49,21 +49,21 @@
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/8088839b-ba43-4282-8fe4-454252831261.png)
 
-### 云数据库（clientDB）操作步骤@use-in-jql
+**注意：所有需要使用扩展数据库的云函数/云对象都要重复上面的 1-3 步骤**
 
-**如果你还使用了clinetDB或JQL，还需要进行如下操作：**
-
-1. 在 `uniCloud/database` 目录右键，并点击 - 配置Shema扩展JS的公共模块或扩展库
+4. 在 `uniCloud/database` 目录右键，并点击 - 配置Shema扩展JS的公共模块或扩展库
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161549464.png)
 
-2. 勾选 `uni-cloud-ext-database` 扩展库
+5. 勾选 `uni-cloud-ext-database` 扩展库
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202505161550769.png)
 
-3. 再在 `uniCloud/database` 目录右键，并点击 - 上传Schema扩展Js的配置
+6. 再在 `uniCloud/database` 目录右键，并点击 - 上传Schema扩展Js的配置
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/976b47fa-015f-40ef-ad05-f37fa22c0ab1.png)
+
+7. 上传Schema扩展Js的配置成功后，重启HBX，完成
 
 ## API@api
 
