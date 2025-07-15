@@ -1,7 +1,7 @@
 > 新增于HBuilderX 4.72+  
 # 简介
 
-`uni-ai-x`，是一个开源的、全平台的、原生的、云端一体的ai聊天套件。
+`uni-ai x`，是一个开源的、全平台的、原生的、云端一体的ai聊天套件。
 
 能够连接ai大模型，真流式接收和输出内容，原生渲染markdown。  
 基于跨平台原生开发框架 [uni-app x](https://doc.dcloud.net.cn/uni-app-x/) 可以被编译为不同平台的编程语言，如： 
@@ -23,16 +23,16 @@
 - **跨平台开发困境**：缺乏成熟跨平台框架，鸿蒙端开发尤为艰难  
 - **极致性能要求**：每个Token需同步完成Markdown解析、代码高亮及排版渲染，运算密集且不能卡顿UI  
 
-**uni-ai-x由此应运而生**，专注攻克全平台原生AI聊天场景的技术痛点。
+**uni-ai x由此应运而生**，专注攻克全平台原生AI聊天场景的技术痛点。
 
 可以满足开发者的如下需求：
-1. 基于`uni-ai-x`开发全新的ai应用
-2. 在之前的app中引入`uni-ai-x`的sdk，给app补充ai聊天能力
+1. 基于`uni-ai x`开发全新的ai应用
+2. 在之前的app中引入`uni-ai x`的sdk，给app补充ai聊天能力
 3. 客户端和服务器均开源，可以自由定制扩展
 
 ## 功能和特点
 
-`uni-ai-x`功能上参考 deepseek 的客户端设计，并扩展了更多平台。
+`uni-ai x`功能上参考 deepseek 的客户端设计，并扩展了更多平台。
 
 1. 多端支持与主题适配 
 支持Web/H5、iOS、Android、鸿蒙 App、微信小程序。Web 端采用响应式布局，适配 PC 宽屏和移动设备，并提供浅色和暗黑两种主题模式
@@ -60,17 +60,17 @@ web pc端：
 
 ## 安装步骤  @install
 
-前提条件：uni-ai-x 支持的大语言模型服务商为[阿里百炼](https://bailian.console.aliyun.com/)，需要先注册账户并[创建 API-Key](https://bailian.console.aliyun.com/?tab=model#/api-key)
+前提条件：uni-ai x 支持的大语言模型服务商为[阿里百炼](https://bailian.console.aliyun.com/)，需要先注册账户并[创建 API-Key](https://bailian.console.aliyun.com/?tab=model#/api-key)
 
 1. 下载示例项目  
-打开`uni-ai-x`插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-ai-x](https://ext.dcloud.net.cn/plugin?name=uni-ai-x) 
+打开`uni-ai x`插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-ai-x](https://ext.dcloud.net.cn/plugin?name=uni-ai-x) 
 
 2. 绑定项目的服务空间  
 - 不基于unicloud的项目，无需绑定服务空间；删除`uni_modules`目录下的`uni-ai-x/uniCloud` 即可。
 - 基于[unicloud](https://doc.dcloud.net.cn/uniCloud/)的项目，在项目根目录uniCloud右键选择"关联云服务空间或项目"，关联你的服务空间
 
 3. 配置获取临时鉴权token的方法 
-为提供更好的用户体验，uni-ai-x 由客户端直接连接 AI 服务器。同时为了保证在前端调用大模型时不暴露服务商的apiKey信息，特采用方案：前端调用服务端接口获取临时 token 后，使用临时 token 调用服务商的api。
+为提供更好的用户体验，uni-ai x 由客户端直接连接 AI 服务器。同时为了保证在前端调用大模型时不暴露服务商的apiKey信息，特采用方案：前端调用服务端接口获取临时 token 后，使用临时 token 调用服务商的api。
 
 - 不基于unicloud的项目，需要根据[文档](https://help.aliyun.com/zh/model-studio/obtain-temporary-authentication-token)提供获取临时鉴权 token 接口。并配置到`/uni_modules/uni-ai-x/config.uts`，bailian -> getToken 内
 
@@ -159,7 +159,7 @@ uni_modules/uni-ai-x/
 </pre>
 
 更多相关文档：
-1. uni-ai-x 基于uni-ai，uni-ai的文档[详情参考](uni-ai.md)
+1. uni-ai x 基于uni-ai，uni-ai的文档[详情参考](uni-ai.md)
 2. 通义大模型应用上架及合规备案[详情参考](https://bailian.console.aliyun.com/?tab=doc#/doc/?type=model&url=https%3A%2F%2Fhelp.aliyun.com%2Fdocument_detail%2F2667824.html&renderType=iframe)
 
 
