@@ -56,7 +56,7 @@ web pc端：
 
 <img width="200px" src="https://web-ext-storage.dcloud.net.cn/doc/uni-ai-x/qrcode.png"/>
 
-扫码或[点此下载](https://web-ext-storage.dcloud.net.cn/ext/uni-ai-x/uni_ai_x_demo.apk)
+扫码或[点此下载](https://web-ext-storage.dcloud.net.cn/doc/uni-ai-x/qrcode.png)
 
 ## 安装步骤  @install
 
