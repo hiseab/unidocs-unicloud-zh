@@ -152,6 +152,7 @@
 * 常见问题
   * [uniCloud基础问题](faq.md)
   * [计费相关问题](faq/billing.md)
+  * [服务空间相关问题](faq/space.md)
   * [云函数相关问题](faq/cf.md)
   * [云数据库相关问题](faq/db.md)
   * [云存储相关问题](faq/storage.md)
