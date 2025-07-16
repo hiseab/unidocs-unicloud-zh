@@ -13,9 +13,11 @@
 
 ### 设置云函数Nodejs版本教程@nodejs
 
+云函数设置的Node.js版本需要 ≥ Nodejs16，推荐使用Nodejs18
+
 打开云函数根目录的 `package.json` 文件，添加以下配置
 
-**设置为Nodejs18**
+**设置为Nodejs18（推荐）**
 
 ```js
 "cloudfunction-config": {
