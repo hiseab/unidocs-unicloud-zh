@@ -11,6 +11,16 @@
 
 > 欢迎进入[扩展数据库技术交流群](https://im.dcloud.net.cn/#/?joinGroup=6828579096680d00023f32b5)
 
+### 查看手动升级HBuilderX教程@upgrade
+
+手动升级 HBuilderX 可享受最新开发版功能，具体操作如下：
+
+1. 下载压缩包 [unicloud.zip](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/zip/unicloud.zip )
+2. 复制 unicloud.zip 到{{HBuilderX安装目录}}/HBuilderX/plugins 目录下
+3. 右键 unicloud.zip，提取到当前位置，当出现弹窗是否需要替换文件时，点全部替换
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-mongodb/image/e93ce725-1c22-4fd4-b8ef-c669f7276859.png)
+
 ### 设置云函数Nodejs版本教程@nodejs
 
 云函数设置的Node.js版本需要 ≥ Nodejs16，推荐使用Nodejs18
