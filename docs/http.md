@@ -243,7 +243,7 @@ content-length: 13
 
 ```json
 {
-    "mpserverlessComposedResponse": true, // 使用阿里云返回集成响应是需要此字段为true
+    "mpserverlessComposedResponse": true, // 返回集成响应是需要此字段为true
     "isBase64Encoded": true|false,
     "statusCode": httpStatusCode,
     "headers": { "headerName": "headerValue", ... },
