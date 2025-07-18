@@ -261,7 +261,7 @@ content-length: 13
 
 ```js
 {
-    mpserverlessComposedResponse: true, // 使用阿里云返回集成响应是需要此字段为true
+    mpserverlessComposedResponse: true, // 返回集成响应是需要此字段为true
     statusCode: 200,
     headers: {
         'content-type': 'text/html'
@@ -286,7 +286,7 @@ content-length: 14
 
 ```js
 {
-    mpserverlessComposedResponse: true, // 使用阿里云返回集成响应是需要此字段为true
+    mpserverlessComposedResponse: true, // 返回集成响应是需要此字段为true
     statusCode: 200,
     headers: {
         'content-type': 'application/javascript'
@@ -311,7 +311,7 @@ console.log("Hello!")
 
 ```js
 {
-    mpserverlessComposedResponse: true, // 使用阿里云返回集成响应是需要此字段为true
+    mpserverlessComposedResponse: true, // 返回集成响应是需要此字段为true
     isBase64Encoded: true,
     statusCode: 200,
     headers: {
@@ -340,7 +340,7 @@ content-length: 9897
 
 ```js
 {
-    mpserverlessComposedResponse: true, // 使用阿里云返回集成响应是需要此字段为true
+    mpserverlessComposedResponse: true, // 返回集成响应是需要此字段为true
     isBase64Encoded: false,
     statusCode: 301,
     headers: {
