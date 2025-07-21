@@ -394,6 +394,39 @@ await collection.dropIndexes();
 
 **注意：变配和续费仅主账号才能操作。**
 
+## 注意事项@note
+
+### 阿里云 affectedDocs 属性处理
+
+目前各家云中，只有阿里云的数据库API会多返回一个 affectedDocs 字段，比如执行下面的语句
+
+```js
+let result1 = await db.collection("test").where({ _id: "001" }).remove();
+let result2 = await db.collection("test").where({ _id: "001" }).update({ a: "1" });
+let result3 = await db.collection("test").where({ _id: "001" }).get();
+console.log('result1: ', result1)
+console.log('result2: ', result2)
+console.log('result3: ', result3)
+```
+
+该语句执行完后，result 的值在阿里云空间分别为 
+
+```js
+let result1 = { "affectedDocs": 1, "deleted": 1 } // affectedDocs 值永远等于 deleted，建议用 deleted，代替 affectedDocs，使代码更具备通用型
+let result2 = { "affectedDocs": 1, "updated": 1 } // affectedDocs 值永远等于 updated，建议用 updated，代替 affectedDocs，使代码更具备通用型
+let result3 = { "affectedDocs": 1, "data":[{ "_id":"001", ...其他字段 }] } // affectedDocs 值永远等于 data.length，建议用 data.length，代替 affectedDocs，使代码更具备通用型
+```
+
+而在其他云空间 result 值为（包括扩展数据库）
+
+```json
+let result1 = { "deleted": 1 }
+let result2 = { "updated": 1 }
+let result3 = { "data":[{ "_id":"001", ...其他字段 }] }
+```
+
+故建议不要在阿里云空间使用 affectedDocs 字段，这样代码才具备通用性，如果你在项目中使用了 affectedDocs 字段，则需要等价替换为 `deleted`、`updated`、`data.length`
+
 ## 常见问题@question
 
 ### 使用扩展数据库后，我原先的项目代码是否需要修改？@q1
