@@ -637,7 +637,7 @@ console.log('updateCdnCertRes: ', updateCdnCertRes);
 
 以下API暂不支持本地运行，只能云端运行才能调用
 
-### 获取文件列表@listFiles
+### 获取文件列表@listfiles
 
 接口名：listFiles
 
@@ -672,7 +672,34 @@ console.log('listFilesRes: ', listFilesRes);
 |files	|Array	| 文件列表								|
 |directorys	|Array	| 目录列表								|
 
-### 修改referer防盗链@updateDomainReferer
+### 获取域名信息@getdomaininfo
+
+接口名：getDomainInfo
+
+注意：可以获取账号绑定的所有域名的信息
+
+**云端代码**
+
+```js
+const extStorageManager = uniCloud.getExtStorageManager({
+	provider: "qiniu",
+	domain: "example.com", // 调用getDomainInfo接口时，这里的域名可以随便填，不会生效，但不能为空
+});
+let getDomainInfoRes = await extStorageManager.getDomainInfo({
+	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
+});
+console.log("域名信息：" + getDomainInfoRes.data);
+```
+
+**响应参数**
+
+|字段		|类型		|说明										|
+|:-:		|:-:		|:-											|
+|errCode|String	| 0代表正确，其他均为错误	|
+|errMsg	|String	| 错误提示								|
+|data		|Object	| 域名信息								|
+
+### 修改referer防盗链@updatedomainreferer
 
 接口名：updateDomainReferer
 
@@ -684,7 +711,7 @@ const extStorageManager = uniCloud.getExtStorageManager({
 	domain: "example.com", // 调用updateDomainReferer接口时，这里的域名可以随便填，不会生效，但不能为空
 });
 let updateDomainRefererRes = await extStorageManager.updateDomainReferer({
-	domain: "example.com", // 这里的域名需要填你自己的扩展存储cdn域名
+	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
 	refererType: "white",
 	refererValues: ["*.aaa.com"],
 	nullReferer: true
@@ -708,7 +735,7 @@ console.log('updateDomainRefererRes: ', updateDomainRefererRes);
 |errCode|String	| 0代表正确，其他均为错误	|
 |errMsg	|String	| 错误提示								|
 
-### 修改ip黑白名单@updateDomainIpacl
+### 修改ip黑白名单@updatedomainipacl
 
 接口名：updateDomainIpacl
 
@@ -720,7 +747,7 @@ const extStorageManager = uniCloud.getExtStorageManager({
 	domain: "example.com", // 调用updateDomainIpacl接口时，这里的域名可以随便填，不会生效，但不能为空
 });
 let updateDomainIpaclRes = await extStorageManager.updateDomainIpacl({
-	domain: "example.com", // 这里的域名需要填你自己的扩展存储cdn域名
+	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
 	ipACLType: "black",
 	ipACLValues: ["127.0.0.1/24","128.0.0.1"]
 });
