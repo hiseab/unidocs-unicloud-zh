@@ -146,10 +146,10 @@ export default {
 
 
 
-#### 云函数接口
+##### 云函数接口
 
 
-#### 获取实人认证实例@get-frv-manager
+###### 获取实人认证实例@get-frv-manager
 
 **接口形式**
 
@@ -198,7 +198,7 @@ module.exports = {
 }
 ```
 
-#### 获取certifyUrl@get-certify-url
+###### 获取certifyUrl@get-certify-url
 
 **接口形式**
 
@@ -263,7 +263,7 @@ module.exports = {
 }
 ```
 
-#### 获取认证结果@get-auth-result
+###### 获取认证结果@get-auth-result
 
 **接口形式**
 
@@ -328,7 +328,7 @@ module.exports = {
 }
 ```
 
-#### 错误处理
+###### 错误处理
 
 可以通过try catch捕获接口抛出的错误，接口抛出的错误为标准的[uni错误对象](https://uniapp.dcloud.net.cn/tutorial/err-spec.html)
 
@@ -359,11 +359,11 @@ module.exports = {
 }
 ```
 
-### 接口防刷
+##### 接口防刷
 
 由于实人认证涉及费用，为避免其他人盗刷您的余额，您应当谨慎编码，防止漏洞。一般可以通过一个用户每天限制实名次数来实现防刷，未登录用户禁止调用认证接口。如果有更高的安全需求可以使用uni安全网络，可以有效防止伪造客户端请求，[详见](../secure-network.md)
 
-### 错误码@err-code
+##### 错误码
 
 **云端错误码**
 
