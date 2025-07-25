@@ -2834,10 +2834,11 @@ async function videoExamineNotice(body) {
 
 申请方式：在 [扩展存储技术交流群](https://im.dcloud.net.cn/#/?joinGroup=65436862cc41b0763842cfc9) 里发送内容，我想申请七牛云CDN额外防御：同一个IP在1分钟内，同一个域名下，CDN单节点下载文件次数超过200次，封禁该IP 1小时，1小时后自动解封
 
-### CDN流量监控告警（需自己部署，已提供云函数定时任务模板）@cdnsecurewarn
+### CDN流量监控告警并自动拉黑IP（需自己部署，已提供云函数定时任务模板）@cdnsecurewarn
 
 1. 单个IP 每日流量阈值告警（单位：GB）
 2. 单个IP 每日访问次数阈值告警（单位：次）
+3. 支持自动将超过阈值的 IP 拉进黑名单
 
 提示：通过 `getDomains` 和 `getCdnTop` 这两个API，结合云函数定时任务可以自己实现CDN流量监控告警功能，该告警功能的定时任务代码模板如下所示
 
@@ -2862,6 +2863,7 @@ const config = {
 	frequency: 0, // 执行频率，单位：分钟，可选值：0、15、30、60（只能是这4个值的其中一个，设置为0也代表每15分钟执行一次）
 	traffic: 10, // 单个IP 每日流量阈值（单位：GB）如果设置为0代表不限制
 	count: 1000000, // 单个IP 每日访问次数阈值（单位：次）如果设置为0代表不限制
+	autoAddIpacl: true, // 是否需要将超过阈值的 IP 自动拉进黑名单
 	sms: {
 		appid: "__UNI__XXXXXXX", // 修改成你的manifest.json里的appid
 		phone: "15200000001", // 修改成你自己的手机号
@@ -2984,6 +2986,40 @@ const extStorageManager = uniCloud.getExtStorageManager({
 	domain: "https://www.domain.com", // 此处的域名无需更改
 });
 
+// 添加ip黑名单
+async function addIpacl(list = []) {
+	let ipData = {};
+	for (let i = 0; i < list.length; i++) {
+		let { domain, ip } = list[i];
+		if (!domain || !ip) {
+			continue;
+		}
+		if (!ipData[domain]) ipData[domain] = [];
+		ipData[domain].push(ip);
+	}
+	let domains = Object.keys(ipData);
+	for (let i = 0; i < domains.length; i++) {
+		let domain = domains[i];
+		let ips = ipData[domain];
+		let { data: domainInfo } = await extStorageManager.getDomainInfo({
+			domain
+		});
+		let ipACLValues = ips;
+		if (domainInfo.ipACL.ipACLType === "black") {
+			// 如果是黑名单模式，则需要带上之前加过的黑名单 ip
+			ipACLValues = ipACLValues.concat(domainInfo.ipACL.ipACLValues);
+		}
+		// 数组去重
+		ipACLValues = [...new Set(ipACLValues)];
+		// 执行添加ip黑名单操作
+		await extStorageManager.updateDomainIpacl({
+			domain,
+			ipACLType: "black",
+			ipACLValues
+		});
+	}
+}
+
 exports.main = async (event, context) => {
 	let res = {};
 	let nowTime = Date.now();
@@ -3073,6 +3109,7 @@ async function getCdnTop(data = {}) {
 	}
 	if (warnList.length > 0) {
 		await sendWarn(warnList, requestId);
+		if (config.autoAddIpacl) await addIpacl(warnList);
 	}
 	return warnList;
 }
