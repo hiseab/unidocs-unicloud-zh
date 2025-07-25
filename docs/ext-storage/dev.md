@@ -532,9 +532,6 @@ console.log("TOP100统计数据: ", getCdnTopRes.data);
 |:-:	|:-:	|:-				|
 |data	|Array| TOP100统计数据	|
 
-## 以下API仅云端运行支持
-
-以下API暂不支持本地运行，只能云端运行才能调用
 
 ### 获取cdn流量数据@getcdnflow
 
@@ -635,6 +632,47 @@ console.log('updateCdnCertRes: ', updateCdnCertRes);
 |:-:		|:-:		|:-											|
 |errCode|String	| 0代表正确，其他均为错误	|
 |errMsg	|String	| 错误提示								|
+
+## 以下API仅云端运行支持
+
+以下API暂不支持本地运行，只能云端运行才能调用
+
+### 获取文件列表@listFiles
+
+接口名：listFiles
+
+**云端代码**
+
+```js
+const extStorageManager = uniCloud.getExtStorageManager({
+	provider: "qiniu",
+	domain: "example.com", // 调用listFiles接口时，这里的域名可以随便填，不会生效，但不能为空
+});
+let listFilesRes = await extStorageManager.listFiles({
+	limit: 100,
+	marker: "",
+	prefix: "",
+	delimiter: "/"
+});
+console.log('listFilesRes: ', listFilesRes);
+```
+
+**请求参数**
+
+|参数名	|类型		|必填	|默认值	|说明																														|
+|:-:		|:-:		|:-:	|:-:		|:-																															|
+|limit	|Number	|否		|-			| 本次列举的条目数，范围为1-1000。默认值为1000。											|
+|marker	|String	|否		|-			| 上一次列举返回的位置标记，作为本次列举的起点信息。默认值为空字符串。	|
+|prefix	|String	|否		|-			| 文件地址前缀（不包含域名）																				|
+
+**响应参数**
+
+|字段		|类型		|说明										|
+|:-:		|:-:		|:-											|
+|files	|Array	| 文件列表								|
+|directorys	|Array	| 目录列表								|
+
+
 
 ## 小程序域名白名单@mp-whitelist
 
