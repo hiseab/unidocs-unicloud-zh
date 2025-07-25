@@ -703,6 +703,8 @@ console.log("域名信息：" + getDomainInfoRes.data);
 
 接口名：updateDomainReferer
 
+**注意**：此为覆盖替换，因此建议先通过 [getDomainInfo](#getdomaininfo) 接口获取域名信息，获取当前已设置的防盗链规则，然后在此基础上修改。
+
 **云端代码**
 
 ```js
@@ -710,11 +712,21 @@ const extStorageManager = uniCloud.getExtStorageManager({
 	provider: "qiniu",
 	domain: "example.com", // 调用updateDomainReferer接口时，这里的域名可以随便填，不会生效，但不能为空
 });
+
+// 先获取当前域名信息
+let { data: domainInfo } = await extStorageManager.getDomainInfo({
+	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
+});
+
+console.log('当前已设置的防盗链规则: ', domainInfo.referer);
+// 表示新增域名 www.bbb.com
+domainInfo.referer.refererValues.push("www.bbb.com");
+
 let updateDomainRefererRes = await extStorageManager.updateDomainReferer({
 	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
-	refererType: "white",
-	refererValues: ["*.aaa.com"],
-	nullReferer: true
+	refererType: domainInfo.referer.refererType,
+	refererValues: domainInfo.referer.refererValues,
+	nullReferer: domainInfo.referer.nullReferer
 });
 console.log('updateDomainRefererRes: ', updateDomainRefererRes);
 ```
@@ -739,6 +751,8 @@ console.log('updateDomainRefererRes: ', updateDomainRefererRes);
 
 接口名：updateDomainIpacl
 
+**注意**：此为覆盖替换，因此建议先通过 [getDomainInfo](#getdomaininfo) 接口获取域名信息，获取当前已设置的ip黑白名单规则，然后在此基础上修改。
+
 **云端代码**
 
 ```js
@@ -746,10 +760,20 @@ const extStorageManager = uniCloud.getExtStorageManager({
 	provider: "qiniu",
 	domain: "example.com", // 调用updateDomainIpacl接口时，这里的域名可以随便填，不会生效，但不能为空
 });
+
+// 先获取当前域名信息
+let { data: domainInfo } = await extStorageManager.getDomainInfo({
+	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
+});
+
+console.log('当前已设置的ip黑白名单规则: ', domainInfo.ipACL);
+// 表示新增域名 www.bbb.com
+domainInfo.ipACL.ipACLValues.push("www.bbb.com");
+
 let updateDomainIpaclRes = await extStorageManager.updateDomainIpacl({
 	domain: "example.com", // 这里的域名需要填你自己账号下的扩展存储cdn域名
-	ipACLType: "black",
-	ipACLValues: ["127.0.0.1/24","128.0.0.1"]
+	ipACLType: domainInfo.ipACL.ipACLType,
+	ipACLValues: domainInfo.ipACL.ipACLValues
 });
 console.log('updateDomainIpaclRes: ', updateDomainIpaclRes);
 ```
