@@ -672,7 +672,75 @@ console.log('listFilesRes: ', listFilesRes);
 |files	|Array	| 文件列表								|
 |directorys	|Array	| 目录列表								|
 
+### 修改referer防盗链@updateDomainReferer
 
+接口名：updateDomainReferer
+
+**云端代码**
+
+```js
+const extStorageManager = uniCloud.getExtStorageManager({
+	provider: "qiniu",
+	domain: "example.com", // 调用updateDomainReferer接口时，这里的域名可以随便填，不会生效，但不能为空
+});
+let updateDomainRefererRes = await extStorageManager.updateDomainReferer({
+	domain: "example.com", // 这里的域名需要填你自己的扩展存储cdn域名
+	refererType: "white",
+	refererValues: ["*.aaa.com"],
+	nullReferer: true
+});
+console.log('updateDomainRefererRes: ', updateDomainRefererRes);
+```
+
+**请求参数**
+
+|参数名				|类型		|必填	|默认值	|说明															|
+|:-:					|:-:		|:-:	|:-:		|:-																|
+|domain				|String	|是		|-			| 需要操作的扩展存储cdn域名					|
+|refererType	|String	|是		|-			| 类型，white：白名单 black：黑名单	|
+|refererValues|Array	|是		|-			| referer数组										|
+|nullReferer	|Boolean|是		|-			| 是否允许空的referer								|
+
+**响应参数**
+
+|字段		|类型		|说明										|
+|:-:		|:-:		|:-											|
+|errCode|String	| 0代表正确，其他均为错误	|
+|errMsg	|String	| 错误提示								|
+
+### 修改ip黑白名单@updateDomainIpacl
+
+接口名：updateDomainIpacl
+
+**云端代码**
+
+```js
+const extStorageManager = uniCloud.getExtStorageManager({
+	provider: "qiniu",
+	domain: "example.com", // 调用updateDomainIpacl接口时，这里的域名可以随便填，不会生效，但不能为空
+});
+let updateDomainIpaclRes = await extStorageManager.updateDomainIpacl({
+	domain: "example.com", // 这里的域名需要填你自己的扩展存储cdn域名
+	ipACLType: "black",
+	ipACLValues: ["127.0.0.1/24","128.0.0.1"]
+});
+console.log('updateDomainIpaclRes: ', updateDomainIpaclRes);
+```
+
+**请求参数**
+
+|参数名				|类型		|必填	|默认值	|说明															|
+|:-:					|:-:		|:-:	|:-:		|:-																|
+|domain				|String	|是		|-			| 需要操作的扩展存储cdn域名					|
+|ipACLType	|String	|是		|-			| 类型，white：白名单 black：黑名单	|
+|ipACLValues|Array	|是		|-			| ip数组										|
+
+**响应参数**
+
+|字段		|类型		|说明										|
+|:-:		|:-:		|:-											|
+|errCode|String	| 0代表正确，其他均为错误	|
+|errMsg	|String	| 错误提示								|
 
 ## 小程序域名白名单@mp-whitelist
 
