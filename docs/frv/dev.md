@@ -181,7 +181,7 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 
 
 
-#### 认证触发页面
+#### 认证触发页面@window-get-meta-info
 1. 在项目根目录**index.html**文件中引入如下JS文件
 ```js
      <script type="text/javascript" src="https://cn-shanghai-aliyun-cloudauth.oss-cn-shanghai.aliyuncs.com/web_sdk_js/jsvm_all.js" ></script>
@@ -190,7 +190,7 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 
 
 
-2、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证 @window-get-meta-info
+2、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证
 
 ```js
 
