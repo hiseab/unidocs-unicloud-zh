@@ -1,5 +1,9 @@
 const routerMap = {
-	'/uni-id-pages.html': '/uniCloud/uni-id/app.html'
+	'/uni-id-pages': '/uniCloud/uni-id/app.html',
+	'/uni-id': '/uniCloud/uni-id/summary.html',
+	'/unicloud-response-format': '/uniCloud/cf-functions.html#resformat',
+	'/init#init-unicloud': '/uniCloud/concepts/space.html#multi-space',
+	'/init#init-db': '/uniCloud/hellodb.html#init-db',
 };
 
 export default ({ fullPath, path, hash }) => {

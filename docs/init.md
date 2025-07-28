@@ -1,3 +1,7 @@
+---
+layout: SimpleLayout
+---
+
 ## 初始化uniCloud实例@init-unicloud
 
 文档已迁移至：[一个应用访问多个服务空间](concepts/space.md?id=multi-space)
