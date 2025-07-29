@@ -12,7 +12,7 @@ uni实人认证服务，分前端api和云端api，云端为uniCloud API。
 
 1、App接入实人认证的流程
 
-在uni-app、uni-app x客户端和uniCloud云函数中调用如下api，实现下图流程：
+在客户端和uniCloud云函数中调用如下api，实现下图流程：
 
 - 客户端获取metaInfo：[uni.getFacialRecognitionMetaInfo](#get-meta-info)
 - 客户端调起sdk刷脸认证：[uni.startFacialRecognitionVerify()](#start-frv)
@@ -82,7 +82,7 @@ sequenceDiagram
 ```
 
 
-### 客户端接口
+### App端接口
 
 > 如下描述为`uni-app`的客户端API，`uni-app x`的客户端API文档[另见](https://doc.dcloud.net.cn/uni-app-x/api/facial-recognition-verify.html)
 
