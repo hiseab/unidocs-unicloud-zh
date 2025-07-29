@@ -1,6 +1,5 @@
-## 业务开通
 
-### 开通流程
+### 开通业务
 使用开发者账号登录[uniCloud控制台](https://unicloud.dcloud.net.cn/) ，选择`实人认证`栏目。在使用此功能前需要完成实名认证，可前往[开发者中心](https://dev.dcloud.net.cn/)完成实名认证。
 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/rpa/rpa1674035425.png)
@@ -9,8 +8,13 @@
 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/rpa/rpa1674039403.png)
 
-### 充值
-实人认证为预付费业务，使用实人认证服务之前，需要先进行充值。点击页面上的“充值”按钮，并输入充值金额进行充值，充值金额最小为1元。
+### 余额充值及购买资源包
+
+实人认证支持资源包及按量计费两种模式：
+- 资源包有时效要求，但更为便宜；
+- 按量计费支持阶梯计价，用量越大，单价越低。
+
+不管是资源包模式还是按量计费，uni实人认证都具备极高的性价比，相比主流云厂商的官网报价要便宜30%以上，详见[费用说明](price.md)
 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/rpa/rpa1674040001.png)
 
