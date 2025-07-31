@@ -61,13 +61,13 @@ uni直播是DCloud提供的直播服务，基于七牛云的直播云服务，�
 
 1. 准备用于推流的域名和用于拉流的域名，确保这两个域名已备案。
 2. 登录[uni直播控制台](https://unicloud.dcloud.net.cn/pages/uni-live/settings)。
-3. 在域名设置中，依次点击推流域名与拉流右侧的**绑定域名**域名按钮。
+3. 在域名设置中，依次点击推流域名与拉流域名右侧的**绑定域名**域名按钮。
    - 推流域名示例：`push.example.com`
    - 拉流域名示例：`pull.example.com`
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506271829285.png)
 
-4. 在弹出的绑定域名对话框中，输入您的推流域名和拉流域名，并选择相应的协议（RTMP、SRT、WHIP等）。
+4. 在弹出的绑定域名对话框中，输入您的推流域名或拉流域名，并选择相应的协议（RTMP、SRT、WHIP等）。
     - **推流域名**：用于推送直播流的域名。
     - **拉流域名**：用于拉取直播流的域名。
     - **推流协议**：支持 RTMP、SRT、WHIP 协议。
@@ -76,7 +76,7 @@ uni直播是DCloud提供的直播服务，基于七牛云的直播云服务，�
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506271830417.png)
 _(以RTMP推流为例)_
 
-5. 点击**确定域名**按钮完成域名绑定。
+5. 点击**绑定**按钮完成域名绑定。
 6. 在域名管理页面，您可以看到已添加的推流域名和拉流域名。
 
 ### 步骤二 配置推拉流域名CNAME@step-2
@@ -373,5 +373,5 @@ SRT（Secure Reliable Transport）是一种低延迟、高可靠性的传输协�
 ## 直播推流地址与拉流地址
 
 直播推流地址和拉流地址是用于推送和拉取直播流的URL地址。
-您可以在[uni直播控制台](https://unicloud.dcloud.net.cn/pages/uni-live/address-generator)或者使用[uni直播扩展库](uni-live/dev.md)生成这些地址。
+您可以在[uni直播控制台](https://unicloud.dcloud.net.cn/pages/uni-live/address-generator)或者使用[uni直播扩展库](/uni-live/dev.md)生成这些地址。
 
