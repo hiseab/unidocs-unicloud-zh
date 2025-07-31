@@ -1,3 +1,7 @@
+#### 2025-07-31
+* 新增 扩展数据库事务支持批量更新和删除 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=19497)
+* 修复 阿里云服务空间 JQL权限控制使用get方法报错 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=19395&ask_id=210972)
+
 #### 2025-07-04
 * 新增 阿里云服务空间 getTempFileURL 支持获取私有文件URL [文档](https://doc.dcloud.net.cn/uniCloud/storage/dev.html#cloudgettempfileurl)
 
