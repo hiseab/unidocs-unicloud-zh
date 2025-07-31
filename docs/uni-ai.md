@@ -582,7 +582,7 @@ const res = await mediaManager.getGeneratedImage({
 
 ### 获取临时鉴权 token@get-temp-token
 
-> 新增于HBuilderX 4.71
+> 新增于HBuilderX 4.71，计费网关（七牛云）新增于HBuilderX 4.75
 >
 > 为了保证在前端调用大模型时不暴露服务商的apiKey信息，uni-ai提供了获取临时鉴权 token 接口。
 > 前端调用此接口获取临时 token 后，使用临时 token 调用服务商的api。
@@ -590,7 +590,7 @@ const res = await mediaManager.getGeneratedImage({
 > 通过使用临时鉴权 token，可以避免在流式返回过程中云函数持续运行带来的资源消耗，将请求直接转发到服务商，大大降低云函数的运行成本。
 
 :::warning 注意
-此接口目前仅支持阿里云百炼服务商
+此接口目前仅支持阿里云百炼、计费网关（七牛云）
 :::
 
 **使用场景与优势**
@@ -603,30 +603,36 @@ const res = await mediaManager.getGeneratedImage({
 
 **getToken方法返回值**
 
-| 参数        | 类型     | 必备 | 默认值	 | 说明                   | 兼容性说明       |
-|-----------|--------|----|------|----------------------|-------------|
-| token     | string | 是  | -    | 临时鉴权 token，有效期为 60 秒 | 仅阿里云百炼服务商支持 |
-| expiresAt | number | 是  | -    | token过期时间，单位为毫秒      | 仅阿里云百炼服务商支持 |
+| 参数        | 类型     | 必备 | 默认值	 | 说明                   | 兼容性说明              |
+|-----------|--------|----|------|----------------------|--------------------|
+| token     | string | 是  | -    | 临时鉴权 token，有效期为 60 秒 | 仅阿里云百炼、计费网关（七牛云）支持 |
+| expiresAt | number | 是  | -    | token过期时间，单位为毫秒      | 仅阿里云百炼、计费网关（七牛云）支持 |
 
 **示例**
+
+云函数(getToken)
+
 ```js
-// 云函数(getToken)
 exports.main = function getToken () {
 	const llmManager = uniCloud.ai.getLLMManager({
 		provider: 'aliyun-bailian',
-		apiKey: '', // 此 apiKey 为阿里云百炼控制台创建的 apiKey
+		apiKey: '', // 此 apiKey 为阿里云百炼控制台创建的 apiKey，如使用计费网关（七牛云）则不需要传递此参数
 	})
 	
 	return llmManager.getTempToken()
 }
 
-// 客户端
+```
+
+uniapp 客户端
+
+```js
 const res = await uniCloud.callFunction({
 	name: 'getToken'
 })
 const {token: apiKey} = res.result
 
-// 请求服务商的api
+// 请求服务商的api, 以阿里云百炼为例
 const requestTask = uni.request({
 	url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
 	header: {
