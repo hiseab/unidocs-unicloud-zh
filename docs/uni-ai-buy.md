@@ -123,12 +123,20 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 |1K tokens输出							|0.4K utokens	|0.006元		|
 |qwq-32b #{rowspan=2}					|1K tokens输入	|0.134K utokens	|0.002元	|
 |1K tokens输出							|0.4K utokens	|0.006元		|
-|qwen2.5-vl-7b-instruct #{rowspan=2}	|1K tokens输入	|0.134K utokens	|0.002元	|
+|qwen2.5-vl-7b-instruct #{rowspan=2}	|1K tokens输入	|0.134K utokens	|0.016元	|
 |1K tokens输出							|0.334K utokens	|0.005元		|
+|qwen2.5-vl-72b-instruct #{rowspan=2}	|1K tokens输入	|1.067K utokens	|0.002元	|
+|1K tokens输出							|3.2K utokens	|0.048元		|
 |qwen-vl-max-2025-01-25 #{rowspan=2}	|1K tokens输入	|0.2K utokens	|0.003元	|
-|1K tokens输出							|0.6K utokens	|0.009元		|
+|1K tokens输出							|0.6K utokens	|0.00216元		|
+|qwen-turbo #{rowspan=2}				|1K tokens输入	|0.04K utokens	|0.0006元	|
+|1K tokens输出							|0.144K utokens	|0.009元		|
 |doubao-1.5-pro-32k #{rowspan=2}		|1K tokens输入	|0.054K utokens	|0.0008元	|
 |1K tokens输出							|0.134K utokens	|0.002元		|
+|doubao-1.5-vision-pro #{rowspan=2}		|1K tokens输入	|0.2K utokens	|0.003元	|
+|1K tokens输出							|0.6K utokens	|0.009元		|
+|doubao-1.5-thinking-pro #{rowspan=2}	|1K tokens输入	|0.267K utokens	|0.004元	|
+|1K tokens输出							|1.067K utokens	|0.016元		|
 
 
 ### MiniMax
