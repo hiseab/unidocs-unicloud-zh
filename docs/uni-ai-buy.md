@@ -160,7 +160,7 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 
 
-## 临时鉴权 token 方案计费说明
+## 临时鉴权 token 方案计费说明@temp-token-bill
 
 鉴于临时鉴权 token 方案直接请求 AI 厂商接口（绕行 DCloud 服务器），且 AI 厂商次日出具账单，因此通过计费网关调用该方案所产生的 token 消耗，将于次日下午 `1` 点左右完成账单结算。结算时，系统将自动将消耗量转换为 utoken，并从您的 `uni-ai` 套餐余量中扣除。
 > [如何使用临时鉴权 token 方案？](https://doc.dcloud.net.cn/uniCloud/uni-ai.html#get-temp-token)
