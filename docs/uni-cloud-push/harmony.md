@@ -2,9 +2,9 @@
 
 ### 创建应用@create_app
 
-> 参见华为官方文档[配置AppGallery Connect](https://developer.huawei.com/consumer/cn/doc/development/HMSCore-Guides/android-config-agc-0000001050170137)，完成文档中的内容配置。
+> 参见华为官方文档[配置AppGallery Connect](https://developer.huawei.com/consumer/cn/doc/development/HMSCore-Guides/android-config-agc-0000001050170137?ha_source=Dcloud&ha_sourceId=89000448)，完成文档中的内容配置。
 
-1. 登录[AppGallery Connect](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html)网站，选择`我的项目`。点击你应用所在的项目（如无则需先创建项目），点击创建应用，如下图：
+1. 登录[AppGallery Connect](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html?ha_source=Dcloud&ha_sourceId=89000448)网站，选择`我的项目`。点击你应用所在的项目（如无则需先创建项目），点击创建应用，如下图：
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-3.jpg)
 
 2. 填写应用参数，如图
@@ -30,11 +30,11 @@
     ```
 6. 点击“提交”，提示“成功”则表示配置成功
   ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-17.png)
-7. 在 “项目设置 > 推送服务> 配置 > 选择应用” 中申请开通 “自分类权益”，并在服务端设置对应的消息分类参数，消息分类标准以及申请流程，详见[鸿蒙消息分类标准](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/push-apply-right-V5)。如下
+7. 在 “项目设置 > 推送服务> 配置 > 选择应用” 中申请开通 “自分类权益”，并在服务端设置对应的消息分类参数，消息分类标准以及申请流程，详见[鸿蒙消息分类标准](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/push-apply-right-V5?ha_source=Dcloud&ha_sourceId=89000448)。如下
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-10.jpg)
 
 ### 创建服务帐号密钥文件@credentials
-创建服务帐号密钥文件 ，您在华为开发者联盟的[API Console](https://developer.huawei.com/consumer/cn/console/api/credentials/dev388421841221918485)API服务 > 配置，选择你的项目（选择你的鸿蒙应用的所属项目），如下
+创建服务帐号密钥文件 ，您在华为开发者联盟的[API Console](https://developer.huawei.com/consumer/cn/console/api/credentials/dev388421841221918485?ha_source=Dcloud&ha_sourceId=89000448)API服务 > 配置，选择你的项目（选择你的鸿蒙应用的所属项目），如下
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-11.jpg)
 点击创建服务帐号密钥文件
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-12.jpg)
@@ -48,6 +48,6 @@
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-19.png)
 
 ### 获取Client ID@client_id
-登录[AppGallery Connect](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html)网站，
+登录[AppGallery Connect](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html?ha_source=Dcloud&ha_sourceId=89000448)网站，
 选择`我的项目`（点击你应用所在的项目）；在项目设置页面，下拉页面至应用，获取应用的Client ID。
 ![](https://web-ext-storage.dcloud.net.cn/doc/push/harmony/img-20.png)
