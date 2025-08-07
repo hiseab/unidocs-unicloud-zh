@@ -184,7 +184,7 @@ collection.where()
 例如：查询内存是8g的计算机商品
 
 ```js
-// 错误示例
+// 支付宝云中不支持值为对象查询
 let res = await db.collection('goods').where({
   category: 'computer',
   type: {
@@ -192,7 +192,7 @@ let res = await db.collection('goods').where({
   }
 }).get()
 
-// 正确示例
+// 支付宝云中正确的对象查询方法
 let res = await db.collection('goods').where([{
   category: 'computer',
   "type.memory": 8
@@ -204,6 +204,7 @@ let res = await db.collection('goods').where([{
 设置过滤条件，where 可接收对象作为参数，表示筛选出拥有和传入对象相同的 key-value 的文档。比如筛选出所有类型为计算机的、内存为 8g 的商品：
 
 ```js
+// 支付宝云中查询时需注意值为对象的情况，参考上方"已知问题"
 let res = await db.collection('goods').where({
   category: 'computer',
   type: {
@@ -222,8 +223,6 @@ db.collection('goods').where({
   }
 })
 ```
-
-在SQL里使用字符串表达式操作。但在NOSQL中使用json操作。这使得 等于 的表达，从 `=` 变成了 `:`；而大于的表达，从 `>` 变成了 `dbCmd.gt()`
 
 所有的比较符，详见[表格](https://uniapp.dcloud.io/uniCloud/cf-database-dbcmd?id=%e6%9f%a5%e8%af%a2%e7%ad%9b%e9%80%89%e6%8c%87%e4%bb%a4-query-command)
 
