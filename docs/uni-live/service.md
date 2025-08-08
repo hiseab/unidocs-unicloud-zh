@@ -20,9 +20,9 @@ uni直播是延迟计费的，使用前需要先充值200元保证金，用于�
 
 ### 充值余额
 
-在uniCloud web控制台前往【费用中心】-【按量余额充值】充值 【uni直播按量余额】
+在uni直播控制台前往【账户信息】-点击【充值】按钮充值余额。
 
-![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506301627745.png)
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202508081917763.png)
 
 ## 服务协议@agreements
 

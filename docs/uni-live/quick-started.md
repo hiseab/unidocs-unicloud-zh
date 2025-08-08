@@ -126,7 +126,7 @@ _(以RTMP推流为例)_
 2. 在左侧菜单选择**地址生成器**。
 3. 输入直播流名称，设置鉴权时长（单位为小时）。
 
-![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202507012011418.png)
+![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202508081915392.png)
 
 4. 点击**生成**按钮，将生成推流地址和拉流地址。
 
