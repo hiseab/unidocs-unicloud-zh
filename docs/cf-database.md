@@ -199,7 +199,7 @@ let res = await db.collection('goods').where([{
 }]).get()
 ```
 
-**注意：** 聚合操作中不能使用`where`，需使用`match`，关于聚合操作的更多介绍，[详见](./cf-database-aggregate)
+**注意：** 聚合操作中不能使用`where`，需使用`match`，关于聚合操作的更多介绍，[详见](.cf-database-aggregate.md)
 
 设置过滤条件，where 可接收对象作为参数，表示筛选出拥有和传入对象相同的 key-value 的文档。比如筛选出所有类型为计算机的、内存为 8g 的商品：
 
