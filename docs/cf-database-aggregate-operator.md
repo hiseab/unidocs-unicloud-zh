@@ -688,9 +688,9 @@ let res = await db.collection('scores').aggregate()
 
  
 ```js
-{ "_id": 1, "value": 1 }
-{ "_id": 2, "value": 3 }
-{ "_id": 3, "value": -4 }
+{ "_id": 1, "int": 1 }
+{ "_id": 2, "int": 3 }
+{ "_id": 3, "int": -4 }
 ```
 
 ## 数组操作符
