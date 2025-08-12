@@ -184,23 +184,16 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 
 
 #### 认证触发页面@window-get-meta-info
-1. 在项目根目录**index.html**文件中引入如下JS文件
-```js
-     <script type="text/javascript" src="https://cn-shanghai-aliyun-cloudauth.oss-cn-shanghai.aliyuncs.com/web_sdk_js/jsvm_all.js" ></script>
 
-```
-
-
-
-2、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证
+1、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证
 
 ```js
 
   const todo = uniCloud.importObject('uni-face-recognition-co', {
         customUI: true
       })
-      
-      const metaInfo = window.getMetaInfo()
+
+      const metaInfo = uni.getFacialRecognitionMetaInfo();
       todo.getCertifyUrl({
         realName: "xxx",
         idCard: "xxx",
@@ -224,9 +217,9 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 
 认证结束后，页面会跳转至调用getCertifyUrl接口时传入的returnUrl（结果显示页面）并携带认证结果数据。
 ```vue
-    <template>
+<template>
   <view >
-    
+
   </view>
 </template>
 
@@ -234,8 +227,8 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 export default {
   data() {
     return {
-    
-      
+
+
     }
   },
   onLoad(e) {
