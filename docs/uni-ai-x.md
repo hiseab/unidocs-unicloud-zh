@@ -87,7 +87,7 @@ web pc端：
 4. 运行项目  
 在菜单点击`运行`，选择要运行的客户端。
 
-** 注意: ** 
+**注意:** 
 - 运行到 App 端需要打自定义基座
 - 为提升鸿蒙端性能（v1.0.5新增的临时方案），该平台现通过 web-view 组件加载 uni-ai-x 的 Web 版资源运行，需要将web发行资源包放到`/uni_modules/uni-ai-x/static/app-harmony/html/`文件夹下，或将其部署到服务端并改写，页面路径：`/uni_modules/uni-ai-x/pages/index/index.uvue`下 web-view 组件 src值
 
