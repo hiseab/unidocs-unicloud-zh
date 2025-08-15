@@ -167,7 +167,7 @@ uniapp和uniapp-x 均支持使用 live-pusher 组件推流，
 在
 
 **注意**
-1. 拉流地址为rtmp协议时，在web不支持播放，需要使用 Flash 播放器或转码为其他格式。
+1. 拉流地址为rtmp协议时，在web端不支持播放，需要使用 Flash 播放器或转码为其他格式。
 2. 拉流地址视频格式为m3u8时，在web端video组件不支持播放，需要使用三方库[hls.js](https://github.com/video-dev/hls.js)播放。
 3. 拉流地址视频格式为flv时，在web端video组件不支持播放，需要使用三方库[flv.js](https://github.com/bilibili/flv.js)播放。
 
