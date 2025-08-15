@@ -1,7 +1,7 @@
 # WebSocket
 
 > 仅支付宝云(云端)支持
-> 
+>
 > Nodejs版本 >= 18
 
 很多情况下需要实时进行网络互动，例如游戏、通信、金融交易和其他高吞吐量活动。
@@ -337,12 +337,12 @@ exampleWebSocket.onError(event => {
 
 [线上预览](https://env-00jxgnnacplt-static.normal.cloudstatic.cn/wschat/index.html)
 
-[源代码](https://gitcode.net/dcloud/websocket-chat-demo)
+[源代码](https://gitcode.com/dcloud/websocket-chat-demo)
 
 ### WebSocket 协作白板
 
 > 基于开源白板工具[excalidraw](https://github.com/excalidraw/excalidraw)实现
-> 
+>
 > 使用支付宝云WebSocket实现多人协作功能
 
 [线上预览](https://env-00jxgnnacplt-static.normal.cloudstatic.cn/index.html)

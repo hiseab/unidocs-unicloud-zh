@@ -1,4 +1,4 @@
-> 以下为uni-starter v2的文档，新项目推荐直接使用。如果你的老项目使用的是uni-starter v1版，不想升级请查看：[uni-starter v1 文档](https://gitcode.net/dcloud/uni-starter/-/blob/v1/README)
+> 以下为uni-starter v2的文档，新项目推荐直接使用。如果你的老项目使用的是uni-starter v1版，不想升级请查看：[uni-starter v1 文档](https://gitcode.com/dcloud/uni-starter/blob/v1/README)
 
 **uni-starter 已开放需求征集和投票** [点此前往](https://vote.dcloud.net.cn/#/?name=uni-starter)
 
@@ -30,7 +30,7 @@ uni-starter是集成商用项目常见功能的、云端一体应用快速开发
 
 下载地址：[https://ext.dcloud.net.cn/plugin?id=5057](https://ext.dcloud.net.cn/plugin?id=5057)
 
-GitCode 仓库：[https://gitcode.net/dcloud/uni-starter](https://gitcode.net/dcloud/uni-starter)
+GitCode 仓库：[https://gitcode.com/dcloud/uni-starter](https://gitcode.com/dcloud/uni-starter)
 
 
 ## uni-starter集成包括：

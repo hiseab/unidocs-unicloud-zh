@@ -10,7 +10,7 @@ uni-im 是一款集云端一体、全平台支持、免费且开源的即时通�
 
 插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-im](https://ext.dcloud.net.cn/plugin?name=uni-im)
 
-## 案例  
+## 案例
 应用名称：DCloud。此 App 的内置聊天模块即是基于 uni-im 开发的。
 
 web端网址（支持PC宽屏和移动端）：[https://im.dcloud.net.cn/index.html#/](https://im.dcloud.net.cn/index.html#/)
@@ -30,50 +30,50 @@ web端网址（支持PC宽屏和移动端）：[https://im.dcloud.net.cn/index.h
 
 注意：实际情况可能与视频存在差异，部分服务空间可能不会自动创建数据表。此时，需打开项目根目录下的：`uniCloud/database` 目录，右键`上传所有DB Schema（含扩展库）`
 
-## 前提条件  
+## 前提条件
 1. 创建运行uni-im服务端代码的云服务环境
 
     注意：这里和你自己项目服务端代码是什么语言开发的，以及运行在什么服务器环境无关。uni-im运行在专有的运行环境uniCloud（一种[serverless 服务器](https://uniapp.dcloud.net.cn/uniCloud/#%E4%BB%80%E4%B9%88%E6%98%AFserverless)）下。
     你的项目服务端和uni-im的服务端之间分别“独立部署”，二者通过发送 http 请求并借助事件进行通讯。
     当然，如果你的项目服务端也是基于uniCloud开发的，就可以部署在同一个服务空间内；通过云函数互调通讯。
 
-- 公有云  
+- 公有云
 开通地址：[https://unicloud.dcloud.net.cn/](https://unicloud.dcloud.net.cn/) 服务商推荐选择“支付宝云”，性能更好。
 
-- 私有云  
+- 私有云
 普通中小企业项目使用公有云即可，但如果的项目存在特殊需求，例如：政务类、对信息保密性要求较高、用户都在海外的项目，这种情况下则需要进行私有化部署，详情可点击[此处](https://doc.dcloud.net.cn/uniCloud/software/#uni%E4%BA%91%E5%BC%80%E5%8F%91%E8%BD%AF%E4%BB%B6%E7%89%88)。
 
-2. 开通可实时发送消息的推送服务  
+2. 开通可实时发送消息的推送服务
 这里我们需要开通`uni-push`，它是基于个推封装的服务；个推是A股上市公司，专业性在推送领域领先。
 开通指南：[点此打开](https://uniapp.dcloud.net.cn/unipush-v2.html#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%BC%80%E9%80%9A)
 
-## 体验示例项目  
-1. 下载示例项目  
+## 体验示例项目
+1. 下载示例项目
 打开`uni-im`插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-im](https://ext.dcloud.net.cn/plugin?name=uni-im) 点击`使用HBuilderX导入示例项目`
 
-2. 绑定项目的服务空间  
+2. 绑定项目的服务空间
 在项目根目录uniCloud右键选择“关联云服务空间或项目”（注意：选择关联的服务空间，需在项目的 uni-push2.0的[web控制台](https://dev.dcloud.net.cn/pages/app/push2/info)被关联）
 
-3. 创建相关数据表  
+3. 创建相关数据表
 打开项目根目录：`uniCloud/database` 目录，右键`上传所有DB Schema（含扩展库）`
 
-4. 运行项目  
-在菜单`运行`->`运行到浏览器` 选择要运行的浏览器  
+4. 运行项目
+在菜单`运行`->`运行到浏览器` 选择要运行的浏览器
 这里需要运行到两个不同的浏览器（避免同一浏览器打开多个uni-im页面，引起socket占线)，`注册账号并登录`2个账号，体验对话效果
 
-5. 向指定用户发起会话  
-通过访问路径：`/uni_modules/uni-im/pages/chat/chat?user_id=` + `指定用户的id`即可。  
+5. 向指定用户发起会话
+通过访问路径：`/uni_modules/uni-im/pages/chat/chat?user_id=` + `指定用户的id`即可。
 如果你不知道用户的id，可通过在浏览器控制台执行`uni.imObservableData.currentUser._id`可获取当前登录的账号id
 
 注意：以上为连接本地云函数体验，如果要发行为正式项目，需要把uniCloud内的文件部署到云端。操作方式为：对项目根目录uniCloud点右键选择“云服务空间初始化向导”界面按提示部署项目
 
-## 部署到自己的项目  
+## 部署到自己的项目
 > 如果你的项目客户端，不是基于Vue3版本的uni-app + uniCloud + uni-id-pages 或对im的交互性能要求不高，或希望便捷快速地给你的项目增加个客服功能。建议直接使用[uni-im-web-load](/uni-im-web-load.md)部署（即：将uni-im打包发行为web页面，通过web-view的方式集成至项目）。
 
 1. 项目的客户端需要启用uni-push2.0 [详情参考](https://uniapp.dcloud.net.cn/unipush-v2.html#enable-app)
 2. 打开`uni-im`插件下载地址：[https://ext.dcloud.net.cn/plugin?name=uni-im](https://ext.dcloud.net.cn/plugin?name=uni-im)
 3. 点击`使用HBuilderX导入插件`，选择你的项目，点击确定（同时会自动导入依赖的uni_modules`uni-id-pages`）并按需要配置`pages.json`
-4. 打开项目根目录的App.vue文件，初始化uni-id-pages和uniIm模块  
+4. 打开项目根目录的App.vue文件，初始化uni-id-pages和uniIm模块
 示例如下：
 
 ```html
@@ -105,7 +105,7 @@ web端网址（支持PC宽屏和移动端）：[https://im.dcloud.net.cn/index.h
 ```
 
 **微信小程序端注意:**
-uni-im 的“扩展插件功能“基于“动态组件”实现；而微信小程序并不支持“动态组件”，需要引入vite插件[rollup-plugin-uniapp-cementing.js](https://gitcode.net/dcloud/hello-uni-im/-/blob/v3/rollup-plugin-uniapp-cementing.js)实现“动态组件静态化”。
+uni-im 的“扩展插件功能“基于“动态组件”实现；而微信小程序并不支持“动态组件”，需要引入vite插件[rollup-plugin-uniapp-cementing.js](https://gitcode.com/dcloud/hello-uni-im/blob/v3/rollup-plugin-uniapp-cementing.js)实现“动态组件静态化”。
 
 示例:
 在项目根目录创建：`vite.config.js`，内容如下：
@@ -149,33 +149,33 @@ export default defineConfig({
 });
 ```
 
-5. 配置Schema扩展Js的公共模块或扩展库  
+5. 配置Schema扩展Js的公共模块或扩展库
 先复制示例项目的`/uni_modules/uni-id-pages/uniCloud/database/uni-id-users.schema.json`文件覆盖到自己项目，解决表操作权限问题。
 由于uni-im的数据库的触发器依赖了`uni-im-utils`，需要在目录`uniCloud/database`右键 -> 选择“配置Schema扩展Js的公共模块或扩展库” -> 在选择项目的公共模块中找到`uni-im-utils`并勾选 -> 点击确定，完成配置；然后在目录`uniCloud/database`右键 -> 上传Schema扩展Js的配置。
 
-6. 部署到uniCloud  
+6. 部署到uniCloud
 在项目根目录uniCloud点右键，选择“云服务空间初始化向导” 按提示部署项目（注意：选择绑定的服务空间，须在uni-push2.0的[web控制台](https://dev.dcloud.net.cn/pages/app/push2/info)关联）
 
-7. 登录uni-im  
+7. 登录uni-im
 基于[uni-id-pages](https://doc.dcloud.net.cn/uniCloud/uni-id/app.html)实现用户体系的项目，
-集成 uni-im 不需要考虑账号打通问题，用户登录项目后，不需要额外登录 uni-im。  
+集成 uni-im 不需要考虑账号打通问题，用户登录项目后，不需要额外登录 uni-im。
 其他项目，需要通过 uni-im 的客户端 sdk 的[login](#client-login)方法，实现登录。
 
 ### 常见问题：
-1. 为什么不能实时接收到推送的消息，需要刷新或者关闭重新打开才能收到？  
+1. 为什么不能实时接收到推送的消息，需要刷新或者关闭重新打开才能收到？
 答： uni-im通过`uni-push`实现消息实时送达，请检查是否已开通并正确配置，且在配置正常后重新登录
 
-2. 怎么样快速上手  
+2. 怎么样快速上手
 答：先下载示例项目，部署并正确配置push后，体验没问题了再部署到自己的项目。
 
-3. 非unicloud项目提前导入用户数据  
+3. 非unicloud项目提前导入用户数据
 答：通过uni-im的[httpapi](#httpapi)调用login方法，实现用户数据导入。
 
 
 ## 限制普通用户向其他用户发起会话
 客服场景下，我们希望管理员客服可以向任意用户发起会话。而普通用户的会话对象只能是客服。
-- 客户端限制  
-删除或隐藏“用户列表页”和“会话列表页”，仅保留“聊天对话页”。并绘制按钮，如：“联系客服”，点击后打开“聊天对话页” 
+- 客户端限制
+删除或隐藏“用户列表页”和“会话列表页”，仅保留“聊天对话页”。并绘制按钮，如：“联系客服”，点击后打开“聊天对话页”
 逻辑代码如下：
 ```js
 uni.navigateTo({
@@ -183,7 +183,7 @@ uni.navigateTo({
 })
 ```
 
-- 服务端限制  
+- 服务端限制
 
 1. 添加`uni-im`配置文件，打开：`/uni_modules/uni-config-center/uniCloud/cloudfunctions/common/uni-config-center/`；新建`uni-im`文件夹和`config.json`文件，示例如下：
 ```json
@@ -195,8 +195,8 @@ uni.navigateTo({
 
 2. 配置customer_service_uids[详情查看](#uni-im-cloud-config)
 
-# 开发文档  
-## 目录结构  
+# 开发文档
+## 目录结构
 <pre v-pre="" data-lang="">
 <code class="lang-" style="padding:0">
 ├── changelog.md // 变更日志文件，记录版本更新内容
@@ -347,12 +347,12 @@ uni.navigateTo({
 </code>
 </pre>
 名词解释
-- 聊天会话ID  
+- 聊天会话ID
 根据通讯双方用户id，或群聊id，生成的唯一的固定值；用于更加方便对会话数据的操作及聊天记录查找等。
-- 聊天会话  
+- 聊天会话
 一组描述会话状态的数据，记录：未读消息数量、会话更新时间、会话类型、会话所属用户的id、对话的用户id、对话的群id、最后一条消息概述（文本消息的前15个字，消息为多媒体时只描述类型）等，更多详情参考项目根目录下的`/uni_modules/uni-im/uniCloud/database/uni-im-conversation.schema.json`文件
 
-## uni-im-co 云函数（云对象）  
+## uni-im-co 云函数（云对象）
 API列表
 
 |API								|描述																																	|
@@ -367,7 +367,7 @@ API列表
 |revokeMsg					|撤回已经发送的消息[见下方](#corevokemsg)																	|
 
 uni-im-co 云函数（云对象）支持：`在uni-app客户端`及`外部服务器`调用。
-### 在uni-app客户端调用  
+### 在uni-app客户端调用
 示例代码：
 ```js
 // 导入uni-im-co云对象
@@ -379,15 +379,15 @@ await uniImCo[functionName](param);
 ```
 更多[详情参考](https://doc.dcloud.net.cn/uniCloud/cloud-obj.html#%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%B0%83%E7%94%A8)
 
-### 在外部服务器调用@httpCallImCo  
+### 在外部服务器调用@httpCallImCo
 在实际应用中，常有外部服务器模拟用户执行向其他用户发消息、撤回消息、拉群等操作。
 例如：创建一个名为“系统通知”的用户，通过接口向其他用户发送系统通知。
 
-1. 获取http请求的网络地址  
+1. 获取http请求的网络地址
 在项目根目录的uniCloud目录右键，选择“打开uniCloud web控制台” -> 云函数/云对象 -> 云函数/云对象列表 -> 找到“云对象uni-im-co” -> 点击右侧的“详情”-> 在页面最下方可以看到“云函数URL化”点击“复制路径“。
 
-2. 实现安全通讯  
-为防止uni-im-co的url化链接，遭受非法HTTP请求，其默认设置为禁止访问。若要启用访问功能，需配置安全通讯密钥，以此建立可信的访问通道。 
+2. 实现安全通讯
+为防止uni-im-co的url化链接，遭受非法HTTP请求，其默认设置为禁止访问。若要启用访问功能，需配置安全通讯密钥，以此建立可信的访问通道。
 - **文件路径**：`/uni_modules/uni-config-center/uniCloud/cloudfunctions/common/uni-config-center/uni-cloud-s2s/config.json`（如果没有需要自己创建）。
 	配置内容为：
 	```json
@@ -395,11 +395,11 @@ await uniImCo[functionName](param);
 		"type": "connectCode",
 		"connectCode": "youConnectCodeValue"
 	}
-	```    
+	```
 	其中 youConnectCodeValue 为你配置的 connectCode 密钥，用一个较长的字符串即可，不可包含中文。配置此密钥是为了后续在请求时进行安全通讯验证。
 	> 此安全通讯基于`uni-cloud-s2s`实现，有：`connectCode` 和 `数据签名`2种安全通讯验证方式，这里以`connectCode`为例。如您希望通过数据签名验证[详情参考](https://doc.dcloud.net.cn/uniCloud/uni-cloud-s2s.html)
 
-3. 通讯规范  
+3. 通讯规范
 ```js
 // 以下是一个POST请求示例，用于模拟用户001向用户002发送文本消息
 POST /uni-im-co/sendMsg HTTP/1.1 // "/uni-im-co"是固定值，"/sendMsg"是要请求的方法名
@@ -436,9 +436,9 @@ Unicloud-S2s-Authorization: "CONNECTCODE youConnectCodeValue" // 配置安全通
 补充示例（为了方便进一步理解，以在uniCloud中请求外部接口为例）：
 ```js
 // uni-im-co云对象url化后的网络地址
-const uniImCoUrl = "https://xx.com/uni-im-co" 
+const uniImCoUrl = "https://xx.com/uni-im-co"
 // 要请求的方法名
-const functionName = "/sendMsg" 
+const functionName = "/sendMsg"
 // http请求的网络地址
 const url =  uniImCoUrl + functionName
 await uniCloud.httpclient.request(url,
@@ -466,7 +466,7 @@ await uniCloud.httpclient.request(url,
   })
 ```
 
-### httpApi @httpapi  
+### httpApi @httpapi
 已废弃。uni-im-co已支持通过http访问云对象内的任意方法，无需额外请求httpApi方法。详情查看[在外部服务器调用uni-im-co](#httpCallImCo)
 
 ### 获取会话列表 getConversationList@cogetconversationlist
@@ -580,7 +580,7 @@ await uniImCo.sendMsg({
 |&nbsp;&#124;-&nbsp;group_id|string							|群id						|
 
 
-## 服务端配置@uni-im-cloud-config 
+## 服务端配置@uni-im-cloud-config
 路径：`/uni_modules/uni-config-center/uniCloud/cloudfunctions/common/uni-config-center/uni-im/config.json`
 
 |字段名								|数据类型					|说明																															|
@@ -646,14 +646,14 @@ await uniImCo.sendMsg({
 |update		|更新数据																										|
 
 ### login@client-login
-适用于非unicloud或用户体系前端非uni-id-pages的项目登录im，同时实现同步你项目的用户数据到uni-im的数据库中。  
+适用于非unicloud或用户体系前端非uni-id-pages的项目登录im，同时实现同步你项目的用户数据到uni-im的数据库中。
 
 **前提条件** ：需要配置uni-id的 `tokenSecret` `tokenExpiresIn` `tokenExpiresThreshold`[详情查看](https://doc.dcloud.net.cn/uniCloud/uni-id/summary.html#config)
 
 此方法根据uni-im服务端配置中`get_external_userinfo`字段的值，支持两种登录模式：
 > 配置路径：`uniCloud/cloudfunctions/common/uni-config-center/uni-im/config.json`
 
-1. 配置为："use-param"，则表示支持直接在客户端传递用户信息，不需要服务端验证，完成登录。  
+1. 配置为："use-param"，则表示支持直接在客户端传递用户信息，不需要服务端验证，完成登录。
 适用于：无账号体系的、支持游客临时登录的，或不关心发消息用户身份可靠性的项目。
 
 **参数说明**
@@ -676,7 +676,7 @@ uniIm.login({
 })
 ```
 
-2. 配置为：“获取你的用户信息接口地址”（接口规范：[详情点此](./uni-im-web-load.md#getuserinfo)#{target=_blank}），则支持使用你项目的token登录  
+2. 配置为：“获取你的用户信息接口地址”（接口规范：[详情点此](./uni-im-web-load.md#getuserinfo)#{target=_blank}），则支持使用你项目的token登录
 原理为：客户端传递token到uni-im云端，uni-im云端请求你配置的接口实现：验证token的有效性、获取用户信息，添加或者更新用户信息到uni-im的数据库，返回uni-id-token给客户端，完成登录。
 
 **参数说明**
@@ -695,19 +695,19 @@ uniIm.login({
 	token: uni.getStorageSync('token'),
 	//如果你项目的用户信息不是存在storage内或key值不是current_user_id需要根据实际情况修改
 	user_id: uni.getStorageSync('current_user_id')
-	
+
 	// 与token字段，两个参数二选一
-	// uni_id_token:  uni.getStorageSync('uni_id_token') 
+	// uni_id_token:  uni.getStorageSync('uni_id_token')
 })
 ```
 
 ### 心跳概念说明heartbeat@heartbeat-explain
 
-uni-im的会话列表和消息列表，需要显示实时的发生时间。而一个应用开启太多的定时器，会消耗较大的系统性能。  
+uni-im的会话列表和消息列表，需要显示实时的发生时间。而一个应用开启太多的定时器，会消耗较大的系统性能。
 所以uni-im提供了一个每秒钟更新一次的响应式数据`heartbeat`，由uniImInit方法：启用一个定时器刷新，挂载在全局，所有应用场景引用这一个变量即可
 
 
-使用示例：  
+使用示例：
 ```js
 import uniIm from '@/uni_modules/uni-im/sdk/index.js';
 ```
@@ -754,11 +754,11 @@ await uniIm.conversation.loadMore()
 2. 加载指定会话id的会话数据
 ```js
 // xxx表示会话id
-let param = 'xxx' 
+let param = 'xxx'
 let conversationData = await uniIm.conversation.loadMore(param)
 ```
 
-**返回值** 
+**返回值**
 
 |属性名						|类型					|说明																	|
 |--								|--						|--																		|
@@ -773,12 +773,12 @@ let conversationData = await uniIm.conversation.loadMore(param)
 |chatInputContent	|string				|当前会话的文本框文字内容									|
 
 
-- 获取所有消息的未读数  
+- 获取所有消息的未读数
 ```js
 let unreadCount = await uniIm.conversation.unreadCount()
 ```
 
-- 获取系统消息数据  
+- 获取系统消息数据
 
 1. 不限类型
 ```js
@@ -789,21 +789,21 @@ await uniIm.notification.get(param)
 2. 指定类型（单个）
 ```js
 // uni-im-group-join-request 表示加群通知
-let param = {type:"uni-im-friend-invite"} 
+let param = {type:"uni-im-friend-invite"}
 await uniIm.notification.get(param)
 ```
 
 3. 指定类型（多个）
 ```js
 // uni-im-group-join-request uni-im-friend-invite 表示加群通知、好友加请求通知
-let param = {type:["uni-im-friend-invite","uni-im-friend-invite"]} 
+let param = {type:["uni-im-friend-invite","uni-im-friend-invite"]}
 await uniIm.notification.get(param)
 ```
 
 4. 排除类型（单个）
 ```js
 // uni-im-group-join-request 表示加群通知
-let param = {excludeType:"uni-im-friend-invite"} 
+let param = {excludeType:"uni-im-friend-invite"}
 await uniIm.notification.get(param)
 ```
 
@@ -814,37 +814,37 @@ let param = {excludeType:["uni-im-friend-invite","uni-im-friend-invite"]}
 await uniIm.notification.get(param)
 ```
 
-- 加载系统消息数据  
+- 加载系统消息数据
 参数与`获取系统消息数据`一致
 
-- 获取好友数据  
+- 获取好友数据
 ```js
 // 这是一个响应式数据对象，可以直接挂到计算属性上
 uniIm.friend.dataList
 ```
 
-- 加载更多好友数据  
-1. 分页加载  
+- 加载更多好友数据
+1. 分页加载
 ```js
 await uniIm.friend.loadMore()
 ```
-2. 加载指定好友数据  
+2. 加载指定好友数据
 ```js
 let param = {"friend_uid":"xxx"}
 await uniIm.friend.loadMore(param)
 ```
-- 获取群列表数据  
+- 获取群列表数据
 ```js
 // 这是一个响应式数据对象，可以直接挂到计算属性上
 uniIm.group.dataList
 ```
 
-- 加载更多群数据  
-1. 分页加载  
+- 加载更多群数据
+1. 分页加载
 ```js
 await uniIm.group.loadMore()
 ```
-2. 加载指定群聊数据  
+2. 加载指定群聊数据
 ```js
 let param = {"group_id":"xxx"}
 await uniIm.group.loadMore(param)
@@ -881,7 +881,7 @@ uniIm.getConversationId(group_id,'group')
 - [V2.0.14,V2.0.13](https://ext.dcloud.net.cn/plugin?id=9711&update_log) 更新解决了：uni-id-users表的触发器`uni-id-users.schema.ext.js`的兼容性问题。
 这个问题可能会和你的项目产生冲突，请升级或者下载最新版的uni-im复制`uni_modules/uni-im/unicloud/database/uni-id-users.schema.ext.js`文件复制到你的项目中以覆盖原文件。
 
-## 项目升级  
+## 项目升级
 uni-im遵循uni-app的插件模块化规范，即：[uni_modules](https://uniapp.dcloud.io/uni_modules)。
 
 在项目根目录下的`uni_modules`目录下，以插件ID即`uni-im`为插件文件夹命名，在该目录右键也会看到“从插件市场更新”选项，点击即可更新该插件。也可以用插件市场web界面下载覆盖。
@@ -927,12 +927,12 @@ d) 如您违反本许可协议，需承担因此给DCloud造成的损失。
 
 # 使用uniCloud产生的费用说明@cost
 
-uni-im本身并不收费，实际使用中需要依赖uniCloud云服务，会产生费用；而uniCloud的价格很实惠：  
+uni-im本身并不收费，实际使用中需要依赖uniCloud云服务，会产生费用；而uniCloud的价格很实惠：
 - 调用10000次云函数仅需0.0133元
 - 调用10000次数据库查询仅需0.015元
 > 更多计费参考：[支付宝云版uniCloud按量计费文档](https://doc.dcloud.net.cn/uniCloud/price.html#alipay)
 
-举例说明：  
+举例说明：
 - 单聊场景，向用户发送一条消息的过程：
 1. 调用uni-im-co云对象的sendMsg方法（产生1次云函数请求）
 2. 查询当前对话的会话记录（产生1次云数据库读操作）
