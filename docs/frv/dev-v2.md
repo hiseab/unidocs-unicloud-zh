@@ -183,8 +183,7 @@ sequenceDiagram
 
 #### 认证触发页面@window-get-meta-info
 
-1.获取实人认证设备信息@get-meta-info
-先获取设备信息，调用[uni.getFacialRecognitionMetaInfo](https://uniapp.dcloud.net.cn/api/plugins/facialRecognitionVerify.html)
+1.先获取设备信息，调用[uni.getFacialRecognitionMetaInfo](https://uniapp.dcloud.net.cn/api/plugins/facialRecognitionVerify.html)
 
 `const metaInfo = uni.getFacialRecognitionMetaInfo();`
 
