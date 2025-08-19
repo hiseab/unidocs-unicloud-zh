@@ -8,10 +8,11 @@ uni实人认证服务，分前端api和云端api，云端为uniCloud API。
 
 首先在uniCloud服务空间新建一个云函数/云对象，用于处理实人认证业务。新建时在[云函数的扩展库](../cf-functions.md#extension)中配置uni-cloud-verify扩展库。
 
-目前支持App和Web接入实人认证:
+目前支持App和Web接入实人认证。
 
-1、App接入实人认证的流程
 
+### App端接入
+#### 接入流程
 在客户端和uniCloud云函数中调用如下api，实现下图流程：
 
 - 客户端获取metaInfo：[uni.getFacialRecognitionMetaInfo](#get-meta-info)
@@ -44,49 +45,14 @@ sequenceDiagram
 
 
 
+
 - 如果您使用uni-id，那么uni-id-pages已经帮您内置好相关功能，前端页面和云端逻辑均已写好，安全、无需开发、拿来就用。[详见](../uni-id/summary.md#frv)
 - 如果您的业务系统不在uniCloud上，那么需要在上述流程图中加一个原业务服务器，由云函数和原业务服务器进行token校验、传递认证结果。
 
-2、Web接入实人认证的流程
-
-> 本地运行需要HBuilderX版本 >= ?
-
-在网页端和uniCloud云函数中调用如下api，实现下图流程：
-- 获取metaInfo：[window.getMetaInfo()](#window-get-meta-info)
-- 云函数获取实人认证实例：[uniCloud.getFacialRecognitionVerifyManager()](#get-frv-manager)
-- 云函数提交姓名、身份证号、metaInfo、结果页面url(业务定义)获取认证地址(certifyUrl)：[frvManager.getCertifyUrl()](#get-certify-url)
-- 云函数使用certifyId获取认证结果：[frvManager.getAuthResult()](#get-auth-result)
-
-
-完整认证流程如下：
-
-```mermaid
-sequenceDiagram
-  actor user as 用户端
-  participant cf as 云函数/云对象
-  participant service as 认证服务
-  activate user
-  user->>+user: 获取设备信息metaInfo
-  user->>+cf: 提交姓名、身份证号、metaInfo获取certifyUrl
-  cf->>+service: 提交姓名、身份证号、metaInfo、结果页面url(业务定义)获取certifyUrl
-  service-->>-cf: 返回certifyUrl
-  cf-->>-user: 返回certifyUrl
-  user->>+user: 跳转认证地址开始认证
-  user->>+service: 认证页面自动提交人脸数据
-  service-->>-user: 认证完成跳转结果页携带：认证ID和结果
-  user->>+cf: 请求校验认证结果携带：certifyId
-  cf->>+service: 请求认证结果
-  service-->>-cf: 返回认证结果
-  cf-->>-user: 返回最终实人认证结果
-  deactivate user
-```
-
-
-### App端接口
-
+#### 客户端接口
 > 如下描述为`uni-app`的客户端API，`uni-app x`的客户端API文档[另见](https://doc.dcloud.net.cn/uni-app-x/api/facial-recognition-verify.html)
 
-#### 获取实人认证设备信息@get-meta-info
+##### 获取实人认证设备信息@get-meta-info
 调用刷脸前通过客户端先获取设备信息，调用[uni.getFacialRecognitionMetaInfo](https://uniapp.dcloud.net.cn/api/plugins/facialRecognitionVerify.html)
 
 `const metaInfo = uni.getFacialRecognitionMetaInfo();`
@@ -97,7 +63,7 @@ sequenceDiagram
 |:-:			|:-:		|:-:		|
 |metaInfo|String	|云函数获取认证服务的certifyId时，在入参metaInfo中传入该值	|
 
-#### 调起实人认证界面@start-frv
+##### 调起实人认证界面@start-frv
 
 通过云函数获取certifyId后，在客户端调用[uni.startFacialRecognitionVerify](https://uniapp.dcloud.net.cn/api/plugins/facialRecognitionVerify.html)打开认证界面，通过刷脸操作获取认证结果。
 
@@ -152,7 +118,7 @@ uni.startFacialRecognitionVerify({
 })
 ```
 
-#### iOS平台自定义UI
+##### iOS平台自定义UI
 iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可以通过自定义bundle文件的方式修改提示内容以及国际化信息
 
 [APBToygerFacade.bundle文件下载](https://native-res.dcloud.net.cn/uni-app/file/APBToygerFacade.zip)
@@ -173,27 +139,72 @@ iOS平台不支持通过参数的方式修改刷脸页的提示文案，但可�
 
 
 
-### 网页端
+### 网页端接入
+> 本地运行需要HBuilderX版本 >= ?
 
 网页端需要构建认证触发页面和结果显示页面：
-
 - 认证触发页面：负责向 uniCloud（云函数/云对象）发起请求，获取 certifyUrl。一旦收到 certifyUrl，页面将跳转到该认证地址，启动实人认证流程。
-
 - 结果显示页面：用户在认证页面完成操作后，会自动跳转到此页面。该页面将接收 certifyId 参数，并使用它再次向 uniCloud 端请求最终的认证结果。
+
+#### 接入流程
+在网页端和uniCloud云函数中调用如下api，实现下图流程：
+- 获取metaInfo：[uni.getFacialRecognitionMetaInfo](#window-get-meta-info)
+- 云函数获取实人认证实例：[uniCloud.getFacialRecognitionVerifyManager()](#get-frv-manager)
+- 云函数提交姓名、身份证号、metaInfo、结果页面url(业务定义)获取认证地址(certifyUrl)：[frvManager.getCertifyUrl()](#get-certify-url)
+- 云函数使用certifyId获取认证结果：[frvManager.getAuthResult()](#get-auth-result)
+
+
+完整认证流程如下：
+
+```mermaid
+sequenceDiagram
+  actor user as 用户端
+  participant cf as 云函数/云对象
+  participant service as 认证服务
+  activate user
+  user->>+user: 获取设备信息metaInfo
+  user->>+cf: 提交姓名、身份证号、metaInfo获取certifyUrl
+  cf->>+service: 提交姓名、身份证号、metaInfo、结果页面url(业务定义)获取certifyUrl
+  service-->>-cf: 返回certifyUrl
+  cf-->>-user: 返回certifyUrl
+  user->>+user: 跳转认证地址开始认证
+  user->>+service: 认证页面自动提交人脸数据
+  service-->>-user: 认证完成跳转结果页携带：认证ID和结果
+  user->>+cf: 请求校验认证结果携带：certifyId
+  cf->>+service: 请求认证结果
+  service-->>-cf: 返回认证结果
+  cf-->>-user: 返回最终实人认证结果
+  deactivate user
+```
+
+
 
 
 
 #### 认证触发页面@window-get-meta-info
 
-1、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证
+1.获取实人认证设备信息@get-meta-info
+先获取设备信息，调用[uni.getFacialRecognitionMetaInfo](https://uniapp.dcloud.net.cn/api/plugins/facialRecognitionVerify.html)
+
+`const metaInfo = uni.getFacialRecognitionMetaInfo();`
+
+**返回值**
+
+|字段名		|类型		| 描述		|
+|:-:			|:-:		|:-:		|
+|metaInfo|String	|云函数获取认证服务的certifyUrl时，在入参metaInfo中传入该值	|
+
+
+
+2、调用云函数/云对象获取certifyUrl，并在浏览器中加载该链接进行实人认证
+
 
 ```js
 
   const todo = uniCloud.importObject('uni-face-recognition-co', {
         customUI: true
       })
-
-      const metaInfo = uni.getFacialRecognitionMetaInfo();
+      const metaInfo = uni.getFacialRecognitionMetaInfo()
       todo.getCertifyUrl({
         realName: "xxx",
         idCard: "xxx",
@@ -270,10 +281,6 @@ export default {
 
 
 ```
-
-
-
-
 
 
 ### 云函数接口
