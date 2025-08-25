@@ -811,6 +811,36 @@ https://upload.qiniup.com
 
 下载域名就是你开通扩展存储时绑定的自定义域名，将你的自定义域名添加到download合法域名列表中
 
+## 托管Web静态站点
+
+扩展存储已支持托管Web静态站点，且根目录下的站点支持history模式，可以解决支付宝云内置前端托管不支持history的问题
+
+**部署流程**
+
+1. 点击 HBuilderX 上方【发行】菜单 - 【网站-PC Web或手机号H5】，如下图所示
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/74ea64b0-ffa7-47c9-aee6-80b169933a6a.png)
+
+2. 出现确认弹窗后，直接点【发行】按钮
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/064c479e-3134-47e0-a901-6b83ad0963bb.png)
+
+3. 等待编译完成后，复制编译产物目录路径地址，如下图所示
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/18bdfb98-31fd-438f-a06d-db63d203b11b.png)
+
+4. 打开uniCloud控制台 - 选择空间 - 扩展存储-七牛云 - 上传到当前目录 - 上传Web静态网站到当前目录
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/c1c6aeb1-36c5-4957-bb6a-14e745607def.png)
+
+5. 粘贴第3步复制的路径，然后点上传按钮
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/6322d63e-b13d-40a0-b553-539381027c03.png)
+
+**注意**：非首次上传时，需要刷新缓存才能生效，如下图所示
+
+![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/59e26c97-a1b5-415d-b80e-44cdb0c07758.png)
+
 ## 图片处理@imageshandle
 
 ### 图片瘦身@imageslim
