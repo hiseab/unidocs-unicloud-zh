@@ -817,6 +817,8 @@ https://upload.qiniup.com
 
 **部署流程**
 
+__当前还不支持在 HBuilderX 内直接上传到扩展存储，需要按下面的操作进行__
+
 1. 点击 HBuilderX 上方【发行】菜单 - 【网站-PC Web或手机号H5】，如下图所示
 
 ![](https://web-ext-storage.dcloud.net.cn/doc/unicloud/ext-storage/74ea64b0-ffa7-47c9-aee6-80b169933a6a.png)
