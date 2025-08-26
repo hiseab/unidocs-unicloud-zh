@@ -107,6 +107,8 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 |1K tokens输出							|1.067K utokens	|0.016元		|
 |deepseek-v3 #{rowspan=2}				|1K tokens输入	|0.134K utokens	|0.002元	|
 |1K tokens输出							|0.534K utokens	|0.008元		|
+|deepseek-v3.1 #{rowspan=2}|1K tokens输入|0.267K utokens	|0.004元|
+|1K tokens输出|0.8K utokens	|0.012元	|
 |deepseek-r1-32b #{rowspan=2}			|1K tokens输入	|0.1K utokens	|0.0015元	|
 |1K tokens输出							|0.4K utokens	|0.006元		|
 |deepseek-r1-distill-32b #{rowspan=2}	|1K tokens输入	|0.1K utokens	|0.0015元	|
@@ -137,6 +139,10 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 |1K tokens输出							|0.6K utokens	|0.009元		|
 |doubao-1.5-thinking-pro #{rowspan=2}	|1K tokens输入	|0.267K utokens	|0.004元	|
 |1K tokens输出							|1.067K utokens	|0.016元		|
+|gpt-oss-120b #{rowspan=2}|1K tokens输入|0.073K utokens	|0.00108元|
+|1K tokens输出|0.361K utokens	|0.0054元	|
+|gpt-oss-20b #{rowspan=2}|1K tokens输入|0.049K utokens	|0.00072元|
+|1K tokens输出|0.241K utokens	|0.0036元	|
 
 
 ### MiniMax
