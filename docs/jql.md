@@ -3141,6 +3141,34 @@ unicloud-db组件也支持使用getTemp方法，结合multiSend可以与其他�
 
 ```
 
+## 事务操作@transaction
+
+> 新增于 HBuilderX 4.81
+
+JQL API 支持事务操作，与 `uniCloud.database()` 的[事务操作](cf-database.md#transaction)类似，事务操作可以将多条增删改操作合并成一个原子操作，要么全部成功，要么全部失败。
+
+**用法**
+
+```js
+
+const dbJQL = uniCloud.databaseForJQL()
+const transaction = await dbJQL.startTransaction() // 开启事务
+try { 
+  await transaction.collection('table1').add({name: '张三'})
+  await transaction.collection('table2').doc('xxxx').update({age: 18})
+  await transaction.commit() // 提交事务
+} catch (e) {
+  await transaction.rollback() // 回滚事务
+  console.error(e)
+}
+```
+
+**注意**
+
+1. JQL事务不支持`doc.set`、`where.updateAndReturn`方法，如需使用请通过`uniCloud.database()`的事务操作。
+2. JQL事务中`update`不支持使用更新操作符，如需使用请通过`uniCloud.database()`的事务操作。
+3. JQL触发器中获取的`transaction`对象为`uniCloud.database()`的事务对象，可以用此参数判断是否在事务中执行。
+
 ## MongoDB聚合操作@aggregate
 
 JQL API支持使用聚合操作读取数据，关于聚合操作请参考[聚合操作](cf-database-aggregate.md)
