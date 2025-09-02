@@ -700,7 +700,7 @@ const res = await todo.add('title demo', 'content demo')
 
 云端或者客户端均有uniCloud.init方法可以获取其他服务空间的uniCloud实例，使用此实例的importObject可以调用其他服务空间的云对象，[参考](concepts/space.md?id=multi-space)
 
-客户端无论腾讯阿里均支持。云端`uniCloud.init`方法仅腾讯云支持，且仅能获取同账号下的腾讯云服务空间的uniCloud实例。
+客户端无论腾讯、阿里或支付宝均支持。云端`uniCloud.init`方法仅腾讯、支付宝云支持，且仅能获取同账号下的腾讯、支付宝云服务空间的uniCloud实例。
 
 **示例代码**
 
