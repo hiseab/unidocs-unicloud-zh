@@ -1,7 +1,4 @@
-* 什么是uniCloud```{"collapsable": false}```
-  * [概述](README.md)
-  * [案例](resource.md)
-  * [开发者使用反馈](feedback.md)
+* [什么是uniCloud](README.md)
 * [快速上手](quickstart.md)
 * [免费版和商用版](price.md)
 * 基本概念
@@ -147,6 +144,7 @@
   * * [unicloud-map 云端一体组件 uni-app x](unicloud-map-x.md)
   * * [unicloud-map 管理端](unicloud-map-admin.md)
   * * [unicloud-city-select 城市选择组件](unicloud-city-select.md)
+* [案例](resource.md)
 * [DCloud行业认证服务商](https://ask.dcloud.net.cn/article/39388)
 * [学习资料](learning.md)
 * 常见问题

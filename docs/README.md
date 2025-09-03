@@ -382,3 +382,15 @@ js和其他服务器语言，比如php或java，在过去需要Mock来翻译，�
 uniCloud是开发界的革命。在HBuilderX、uni-app、uniCloud三位一体的协同下、创新的功能设计下、丰富的生态和轮子支持下，开发者的开发效率，超过传统开发10倍以上。
 
 > 目前uniCloud已发展3年多，活跃服务空间数万，云函数日请求数量过亿。请放心使用。
+
+### 开发者使用反馈
+
+#### 其他服务端工程师使用uniCloud
+
+多年php/java工程师纷纷改用uniCloud，来看他们怎么说
+[https://mp.weixin.qq.com/s/p9GbRqRQuvEbmbpHJhZGmw](https://mp.weixin.qq.com/s/p9GbRqRQuvEbmbpHJhZGmw)
+
+#### 前端工程师转全栈
+
+前端如何快速升级为全栈？- uniCloud开发者采访纪实
+[https://mp.weixin.qq.com/s/5Q7ulHlBzgjVl1bnGTI06Q](https://mp.weixin.qq.com/s/5Q7ulHlBzgjVl1bnGTI06Q)
