@@ -80,4 +80,13 @@
   <img width="600" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/resource-anxinji-todo.png">
 </a>
 
+- [用云电商](https://ext.dcloud.net.cn/plugin?id=5211)：用云电商 usemall 电商数字化解决方案。支持二开、定制，帮助快速搭建自己的多渠道、多场景B2C电商平台。
+- [vk商城](https://ext.dcloud.net.cn/plugin?id=9502)：vkmall（vk商城）电商云端一体项目，完整电商项目，拥有完善的框架开发文档，易二开。
+- [优惠券网赚平台](https://ext.dcloud.net.cn/plugin?id=5653)：包含试玩游戏、应用赚钱，购物领券，外卖领券，短视频，激励视频等广告结合的一款变现app。
+- [星潮壁纸](https://ext.dcloud.net.cn/plugin?id=9425)：星潮壁纸小程序团队版、双UI、支持抖音、快手、微信多端多开
+- [智能垃圾分类](https://ext.dcloud.net.cn/plugin?id=6711)：智能垃圾分类，包含图片识别垃圾，垃圾分类，做题，考试排行
+- [行云客CRM](https://ext.dcloud.net.cn/plugin?id=6146)：行云客CRM客户管理系统，助力企业销售全流程精细化、数字化管理
+- [头像挂件小程序](https://ext.dcloud.net.cn/plugin?id=6320)：头像挂件小程序 支持微信、抖音、QQ三端部署
+- [活动报名小程序](https://ext.dcloud.net.cn/plugin?id=10455)：完整的活动、报名项目模板
+
 更多uniClouid项目和插件，见**插件市场**：[https://ext.dcloud.net.cn/?cat1=7](https://ext.dcloud.net.cn/?cat1=7)
