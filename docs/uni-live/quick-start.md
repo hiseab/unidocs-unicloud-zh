@@ -92,12 +92,12 @@ _(以RTMP推流为例)_
 
 ### 步骤四 直播推流@step-4
 
-uniapp和uniapp-x 均支持使用 live-pusher 组件推流，
+uni-app和uni-app x 均支持使用 live-pusher 组件推流，
 也可以在其他第三方推流软件中使用，[详见](/uni-live/other-live-streaming-methods.html)
 
 #### live-pusher 组件推流
 
-参考 [uniapp live-pusher](https://uniapp.dcloud.net.cn/component/live-pusher.html)或[uniapp-x live-pusher](https://doc.dcloud.net.cn/uni-app-x/component/live-pusher.html)组件文档，在您的应用中使用live-pusher组件进行直播推流。
+参考 [uni-app live-pusher](https://uniapp.dcloud.net.cn/component/live-pusher.html)或[uni-app x live-pusher](https://doc.dcloud.net.cn/uni-app-x/component/live-pusher.html)组件文档，在您的应用中使用live-pusher组件进行直播推流。
 
 ```html
 <live-pusher
@@ -160,11 +160,9 @@ uniapp和uniapp-x 均支持使用 live-pusher 组件推流，
 
 #### live-player 组件拉流
 
-在uniapp中，小程序端可以使用[live-player](https://uniapp.dcloud.net.cn/component/live-player.html)组件进行直播拉流，web/app端，只能使用[video](https://uniapp.dcloud.net.cn/component/video.html)组件进行直播拉流。
+在uni-app 中，小程序端使用[live-player](https://uniapp.dcloud.net.cn/component/live-player.html)组件进行直播拉流；web/app端，使用[video](https://uniapp.dcloud.net.cn/component/video.html)组件进行直播拉流。
 
-在uniapp-x中，app端可以使用[live-player](https://doc.dcloud.net.cn/uni-app-x/component/live-player.html)组件进行直播拉流。
-
-在
+在uni-app x中，app端和小程序都使用[live-player](https://doc.dcloud.net.cn/uni-app-x/component/live-player.html)组件进行直播拉流。
 
 **注意**
 1. 拉流地址为rtmp协议时，在web端不支持播放，需要使用 Flash 播放器或转码为其他格式。
