@@ -32,21 +32,15 @@ DCloud提供了`uni-forms`前端组件，该组件的表单校验规范完全符
 3. 使用[OpenDB](opendb.md)表模板创建： `opendb-contacts` 通讯录表
   ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/02.jpg)
 
-### schema2code有两种方式
-- 方式1：在HBuilderX中操作
-1.1 下载刚刚创建的通讯录表的schema
+### schema2code
+- 在HBuilderX中操作
+1. 下载刚刚创建的通讯录表的schema
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/1.%E4%B8%8B%E8%BD%BD%E5%88%9A%E5%88%9A%E5%88%9B%E5%BB%BA%E7%9A%84%E9%80%9A%E8%AE%AF%E5%BD%95%E8%A1%A8%E7%9A%84schema.jpg)
-1.2 项目根目录的 `uniCloud/database/opendb-contacts.schema.json`  文件上点击右键，或者在已打开的 Schema 编辑器点击右键.如果没有该菜单，请在插件市场安装插件：[https://ext.dcloud.net.cn/plugin?id=4684](https://ext.dcloud.net.cn/plugin?id=4684) 
+2. 项目根目录的 `uniCloud/database/opendb-contacts.schema.json`  文件上点击右键，或者在已打开的 Schema 编辑器点击右键.如果没有该菜单，请在插件市场安装插件：[https://ext.dcloud.net.cn/plugin?id=4684](https://ext.dcloud.net.cn/plugin?id=4684) 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/2.%E5%9C%A8%E5%AF%B9%E5%BA%94%E7%9A%84schema%E6%96%87%E4%BB%B6%E5%8F%B3%E9%94%AE%E7%82%B9%E5%87%BBschema2code.jpg)
-1.3 弹出一个对话框 `schema2code`，选择要导出的项目类型（uni-app用户端项目还是admin管理端项目），以及表字段名（去掉不需要在前端展现或编辑的字段）
+3. 弹出一个对话框 `schema2code`，选择要导出的项目类型（uni-app用户端项目还是admin管理端项目），以及表字段名（去掉不需要在前端展现或编辑的字段）
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/3.11.jpg)
-1.4 点击对话框右下角的确定按钮，将执行导入动作，如果导入的文件和工程中的文件有差异将弹出文件对比框，继续操作并确认导入
-
-- 方式2：在uniCloud web控制台操作
-2.1 选中刚创建好的数据表`opendb-contacts`，点击进入表结构schema界面，点击按钮 “schema2code”
-  ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/4.jpg)
-2.2 点击“导入HBuilderX”或“下载zip”按钮，将生成的代码合并到自己的项目中
-  ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/schema-export.png)
+4. 点击对话框右下角的确定按钮，将执行导入动作，如果导入的文件和工程中的文件有差异将弹出文件对比框，继续操作并确认导入
 
 上图每个区域的解释如下：
 
