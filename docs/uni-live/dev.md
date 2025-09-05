@@ -1,8 +1,336 @@
 # 开发指南
 
-uni直播除了通过[uniCloud控制台操作](./console.md)外，还可以通过代码操作创建推拉流，以下是具体教程
+uni直播除了通过[uniCloud控制台操作](./console.md)外，还可以在云函数中通过API创建推拉流。
 
-## 启用uni-cloud-live扩展库@use-in-function
+## 客户端
+
+uni直播可在uni-app或者uni-app x中快速集成，同时也支持使用第三方推流工具和拉流工具使用，[详见](https://doc.dcloud.net.cn/uniCloud/uni-live/other-live-streaming-methods.html)
+
+### uni-app
+
+以下介绍在uni-app中如何实现推流和拉流，详细的示例代码请[参考](https://gitcode.com/dcloud/uni-live-test-demo)
+
+#### 推流
+
+> 仅支持 App 端与微信小程序端
+
+uni-app 使用 [live-pusher](https://uniapp.dcloud.net.cn/component/live-pusher.html) 组件进行推流。
+
+```vue
+<template>
+	<live-pusher
+		id='livePusher'
+		ref="livePusher"
+		class="livePusher"
+		:url="url"
+		mode="SD"
+		:muted="true"
+		:enable-camera="true"
+		:auto-focus="true"
+		:beauty="1"
+		whiteness="2"
+		aspect="9:16"
+		@statechange="statechange"
+		@netstatus="netstatus"
+		@error = "error"
+	></live-pusher>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				url: ""
+			}
+		},
+		onReady() {
+			// 注意：需要在onReady中 或 onLoad 延时
+			this.context = uni.createLivePusherContext("livePusher", this);
+		},
+		methods: {
+			statechange(e) {
+				console.log("statechange:" + JSON.stringify(e));
+			},
+			netstatus(e) {
+				console.log("netstatus:" + JSON.stringify(e));
+			},
+			error(e) {
+				console.log("error:" + JSON.stringify(e));
+			},
+			start: function () {
+				this.context.start({
+					success: (a) => {
+						console.log("livePusher.start:" + JSON.stringify(a));
+					}
+				});
+			},
+			close: function() {
+				this.context.close({
+					success: (a) => {
+						console.log("livePusher.close:" + JSON.stringify(a));
+					}
+				});
+			}
+		}
+	}
+</script>
+```
+
+#### 拉流
+
+微信小程序端使用[live-player](https://uniapp.dcloud.net.cn/component/live-player.html)组件进行直播拉流；web/app端，使用[video](https://uniapp.dcloud.net.cn/component/video.html)组件进行直播拉流。
+
+**在web拉流时需注意**
+1. 拉流地址为rtmp协议时，在web端不支持播放，需要使用 Flash 播放器或转码为其他格式。
+2. 拉流地址视频格式为m3u8时，在web端video组件不支持播放，需要使用三方库[hls.js](https://github.com/video-dev/hls.js)播放。
+3. 拉流地址视频格式为flv时，在web端video组件不支持播放，需要使用三方库[flv.js](https://github.com/bilibili/flv.js)播放。
+
+```vue
+<template>
+	<live-player
+		src="rtmp://pull.example.com/live/streamName"
+		autoplay
+		@statechange="statechange"
+		@error="error"
+		style="width: 300px; height: 225px;"
+	/>
+</template>
+
+<script>
+    export default {
+        methods:{
+            statechange(e){
+                console.log('live-player code:', e.detail.code)
+            },
+            error(e){
+                console.error('live-player error:', e.detail.errMsg)
+            }
+        }
+    }
+</script>
+```
+
+### uni-app x
+
+> 在 uni-app x 中推拉流， 需要 HBuilderX 4.81 及以上版本。
+
+#### 推流
+
+> 仅支持 App 端与微信小程序端
+
+uni-app x 使用 [live-pusher](https://doc.dcloud.net.cn/uni-app-x/component/live-pusher.html) 组件进行推流。
+
+```uvue
+<template>
+	<live-pusher :url="url" mode="FHD" :enable-camera="true" :enable-mic="true" @statechange="handleStateChange"
+		@error="handleError" @netstatus="handleNetstatus" id="livePusher" ref="pusher"
+		class="live-pusher"></live-pusher>
+	<view class="info-wrap">
+		<text class="info-item">状态: {{state}}</text>
+		<text class="info-item">音频码率: {{audioBitrate}}</text>
+		<text class="info-item">网络速度: {{netSpeed}}</text>
+		<text class="info-item">视频帧率: {{videoFPS}}</text>
+		<text class="info-item">视频码率: {{videoBitrate}}</text>
+		<text class="info-item">关键帧率间隔: {{videoGOP}}</text>
+	</view>
+	<view class="btn-wrap">
+		<button @click="start">开始推流</button>
+		<button @click="stop">停止推流</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				url: '',
+				state: 'unknow',
+				audioBitrate: 0,
+				netSpeed: 0,
+				videoBitrate: 0,
+				videoFPS: 0,
+				videoGOP: 0,
+				context: null as LivePlayerContext | null
+			}
+		},
+		methods: {
+			createContext() {
+				if (this.context == null) {
+					this.context = uni.createLivePusherContext('livePusher')!
+				}
+			},
+			handleStateChange(e : UniLivePusherStatechangeEvent) {
+				this.state = e.detail.message
+				console.log('handleStateChange', JSON.stringify(e.detail))
+			},
+
+			handleError(e : UniLivePusherErrorEvent) {
+				this.state = e.detail.errMsg
+				console.log('handleError', JSON.stringify(e.detail))
+
+			},
+			handleNetstatus(e : UniLivePusherNetstatusEvent) {
+				this.audioBitrate = e.detail.audioBitrate
+				this.netSpeed = e.detail.netSpeed
+				this.videoBitrate = e.detail.videoBitrate
+				this.videoFPS = e.detail.videoFPS
+				this.videoGOP = e.detail.videoGOP
+				this.videoHeight = e.detail.videoHeight
+				this.videoWidth = e.detail.videoWidth
+				console.log('handleNetstatus', JSON.stringify((e.detail)))
+			},
+			start() {
+				this.createContext()
+				this.context!.start({
+					success(info ?: UTSJSONObject) {
+						console.log("推流成功", JSON.stringify(info))
+					},
+					fail(info ?: UTSJSONObject) {
+						console.log("推流失败", JSON.stringify(info))
+					},
+					complete() {
+						console.log("推流完成")
+					}
+				} as LivePusherOptions)
+			},
+			// 停止推流
+			stop() {
+				this.createContext()
+				this.context!.stop({
+					success(info ?: UTSJSONObject) {
+						console.log("关闭成功")
+					},
+					fail(info ?: UTSJSONObject) {
+						console.log("关闭失败")
+					},
+					complete() {
+						console.log("关闭完成")
+					}
+				} as LivePusherOptions)
+			},
+		}
+	}
+</script>
+
+<style>
+	.btn-wrap {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 50px;
+		display: flex;
+		flex-direction: row;
+		padding: 0 20px;
+	}
+
+	.info-wrap {
+		position: fixed;
+		left: 0;
+		right: 0;
+		top: 50px;
+		padding: 0 20px;
+	}
+</style>
+```
+
+#### 拉流
+
+app端和小程序都使用[live-player](https://doc.dcloud.net.cn/uni-app-x/component/live-player.html)组件进行直播拉流，web端使用[video](https://doc.dcloud.net.cn/uni-app-x/component/video.html)组件进行直播拉流。
+
+**在web拉流时需注意**
+1. 拉流地址为rtmp协议时，在web端不支持播放，请使用其他格式。
+2. 拉流地址视频格式为m3u8时，在web端video组件不支持播放，需要使用三方库[hls.js](https://github.com/video-dev/hls.js)播放。
+3. 拉流地址视频格式为flv时，在web端video组件不支持播放，需要使用三方库[flv.js](https://github.com/bilibili/flv.js)播放。
+
+```uvue
+
+<template>
+	<live-player 
+        :style="{'width' : '100%','height': '40%'}" 
+        ref="liveref"
+        :src="url"
+        @fullscreenchange="fullscreenCallBack"
+        @statechange="statechangeCallBack"
+        @error="errorCallBack"
+        id="livePlayer"></live-player>
+	<button @click="play">播放</button>
+	<button @click="pause">暂停</button>
+	<button @click="stop">停止</button>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        url: 'rtmp://rtmp-pull.pcwant.com/6835813bf946a46b27902e06/test',
+		context: null as LivePlayerContext | null
+      }
+    },
+    methods: {
+	    createContext() {
+		    if (this.context == null) {
+			    this.context = uni.createLivePlayerContext('livePlayer')!
+		    }
+	    },
+	    play() {
+		    this.createContext()
+		    this.context!.play({
+			    success(info?: UTSJSONObject) {
+                    console.log("播放成功")
+                },
+                fail(info?: UTSJSONObject) {
+                    console.log("播放失败")
+                },
+                complete() {
+                    console.log("播放完成")
+                }
+            } as LivePlayerOptions)
+        },
+	    pause() {
+		    this.createContext()
+		    this.context!.pause({
+			    success(info?: UTSJSONObject) {
+                    console.log("暂停成功")
+                },
+                fail(info?: UTSJSONObject) {
+                    console.log("暂停失败")
+                },
+                complete() {
+                    console.log("暂停完成")
+                }
+            } as LivePlayerOptions)
+	    },
+	    stop() {
+		    this.createContext()
+		    this.context!.stop({
+			    success(info?: UTSJSONObject) {
+                    console.log("关闭成功")
+                },
+                fail(info?: UTSJSONObject) {
+                    console.log("关闭失败")
+                },
+                complete() {
+                    console.log("关闭完成")
+                }
+            } as LivePlayerOptions)
+	    },
+        fullscreenCallBack() {
+            console.log("fullscreenCallBack");
+        },
+        statechangeCallBack(event: LivePlayerStatechangeEvent) {
+            console.log("statechangeCallBack", event.detail.code)
+        },
+        errorCallBack(event: LivePlayerErrorEvent) {
+            console.log("error", event)
+        },
+    }
+  }
+</script>
+```
+
+## 云函数
+
+### 启用uni-cloud-live扩展库@use-in-function
 
 uni直播是单独的扩展库，开发者需手动将uni-cloud-live扩展库添加到云函数或云对象的依赖中。
 
@@ -14,13 +342,36 @@ uni直播是单独的扩展库，开发者需手动将uni-cloud-live扩展库添
 
 ![](https://web-ext-storage.dcloud.net.cn/unicloud/docs/202506272057381.png)
 
-## API@api
 
-### 获取uni直播对象实例
+### 生成推拉流地址
+
+uni-cloud-live 扩展库主要的功能就是生成推流地址和拉流地址，生成的地址可以直接在客户端使用。
+
+生成推拉流地址时无需提前创建直播流，生成地址时会自动创建。
+
+```js
+
+module.exports = (event, context) => {
+    const liveName = 'testStreamName'
+    const liveManager = uniCloud.getLiveManager()
+    // 生成推流地址
+    const pushUrl = liveManager.stream.generatePushUrl(liveName, 'rtmp-push.example.com')
+    // 生成拉流地址
+    const pullUrl = liveManager.stream.generatePullUrl(liveName, 'rtmp-pull.example.com')
+    return {
+        pushUrl: pushUrl[liveName],
+        pullUrl: pullUrl[liveName]
+    }
+}
+
+```
+
+
+### API@api
+
+#### 获取uni直播对象实例
 
 **API**: `uniCloud.getLiveManager()`
-
-### 直播流相关接口
 
 #### 创建直播流
 
@@ -239,8 +590,6 @@ const result = await liveManager.generatePullUrl('live_test', 'rtmp-pull.test.co
  */
 
 ```
-
-### 直播域名相关接口
 
 #### 获取推流域名详情
 
