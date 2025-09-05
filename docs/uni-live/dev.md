@@ -1,7 +1,5 @@
 # 开发指南
 
-uni直播除了通过[uniCloud控制台操作](./console.md)外，还可以在云函数中通过API创建推拉流。
-
 ## 客户端
 
 uni直播可在uni-app或者uni-app x中快速集成，同时也支持使用第三方推流工具和拉流工具使用，[详见](https://doc.dcloud.net.cn/uniCloud/uni-live/other-live-streaming-methods.html)
@@ -120,7 +118,7 @@ uni-app 使用 [live-pusher](https://uniapp.dcloud.net.cn/component/live-pusher.
 
 uni-app x 使用 [live-pusher](https://doc.dcloud.net.cn/uni-app-x/component/live-pusher.html) 组件进行推流。
 
-```uvue
+```vue
 <template>
 	<live-pusher :url="url" mode="FHD" :enable-camera="true" :enable-mic="true" @statechange="handleStateChange"
 		@error="handleError" @netstatus="handleNetstatus" id="livePusher" ref="pusher"
@@ -242,7 +240,7 @@ app端和小程序都使用[live-player](https://doc.dcloud.net.cn/uni-app-x/com
 2. 拉流地址视频格式为m3u8时，在web端video组件不支持播放，需要使用三方库[hls.js](https://github.com/video-dev/hls.js)播放。
 3. 拉流地址视频格式为flv时，在web端video组件不支持播放，需要使用三方库[flv.js](https://github.com/bilibili/flv.js)播放。
 
-```uvue
+```vue
 
 <template>
 	<live-player 
@@ -329,6 +327,8 @@ app端和小程序都使用[live-player](https://doc.dcloud.net.cn/uni-app-x/com
 ```
 
 ## 云函数
+
+uni直播除了通过[uniCloud控制台操作](./console.md)外，还可以在云函数中通过API创建推拉流。
 
 ### 启用uni-cloud-live扩展库@use-in-function
 
