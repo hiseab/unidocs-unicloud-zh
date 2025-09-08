@@ -1820,6 +1820,7 @@ await uniPayCo.createOrder({
 | custom          | object  |  否  | 自定义参数（不会发送给第三方支付服务器）此参数不推荐使用，因为是前端传的，此参数可能会被伪造，建议通过order_no查询自己业务订单表来获取自定义业务数据 |
 | other           | object  |  否  |  其他请求参数（会发送给第三方支付服务器） |
 
+
 **返回值**
 
 | 参数名          | 类型     |              说明          |
@@ -1967,6 +1968,8 @@ await uniPayCo.getRefund({
 | 参数名          | 类型     | 必填 |             说明          |
 |-----------------|---------|------|---------------------------|
 | out_trade_no    | string  |  是 |  插件订单号   |
+| clientInfo    | string  |  特殊必填 |  当云对象调用云对象时必填，clientInfo 在云对象中通过 this.getClientInfo() 获取 |
+| uniIdToken    | string  |  特殊必填 |  当云对象调用云对象时必填，用户的 token |
 
 **参数说明**
 
