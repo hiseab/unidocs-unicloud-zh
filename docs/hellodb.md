@@ -725,7 +725,7 @@ jsonl格式示例，形如下面这样每行一个json格式的数据库记录�
 
 **用法**
 
-1. 进入[uniCloud web控制台](https://unicloud.dcloud.net.cn/home)，选择服务空间，或者直接在HBuilderX云函数目录`cloudfunctions`上右键打开uniCloud web控制台
+1. 进入[uniCloud web控制台](https://unicloud.dcloud.net.cn)，选择服务空间，或者直接在HBuilderX云函数目录`cloudfunctions`上右键打开uniCloud web控制台
 2. 进入云数据库选择希望导入数据的表
 3. 点击导出按钮
 4. 选择导出格式，如果选择csv格式还需要选择导出字段
@@ -744,7 +744,7 @@ uniCloud提供的`db_init.json`主要是为了对数据库进行初始化，并�
 
 **用法**
 
-1. 进入[uniCloud web控制台](https://unicloud.dcloud.net.cn/home)，选择服务空间，或者直接在HBuilderX云函数目录`cloudfunctions`上右键打开uniCloud web控制台
+1. 进入[uniCloud web控制台](https://unicloud.dcloud.net.cn)，选择服务空间，或者直接在HBuilderX云函数目录`cloudfunctions`上右键打开uniCloud web控制台
 2. 进入云数据库选择希望导入数据的表
 3. 点击导入，选择jsonl文件或csv文件
 4. 选择处理冲突模式（关于处理冲突模式请看下方注意事项）

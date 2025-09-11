@@ -364,13 +364,13 @@ module.exports = {
 
 **服务空间ID如何获取？**
 
-[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn/home)，找到你项目用的服务空间，复制其服务空间ID
+[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn)，找到你项目用的服务空间，复制其服务空间ID
 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-pay-4.png)
 
 **URL化地址如何获取？**
 
-[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn/home)，找到你项目用的服务空间，点击服务空间名称进入空间详情页，点击左侧菜单【云函数/云对象】- 点击【uni-pay-co】云对象右侧的【详情】按钮
+[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn)，找到你项目用的服务空间，点击服务空间名称进入空间详情页，点击左侧菜单【云函数/云对象】- 点击【uni-pay-co】云对象右侧的【详情】按钮
 
 <div align=center>
 	<img class="zooming" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-pay-5.png"/>

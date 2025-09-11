@@ -409,13 +409,13 @@ module.exports = {
 
 **服务空间ID如何获取？**
 
-[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn/home)，找到你项目用的服务空间，复制其服务空间ID
+[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn)，找到你项目用的服务空间，复制其服务空间ID
 
 ![](https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-pay-4.png)
 
 **URL化地址如何获取？**
 
-[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn/home)，找到你项目用的服务空间，点击服务空间名称进入空间详情页，点击左侧菜单【云函数/云对象】- 点击【uni-pay-co】云对象右侧的【详情】按钮
+[点击此处进入服务空间列表](https://unicloud.dcloud.net.cn)，找到你项目用的服务空间，点击服务空间名称进入空间详情页，点击左侧菜单【云函数/云对象】- 点击【uni-pay-co】云对象右侧的【详情】按钮
 
 <div align=center>
 	<img class="zooming" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni-pay-5.png"/>
@@ -1819,7 +1819,9 @@ await uniPayCo.createOrder({
 | openid          | string  |  否  |  发起支付的用户openid（微信公众号支付必填，小程序支付等插件会自动获取，无需填写  |
 | custom          | object  |  否  | 自定义参数（不会发送给第三方支付服务器）此参数不推荐使用，因为是前端传的，此参数可能会被伪造，建议通过order_no查询自己业务订单表来获取自定义业务数据 |
 | other           | object  |  否  |  其他请求参数（会发送给第三方支付服务器） |
-
+| app_auth_token  | string  |  否  |  支付宝服务商模式下子商户的app_auth_token |
+| sub_app_id  | string  |  否  |  微信服务商模式下子商户的appid |
+| sub_mch_id  | string  |  否  | 微信服务商模式下子账号的mch_id  |
 
 **返回值**
 
