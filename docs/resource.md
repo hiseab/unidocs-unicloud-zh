@@ -18,7 +18,7 @@
 - [中国教育发布(中国教育部官方App )](http://xwapp.moe.gov.cn/h5/sharepage/download.html)[详见报道](http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202009/t20200904_485105.html)
 
 <a href="http://xwapp.moe.gov.cn/h5/sharepage/download.html" target="_blank">
-  <img width="400" src="https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/10.png">
+  <img width="400" src="https://web-ext-storage.dcloud.net.cn/unicloud/xwapp.jpg">
 </a>
 
 - [uni-starter](https://ext.dcloud.net.cn/plugin?id=5057)
