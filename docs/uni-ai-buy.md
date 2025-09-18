@@ -100,54 +100,73 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 > 本地运行需要HBuilderX版本 >= 4.73
 
-
-|模型									|用量			|消耗			|折合价格	|
-|--										|--				|--				|--			|
-|deepseek-r1 #{rowspan=2}				|1K tokens输入	|0.267K utokens	|0.004元	|
-|1K tokens输出							|1.067K utokens	|0.016元		|
-|deepseek-v3 #{rowspan=2}				|1K tokens输入	|0.134K utokens	|0.002元	|
-|1K tokens输出							|0.534K utokens	|0.008元		|
-|deepseek-v3.1 #{rowspan=2}|1K tokens输入|0.267K utokens	|0.004元|
-|1K tokens输出|0.8K utokens	|0.012元	|
-|deepseek-r1-32b #{rowspan=2}			|1K tokens输入	|0.1K utokens	|0.0015元	|
-|1K tokens输出							|0.4K utokens	|0.006元		|
-|deepseek-r1-distill-32b #{rowspan=2}	|1K tokens输入	|0.1K utokens	|0.0015元	|
-|1K tokens输出							|0.4K utokens	|0.006元		|
-|qwen-max-2025-01-25 #{rowspan=2}		|1K tokens输入	|0.16K utokens	|0.0024元	|
-|1K tokens输出							|0.64K utokens	|0.0096元		|
-|qwen2.5-72b-instruct #{rowspan=2}		|1K tokens输入	|0.267K utokens	|0.004元	|
-|1K tokens输出							|0.8K utokens	|0.012元		|
-|qwen2-72b-instruct #{rowspan=2}		|1K tokens输入	|0.267K utokens	|0.004元	|
-|1K tokens输出							|0.8K utokens	|0.012元		|
-|qwen2-vl-72b-instruct #{rowspan=2}		|1K tokens输入	|1.067K utokens	|0.016元	|
-|1K tokens输出							|3.2K utokens	|0.048元		|
-|qwq-plus #{rowspan=2}					|1K tokens输入	|0.134K utokens	|0.002元	|
-|1K tokens输出							|0.4K utokens	|0.006元		|
-|qwq-32b #{rowspan=2}					|1K tokens输入	|0.134K utokens	|0.002元	|
-|1K tokens输出							|0.4K utokens	|0.006元		|
-|qwen2.5-vl-7b-instruct #{rowspan=2}	|1K tokens输入	|0.134K utokens	|0.016元	|
-|1K tokens输出							|0.334K utokens	|0.005元		|
-|qwen2.5-vl-72b-instruct #{rowspan=2}	|1K tokens输入	|1.067K utokens	|0.002元	|
-|1K tokens输出							|3.2K utokens	|0.048元		|
-|qwen-vl-max-2025-01-25 #{rowspan=2}	|1K tokens输入	|0.2K utokens	|0.003元	|
-|1K tokens输出							|0.6K utokens	|0.009元		|
-|qwen-turbo #{rowspan=2}				|1K tokens输入	|0.04K utokens	|0.0006元	|
-|1K tokens输出							|0.144K utokens	|0.009元		|
-|doubao-1.5-pro-32k #{rowspan=2}		|1K tokens输入	|0.054K utokens	|0.0008元	|
-|1K tokens输出							|0.134K utokens	|0.002元		|
-|doubao-1.5-vision-pro #{rowspan=2}		|1K tokens输入	|0.2K utokens	|0.003元	|
-|1K tokens输出							|0.6K utokens	|0.009元		|
-|doubao-1.5-thinking-pro #{rowspan=2}	|1K tokens输入	|0.267K utokens	|0.004元	|
-|1K tokens输出							|1.067K utokens	|0.016元		|
-|gpt-oss-120b #{rowspan=2}|1K tokens输入|0.073K utokens	|0.00108元|
-|1K tokens输出|0.361K utokens	|0.0054元	|
-|gpt-oss-20b #{rowspan=2}|1K tokens输入|0.049K utokens	|0.00072元|
-|1K tokens输出|0.241K utokens	|0.0036元	|
+|模型名称																				|模型ID																			|用量					|消耗						|折合价格	|
+|--																							|--																					|--						|--							|--				|
+|DeepSeek R1 #{rowspan=2}												|deepseek-r1 #{rowspan=2}										|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|DeepSeek R1 0528 #{rowspan=2}									|deepseek-r1-0528 #{rowspan=2}							|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|DeepSeek V3 #{rowspan=2}												|deepseek-v3 #{rowspan=2}										|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|DeepSeek-V3-0324 #{rowspan=2}									|deepseek-v3-0324 #{rowspan=2}							|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|Deepseek-V3.1 #{rowspan=2}											|deepseek-v3.1 #{rowspan=2}									|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|0.8K utokens																|0.012元			|
+|Doubao 1.5 Pro 32k #{rowspan=2}								|doubao-1.5-pro-32k #{rowspan=2}						|1K tokens输入|0.054K utokens	|0.0008元	|
+|1K tokens输出																	|0.134K utokens															|0.002元			|
+|Doubao 1.5 Thinking Pro #{rowspan=2}						|doubao-1.5-thinking-pro #{rowspan=2}				|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|Doubao 1.5 Vision Pro #{rowspan=2}							|doubao-1.5-vision-pro #{rowspan=2}					|1K tokens输入|0.2K utokens		|0.003元	|
+|1K tokens输出																	|0.6K utokens																|0.009元			|
+|Doubao-Seed 1.6 Flash #{rowspan=2}							|doubao-seed-1.6-flash #{rowspan=2}					|1K tokens输入|0.04K utokens	|0.0006元	|
+|1K tokens输出																	|0.04K utokens															|0.0006元			|
+|Doubao-Seed 1.6 Thinking #{rowspan=2}					|doubao-seed-1.6-thinking #{rowspan=2}			|1K tokens输入|0.16K utokens	|0.0024元	|
+|1K tokens输出																	|0.16K utokens															|0.0024元			|
+|GLM-4.5 #{rowspan=2}														|glm-4.5 #{rowspan=2}												|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|GLM-4.5-Air #{rowspan=2}												|glm-4.5-air #{rowspan=2}										|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|GPT-OSS 120b #{rowspan=2}											|gpt-oss-120b #{rowspan=2}									|1K tokens输入|0.073K utokens	|0.00108元|
+|1K tokens输出																	|0.361K utokens															|0.0054元			|
+|GPT-OSS 20b #{rowspan=2}												|gpt-oss-20b #{rowspan=2}										|1K tokens输入|0.049K utokens	|0.00072元|
+|1K tokens输出																	|0.241K utokens															|0.0036元			|
+|Grok Code Fast 1 #{rowspan=2}									|x-ai/grok-code-fast-1 #{rowspan=2}					|1K tokens输入|0.097K utokens	|0.00144元|
+|1K tokens输出																	|0.721K utokens															|0.0108元			|
+|Kimi K2 0905 #{rowspan=2}											|moonshotai/kimi-k2-0905 #{rowspan=2}				|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|MiniMax-M1 #{rowspan=2}												|MiniMax-M1 #{rowspan=2}										|1K tokens输入|0.267K utokens	|0.004元	|
+|1K tokens输出																	|1.067K utokens															|0.016元			|
+|通义千问 VL-MAX-2025-01-25 #{rowspan=2}				|qwen-vl-max-2025-01-25 #{rowspan=2}				|1K tokens输入|0.2K utokens		|0.003元	|
+|1K tokens输出																	|0.6K utokens																|0.009元			|
+|通义千问-Turbo #{rowspan=2}										|qwen-turbo #{rowspan=2}										|1K tokens输入|0.02K utokens	|0.0003元	|
+|1K tokens输出																	|0.04K utokens															|0.0006元			|
+|通义千问2.5 VL 72B Instruct #{rowspan=2}				|qwen2.5-vl-72b-instruct #{rowspan=2}				|1K tokens输入|1.067K utokens	|0.016元	|
+|1K tokens输出																	|3.2K utokens																|0.048元			|
+|通义千问2.5 VL 7B Instruct #{rowspan=2}				|qwen2.5-vl-7b-instruct #{rowspan=2}				|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.334K utokens															|0.005元			|
+|通义千问2.5-Max-2025-01-25 #{rowspan=2}				|qwen-max-2025-01-25 #{rowspan=2}						|1K tokens输入|0.16K utokens	|0.0024元	|
+|1K tokens输出																	|0.64K utokens															|0.0096元			|
+|通义千问3 235b A22b Instruct-2507 #{rowspan=2}	|qwen3-235b-a22b-instruct-2507 #{rowspan=2}	|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|通义千问3 235b A22b Thinking-2507 #{rowspan=2}	|qwen3-235b-a22b-thinking-2507 #{rowspan=2}	|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|1.334K utokens															|0.02元				|
+|通义千问3 Max Preview #{rowspan=2}							|qwen3-max-preview #{rowspan=2}							|1K tokens输入|1K utokens			|0.015元	|
+|1K tokens输出																	|4K utokens																	|0.06元				|
+|通义千问3 Next 80b A3b Thinking #{rowspan=2}		|qwen3-next-80b-a3b-thinking #{rowspan=2}		|1K tokens输入|0.067K utokens	|0.001元	|
+|1K tokens输出																	|0.667K utokens															|0.01元				|
+|通义千问3-235B-A22B #{rowspan=2}								|qwen3-235b-a22b #{rowspan=2}								|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|通义千问3-30B-A3B #{rowspan=2}									|qwen3-30b-a3b #{rowspan=2}									|1K tokens输入|0.05K utokens	|0.00075元|
+|1K tokens输出																	|0.2K utokens																|0.003元			|
+|通义千问3-32B #{rowspan=2}											|qwen3-32b #{rowspan=2}											|1K tokens输入|0.134K utokens	|0.002元	|
+|1K tokens输出																	|0.534K utokens															|0.008元			|
+|通义千问3-Coder 480b A35b Instruct #{rowspan=2}|qwen3-coder-480b-a35b-instruct #{rowspan=2}|1K tokens输入|0.4K utokens		|0.006元	|
+|1K tokens输出																	|1.6K utokens																|0.024元			|
 
 
 ### MiniMax
 
-|模型								|用量			|消耗			|折合价格	|
+|模型ID								|用量			|消耗			|折合价格	|
 |--									|--				|--				|--			|
 |abab6.5s-chat #{rowspan=2}			|1K tokens输入	|0.067K utokens	|0.001元	|
 |1K tokens输出						|0.067K utokens	|0.001元		|
@@ -159,7 +178,7 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 ### Azure
 
-|模型						|用量			|消耗		|折合价格	|
+|模型	ID					|用量			|消耗		|折合价格	|
 |--							|--				|--			|--			|
 |gpt-3.5-turbo #{rowspan=2}	|1K tokens输入	|0.8K utokens|0.012元	|
 |1K tokens输出				|1.067K utokens	|0.016元	|
