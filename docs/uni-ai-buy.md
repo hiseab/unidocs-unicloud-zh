@@ -100,7 +100,7 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 > 本地运行需要HBuilderX版本 >= 4.73
 
-|模型名称																				|模型ID																			|简介																																																																																																																																																																																																																																																																																																																														|用量					|消耗						|折合价格	|
+|模型名称																				|模型 ID																			|简介																																																																																																																																																																																																																																																																																																																														|用量					|消耗						|折合价格	|
 |--																							|--																					|--																																																																																																																																																																																																																																																																																																																															|--						|--							|--				|
 |DeepSeek R1 #{rowspan=2}												|deepseek-r1 #{rowspan=2}										|DeepSeek R1 是 DeepSeek 团队发布的最新开源模型，具备非常强悍的推理性能，尤其在数学、编程和推理任务上达到了与OpenAI的o1模型相当的水平 #{rowspan=2}																																																																																																																																																																																																																																																							|1K tokens输入|0.267K utokens	|0.004元	|
 |1K tokens输出																	|1.067K utokens															|0.016元																																																																																																																																																																																																																																																																																																																												|
@@ -166,7 +166,7 @@ uni-ai付费服务按月度套餐购买，您可以根据业务规模，选择�
 
 ### MiniMax
 
-|模型ID								|用量			|消耗			|折合价格	|
+|模型 ID								|用量			|消耗			|折合价格	|
 |--									|--				|--				|--			|
 |abab6.5s-chat #{rowspan=2}			|1K tokens输入	|0.067K utokens	|0.001元	|
 |1K tokens输出						|0.067K utokens	|0.001元		|
