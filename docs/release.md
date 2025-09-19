@@ -1,3 +1,10 @@
+#### 2025-09-19
+* 新增 uni 直播 [文档](https://doc.dcloud.net.cn/uniCloud/uni-live/intro.html)
+* 新增 JQL支持事务操作 [文档](https://doc.dcloud.net.cn/uniCloud/jql.html#transaction)
+* 新增 关联服务空间时服务空间列表增加筛选功能 [文档](https://doc.dcloud.net.cn/uniCloud/concepts/space.html)
+* 修复 uniCloud 前端网页托管打开右侧资源列表时，用户去开通前端网页托管后，点击刷新无反应 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=20849)
+* 修复 关联支付宝云后运行到鸿蒙应用上传图片报错 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=20759)
+
 #### 2025-07-31
 * 新增 扩展数据库事务支持批量更新和删除 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=19497)
 * 修复 阿里云服务空间 JQL权限控制使用get方法报错 [详情](https://issues.dcloud.net.cn/pages/issues/detail?id=19395&ask_id=210972)
