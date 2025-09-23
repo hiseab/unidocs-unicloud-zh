@@ -83,6 +83,12 @@
   * [费用说明](uni-rpia/mobile-verify/price.md)
   * [开通服务](uni-rpia/mobile-verify/service.md)
   * [开发文档](uni-rpia/mobile-verify/dev.md)
+* uni直播
+  * [简介](uni-live/intro.md)
+  * [费用说明](uni-live/price.md)
+  * [开通服务](uni-live/service.md)
+  * [快速开始](uni-live/quick-start.md)
+  * [开发文档](uni-live/dev.md)
 * 短信服务
   * [费用说明](sms/price.md)
   * [开通服务](sms/service.md)
