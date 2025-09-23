@@ -38,9 +38,9 @@ const config = {
     ['meta', {
       name: 'last-modified', content: new Date().toISOString()
     }],
-    ['script', { src: 'https://hm.baidu.com/hm.js?fe3b7a223fc08c795f0f4b6350703e6f' }],
-    ['script', { src: '/miku-delivery-1.2.1.js' }],
-    ['script', { src: `/js/miku.js?${Date.now()}&v=${Date.now()}&version=${Date.now()}` }]
+    ['script', { defer: true, src: '/miku-delivery-1.2.1.js' }],
+    ['script', { defer: true, src: `/js/miku.js?${Date.now()}&v=${Date.now()}&version=${Date.now()}` }],
+    ['script', { defer: true, src: `/baidu.js?${Date.now()}&v=${Date.now()}&version=${Date.now()}` }]
   ],
   locales: {
     '/': {
@@ -73,7 +73,7 @@ const config = {
   },
   markdown: {
     // toc: { includeLevel: [1, 2, 3, 4] },
-    slugify (str) {
+    slugify(str) {
       if (typeof str !== 'string') return ''
 
       let slug = str
@@ -86,7 +86,7 @@ const config = {
       return slugify(slug)
     },
     extractHeaders: ['h1', 'h2', 'h3', 'h4'],
-    chainMarkdown (config) {
+    chainMarkdown(config) {
       const extensionMap = {
         uts: 'ts'
       }
@@ -105,11 +105,11 @@ const config = {
         .plugin('normalize-link')
         .use(normalizeLink, [{ base }])
         .end()
-				.plugin('enhance-md')
-				.use(enhanceMd)
+        .plugin('enhance-md')
+        .use(enhanceMd)
     }
   },
-  chainWebpack (config, isServer) {
+  chainWebpack(config, isServer) {
     config.resolve.alias.set(
       '@theme-config',
       path.resolve(process.cwd(), 'docs/.vuepress/config')
