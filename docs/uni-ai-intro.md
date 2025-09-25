@@ -53,6 +53,7 @@ ai能力非常常见的应用场景，有智能客服和自动生成文稿。
 `uni-ai`把这些常见场景对应的应用均已做好，并且开源。开发者可以直接拿走使用。
 
 - uni-ai-chat，独立的ai聊天模板。[详见](uni-ai-chat.md)
+- uni-ai-x，原生的ai聊天插件。[详见](uni-ai-x.md)
 - uni-cms，内置了智能内容生成。[详见](https://uniapp.dcloud.net.cn/uniCloud/uni-cms.html)
 - uni-im，内置了智能客服。[详见](https://uniapp.dcloud.net.cn/uniCloud/uni-im.html)
 
