@@ -74,15 +74,17 @@ web pc端：
 
 - 不基于unicloud的项目，需要根据[文档](https://help.aliyun.com/zh/model-studio/obtain-temporary-authentication-token)提供获取临时鉴权 token 接口。并配置到`/uni_modules/uni-ai-x/config.uts`，bailian -> getToken 内
 
-- 基于unicloud的项目，默认将通过 uni-ai-x-co 获取，需要将API-Key配置到`uniCloud/cloudfunctions/common/uni-config-center/uni-ai-x/config.json`（需要手动创建）
-配置示例：
-```json
-{
-    "apiKey":{
-        "bailian": "sk-2****7"
-    } 
-}
-```
+- 基于unicloud的项目，默认将通过 uni-ai-x-co 获取；
+	+ uni-ai-x 版本号1.1.0起，客户端默认 AI 服务商为：七牛云，[开通uni-ai 网关](https://doc.dcloud.net.cn/uniCloud/uni-ai-buy.html#enable-uni-ai-service)即可使用。
+    + 旧版本默认使用“阿里云百联”要将API-Key配置到`uniCloud/cloudfunctions/common/uni-config-center/uni-ai-x/config.json`（此配置文件需手动创建）\
+	配置示例：
+      ```json
+      {
+          "apiKey":{
+              "bailian": "sk-2****7"
+          } 
+      }
+      ```
 
 4. 运行项目  
 在菜单点击`运行`，选择要运行的客户端。
