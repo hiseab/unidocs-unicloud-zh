@@ -1,6 +1,6 @@
 > 新增于HBuilderX 4.72+  
 # 简介
-
+<ins></ins>
 `uni-ai x`，是一个开源的、全平台的、原生的、云端一体的ai聊天套件。
 
 能够连接ai大模型，真流式接收和输出内容，原生渲染markdown。  
@@ -109,7 +109,7 @@ web pc端：
 Provider 服务商 @Provider
 | 字段名				| 类型				| 说明																		|
 | -----------	| ----------| ------------------------------				|
-| models			| LLMModel[]| 该服务商下支持的模型列表[详见](#LLMModel)	|
+| models			| LLMModel| 该服务商下支持的模型列表[详见](#LLMModel)	|
 | description	| string		| 服务商描述信息，用于 UI 展示							|
 | baseURL			| string		| API 基础地址，部分服务商需要							|
 | getToken		| function	| token 获取方法													|
