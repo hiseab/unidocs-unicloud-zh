@@ -109,7 +109,7 @@ web pc端：
 Provider 服务商 @Provider
 | 字段名				| 类型				| 说明																		|
 | -----------	| ----------| ------------------------------				|
-| models			| LLMModel| 该服务商下支持的模型列表[详见](#LLMModel)	|
+| models			| LLMModel\[\]| 该服务商下支持的模型列表[详见](#LLMModel)	|
 | description	| string		| 服务商描述信息，用于 UI 展示							|
 | baseURL			| string		| API 基础地址，部分服务商需要							|
 | getToken		| function	| token 获取方法													|
