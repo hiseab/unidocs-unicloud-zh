@@ -65,6 +65,17 @@ url化后需要注意以下几点
 
 在阿里云申请的ssl证书包含一个pem文件和一个key文件，pem的文本内容为证书内容，key文件的内容为私钥
 
+#### 阿里云自定义域名备用抗DDoS CNAME
+
+阿里云callFunction及url化默认域名的网关均具备抗DDoS攻击功能。但阿里云绑定自定义域名后分配的`fc-${SpaceID}-custom.next.bspapp.com`含有动态服务空间ID的CNAME不具备抗DDoS攻击功能。
+
+因此阿里云提供了备用的CNAME，地址为：`ddos-http-custom.next.bspapp.com`。该CNAME适用于所有阿里云服务空间，如果域名解析到该地址，则ur化地址具备抗DDoS攻击功能，但该CNAME仅支持5080（http协议）、50443（https协议）两个端口。
+
+举例说明，假如服务空间云函数绑定了`test.xxx.com`域名，并将该域名的CNAME解析配置到`ddos-http-custom.next.bspapp.com`，则访问该自定义域名url化接口地址时需指定端口。比如空间某个函数的url化触发path设置为`request-test`，访问时需携带端口，如：`http://test.xxx.com:5080/request-test`或`https://test.xxx.com:50443/request-test`，上述两个地址分别对应http及https访问的路径。
+
+
+
+
 ## 普通云函数@cf-url
 
 ### 通过 HTTP URL 方式访问云函数@request-url
