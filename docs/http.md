@@ -65,7 +65,7 @@ url化后需要注意以下几点
 
 在阿里云申请的ssl证书包含一个pem文件和一个key文件，pem的文本内容为证书内容，key文件的内容为私钥
 
-#### 阿里云自定义域名备用抗DDoS CNAME
+#### 阿里云自定义域名备用抗DDoS CNAME@ddos-cname
 
 阿里云callFunction及url化默认域名的网关均具备抗DDoS攻击功能。但阿里云绑定自定义域名后分配的`fc-${SpaceID}-custom.next.bspapp.com`含有动态服务空间ID的CNAME不具备抗DDoS攻击功能。
 
